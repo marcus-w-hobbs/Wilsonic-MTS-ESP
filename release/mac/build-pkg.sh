@@ -31,6 +31,9 @@
 # bytes, and with SIGNING=1 the script checks that signature and stops if it
 # is not there.
 #
+# Before anything is packaged, release/mac/check-identity.sh checks that each
+# bundle carries its own bundle identifier and Audio Unit type and subtype.
+#
 # Notarization is a separate step, release/mac/notarize.sh, and
 # release/mac/verify-pkg.sh checks the finished package.
 #
@@ -147,6 +150,21 @@ if [ -n "$single_arch" ]; then
     exit 1
 fi
 log "all six products are universal arm64 x86_64 binaries"
+
+# Every product must carry its own identity. The v0.43 package shipped the
+# three controller bundles with Wilsonic's Info.plist, so the controller
+# never appeared as a MIDI effect. check-identity.sh prints each mismatch.
+# The bundle paths go through "set --" one line at a time so a build folder
+# with a space in its name survives.
+(
+    set --
+    while IFS='|' read -r name src _ _; do
+        set -- "$@" "$src/$name"
+    done <<PRODUCT_LIST
+$PRODUCTS
+PRODUCT_LIST
+    "$SELF_DIR/check-identity.sh" "$@"
+) || die "a product does not carry its own identity; resave both .jucer files with the Projucer and rebuild"
 
 # libMTS must be the pinned bytes before it goes anywhere near a package.
 PIN="$MTS_ESP_DIR/PIN"

@@ -50,11 +50,21 @@ make_stub() { # out archs...
     cc $flags -o "$out" "$out.c" \
         || { echo "test-lib.sh: cannot compile a stub for $*" >&2; exit 1; }
 }
-make_bundle() { # dir name type(APPL|BNDL) bundle-id; needs STUB_UNIVERSAL
-    local dir="$1" name="$2" type="$3" id="$4"
+make_bundle() { # dir name type(APPL|BNDL) bundle-id [au-type au-subtype]; needs STUB_UNIVERSAL
+    local dir="$1" name="$2" type="$3" id="$4" au_type="${5:-}" au_subtype="${6:-}" au=""
     mkdir -p "$dir/Contents/MacOS"
     cp "$STUB_UNIVERSAL" "$dir/Contents/MacOS/$name"
     chmod +x "$dir/Contents/MacOS/$name"
+    if [ -n "$au_type" ]; then
+        au="<key>AudioComponents</key><array><dict>
+<key>type</key><string>$au_type</string>
+<key>subtype</key><string>$au_subtype</string>
+<key>manufacturer</key><string>Mrcs</string>
+<key>name</key><string>MarcusSatellite: $name</string>
+<key>description</key><string>$name</string>
+<key>factoryFunction</key><string>${name}AUFactory</string>
+</dict></array>"
+    fi
     cat > "$dir/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -65,17 +75,20 @@ make_bundle() { # dir name type(APPL|BNDL) bundle-id; needs STUB_UNIVERSAL
 <key>CFBundlePackageType</key><string>$type</string>
 <key>CFBundleShortVersionString</key><string>$TEST_CORE</string>
 <key>CFBundleVersion</key><string>$TEST_CORE</string>
+$au
 </dict></plist>
 PLIST
 }
-# The six products, in the two Release folders build-pkg.sh reads.
+# The six products, in the two Release folders build-pkg.sh reads. They carry
+# the identity check-identity.sh expects of the real ones: JUCE gives all
+# three bundles of a project the same bundle identifier.
 make_products() { # wilsonic-build-dir controller-build-dir; needs STUB_UNIVERSAL
     local w="$1" c="$2"
     mkdir -p "$w" "$c"
-    make_bundle "$w/Wilsonic.app"       Wilsonic APPL com.marcussatellite.Wilsonic
-    make_bundle "$w/Wilsonic.component" Wilsonic BNDL com.marcussatellite.Wilsonic.component
-    make_bundle "$w/Wilsonic.vst3"      Wilsonic BNDL com.marcussatellite.Wilsonic.vst3
-    make_bundle "$c/WilsonicController.app"       WilsonicController APPL com.marcussatellite.WilsonicController
-    make_bundle "$c/WilsonicController.component" WilsonicController BNDL com.marcussatellite.WilsonicController.component
-    make_bundle "$c/WilsonicController.vst3"      WilsonicController BNDL com.marcussatellite.WilsonicController.vst3
+    make_bundle "$w/Wilsonic.app"       Wilsonic APPL com.PerfectBuzzMusic.Wilsonic
+    make_bundle "$w/Wilsonic.component" Wilsonic BNDL com.PerfectBuzzMusic.Wilsonic aumu Wlsn
+    make_bundle "$w/Wilsonic.vst3"      Wilsonic BNDL com.PerfectBuzzMusic.Wilsonic
+    make_bundle "$c/WilsonicController.app"       WilsonicController APPL com.PerfectBuzzMusic.WilsonicController
+    make_bundle "$c/WilsonicController.component" WilsonicController BNDL com.PerfectBuzzMusic.WilsonicController aumi Wlsc
+    make_bundle "$c/WilsonicController.vst3"      WilsonicController BNDL com.PerfectBuzzMusic.WilsonicController
 }

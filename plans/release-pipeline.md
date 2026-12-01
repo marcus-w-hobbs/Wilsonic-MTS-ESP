@@ -407,6 +407,35 @@ cannot tell me is whether the package installs and the plugins load on a
 real Mac. That is still the test gate, and I have not done it yet for a
 signed package.
 
+### 2026-11-30: check that every bundle carries its own identity
+
+Theo wrote to say that Wilsonic Controller did not appear under MIDI FX in
+Logic on his M1 Mac, that `auval -a` did not list it, and that the
+component's `Info.plist` declared `aumu` where it should say `aumi`. He was
+right. I unpacked `Wilsonic_Mac_v0.43.pkg` and found that all three
+controller bundles held the controller's own executable next to a copy of
+Wilsonic's `Info.plist`: bundle identifier `com.PerfectBuzzMusic.Wilsonic`,
+and in the component type `aumu`, subtype `Wlsn`, name
+`MarcusSatellite: Wilsonic` and factory function `WilsonicAUFactory`. The
+source was correct the whole time, because `WilsonicController.jucer` says
+`aumi` and `Wlsc`, and my own 0.42 and 0.44 builds register as
+`aumi Wlsc Mrcs`. The v0.43 build tree is gone, so I do not know how the
+wrong plist got in, and I was disappointed to find that nothing in the new
+pipeline would have caught it either.
+
+`release/mac/check-identity.sh` now checks the bundle identifier and
+executable name of all six bundles, and the type, subtype, manufacturer,
+name and factory function of each component. `build-pkg.sh` runs it before
+it packages anything, and `verify-pkg.sh` runs it again on the bundles
+inside the finished package. The expected values are written in the script
+and are not read from the `.jucer` files, because hosts key saved sessions
+on these codes and a `.jucer` edit that changes one should fail the build
+and become a decision. Run against the real v0.43 package it reports seven
+mismatches, all in the controller bundles. It does not check that the
+binary exports the factory symbol, and it does not check the Windows
+products. Revisit if a product is added, or if a code ever has to change on
+purpose.
+
 ## Facts that shape the design
 
 - This repo is public, so GitHub-hosted runners cost nothing, macOS included.

@@ -166,6 +166,7 @@ jobs:
       - name: Test the packaging and signing scripts
         run: |
           bash --version | head -1
+          release/mac/test-check-identity.sh
           release/mac/test-build-pkg.sh
           release/mac/test-signing.sh
 

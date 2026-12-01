@@ -14,11 +14,13 @@ a dry run. The GitHub release itself is a later phase.
 | `mac/build-pkg.sh` | Builds the macOS installer from already-built products with `pkgbuild` and `productbuild`. |
 | `mac/distribution.xml` | The product definition: title, `hostArchitectures="x86_64,arm64"`, minimum macOS, one choice per component. |
 | `mac/test-build-pkg.sh` | Test for the two files above. It fakes the six product bundles, so it needs neither Xcode nor a certificate. |
+| `mac/check-identity.sh` | Checks that each bundle carries its own bundle identifier, and each `.component` its own Audio Unit type, subtype, manufacturer, name and factory function. `build-pkg.sh` runs it before packaging and `verify-pkg.sh` runs it on what is inside the finished package. |
+| `mac/test-check-identity.sh` | Test for `check-identity.sh`. It builds the six fake bundles and then breaks them one field at a time, including the exact mix-up the v0.43 package shipped with. |
 | `mac/signing-keychain.sh` | `setup` turns the six Apple secrets into a temporary keychain and a notary key file, and checks that every one of them works. `check` does the same and then deletes everything again. `teardown` deletes all of it. |
 | `mac/notarize.sh` | Submits a signed package to Apple with `notarytool`, waits, prints Apple's log, and staples the ticket. |
 | `mac/verify-pkg.sh` | Checks a finished package with `pkgutil`, `spctl`, `stapler` and `codesign`, and fails on any miss. |
 | `mac/test-signing.sh` | Test for the three scripts above and for `build-pkg.sh` with `SIGNING=1`. It fakes `security`, `productsign`, `spctl` and `xcrun`, and signs ad hoc, so it needs no certificate and no Apple account. |
-| `mac/test-lib.sh` | The assertions and fake bundles the two tests share. |
+| `mac/test-lib.sh` | The assertions and fake bundles the three tests share. |
 | `windows/wilsonic.iss` | The Inno Setup script for the 64-bit Windows installer. Paths are relative to the repo root and the version comes from `/DVersion=`. |
 | `windows/check-exporter.sh` | Checks that both `.jucer` files have a Visual Studio 2022 exporter with a Release configuration, and says which one does not. |
 | `windows/build-project.sh` | Builds one generated solution in Release for x64 with `msbuild`, with link-time optimisation and debug symbols switched by `LTO` and `DEBUG_SYMBOLS`. |
@@ -162,11 +164,12 @@ that runs whether the job passed or failed.
 ### Testing the scripts
 
 ```bash
+release/mac/test-check-identity.sh
 release/mac/test-build-pkg.sh
 release/mac/test-signing.sh
 ```
 
-Each takes a few seconds and runs on any Mac. The CI `mac` job runs both
+Each takes a few seconds and runs on any Mac. The CI `mac` job runs all three
 before the real build, so a broken script fails fast instead of after a long
 JUCE build. `test-signing.sh` puts fake `security`, `productsign`, `spctl`
 and `xcrun` commands first on `PATH`, so it never touches a real keychain or
