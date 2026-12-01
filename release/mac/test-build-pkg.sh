@@ -34,6 +34,7 @@ SIGNING=0 "$BUILD" \
     --out "$OUT" > "$SANDBOX/build.log" 2>&1 || rc=$?
 if [ "$rc" -eq 0 ]; then ok "exit status 0"; else bad "exit status $rc"; sed 's/^/    | /' "$SANDBOX/build.log"; fi
 expect_grep "checked that the products are universal" "universal arm64 x86_64" "$SANDBOX/build.log"
+expect_grep "checked the identity of the products" "identity" "$SANDBOX/build.log"
 
 PKG="$OUT/Wilsonic_Mac_v${TEST_VERSION}-unsigned.pkg"
 expect_file "product named Wilsonic_Mac_v${TEST_VERSION}-unsigned.pkg" "$PKG"
@@ -121,6 +122,23 @@ expect_grep "names the single-arch product" "Wilsonic.vst3" "$SANDBOX/single.log
 expect_grep "reports what lipo found" "(arm64)" "$SANDBOX/single.log"
 [ -e "$SANDBOX/out-single/Wilsonic_Mac_v${TEST_VERSION}-unsigned.pkg" ] \
     && bad "wrote a pkg despite the single-arch product" || ok "wrote no pkg"
+
+echo "build-pkg.sh refuses a controller that carries Wilsonic's Info.plist (the v0.43 mistake)"
+SWAPPED="$SANDBOX/swapped"
+ditto "$CBUILD" "$SWAPPED"
+cp "$WBUILD/Wilsonic.component/Contents/Info.plist" "$SWAPPED/WilsonicController.component/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleExecutable WilsonicController' "$SWAPPED/WilsonicController.component/Contents/Info.plist"
+rc=0
+SIGNING=0 "$BUILD" \
+    --version "$TEST_VERSION" \
+    --wilsonic-build "$WBUILD" \
+    --controller-build "$SWAPPED" \
+    --out "$SANDBOX/out-swapped" > "$SANDBOX/swapped.log" 2>&1 || rc=$?
+if [ "$rc" -ne 0 ]; then ok "non-zero exit on a mislabelled controller"; else bad "packaged a controller labelled as Wilsonic"; fi
+expect_grep "names the bundle" "WilsonicController.component" "$SANDBOX/swapped.log"
+expect_grep "reports the wrong AU type" "aumu" "$SANDBOX/swapped.log"
+[ -e "$SANDBOX/out-swapped/Wilsonic_Mac_v${TEST_VERSION}-unsigned.pkg" ] \
+    && bad "wrote a pkg despite the mislabelled controller" || ok "wrote no pkg"
 
 echo "build-pkg.sh refuses a missing product"
 rm -rf "$CBUILD/WilsonicController.vst3"

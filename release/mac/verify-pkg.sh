@@ -16,6 +16,8 @@
 #   codesign --verify --deep --strict on each of the six bundles inside, plus
 #     DEVELOPER_ID_APP as the authority, a secure timestamp, the hardened
 #     runtime, and no get-task-allow entitlement
+#   release/mac/check-identity.sh on the six bundles: each carries its own
+#     bundle identifier, and each component its own Audio Unit type and subtype
 #   libMTS.dylib inside           a valid Developer ID signature with a
 #     timestamp, and the same bytes as release/mts-esp/PIN
 # It also asks spctl about the two apps and prints the answer without failing
@@ -95,6 +97,23 @@ while IFS= read -r bundle; do
 done <<EOF
 $bundles
 EOF
+
+# The same identity check build-pkg.sh runs before packaging, repeated on what
+# is actually inside the package, which is also what makes this script useful
+# on a package I only downloaded.
+identity_args=()
+while IFS= read -r bundle; do
+    [ -n "$bundle" ] && identity_args+=("$bundle")
+done <<EOF
+$bundles
+EOF
+if [ "${#identity_args[@]}" -eq 0 ]; then
+    miss "no bundles to check the identity of"
+elif run "$SELF_DIR/check-identity.sh" "${identity_args[@]}"; then
+    good "every bundle carries its own bundle identifier and Audio Unit codes"
+else
+    miss "a bundle carries the wrong identity (see check-identity.sh above)"
+fi
 
 libmts="$(find "$EXP" -path '*/Payload/libMTS.dylib' -print | head -1)"
 if [ -n "$libmts" ]; then
