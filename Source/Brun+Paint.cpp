@@ -86,7 +86,7 @@ void Brun::_paintCartesian(WilsonicProcessor& processor, Graphics& g, Rectangle<
             auto const y1 = yh * float(l + 1) / float(levelCount);
             auto c = processor.getAppTuningModel()->colorForPitch01(p, 1.f, (l != level) ? -3.f : 0.f);
             g.setColour(c);
-            auto const l01 = clamp(0.f, float(levelCount - degreeLevel + 1) / float(levelCount), 1.f);
+            auto const l01 = clamp(float(levelCount - degreeLevel + 1) / float(levelCount), 0.f, 1.f); // std::clamp(value, lo, hi)
             auto const thickness = 6.f * l01 + 1.f;
             g.drawLine(x0, y0, x0, y1, thickness);
         }
