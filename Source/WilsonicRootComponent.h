@@ -84,6 +84,10 @@ public:
     void showTritriadicTuning() override;
     void showSynth();
 
+    // Offers a key press to the design page that is showing.  The keyboard is
+    // not an ancestor of the page, so AppRootComponent forwards keys here.
+    bool keyPressedInCurrentTuningComponent(const KeyPress& key);
+
 private:
     void _showFavorites();
     void _favoritesFocusHelper();

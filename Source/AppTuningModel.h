@@ -94,6 +94,7 @@ public:
     // subset, an NPO override, or a full subset all yield the identity map.
     void setKeyboardSubset(const vector<string>& subsetDescriptions);
     bool keyboardSubsetActive();
+    vector<string> getKeyboardSubsetDescriptions(); // empty unless a keyboard subset is active
     unsigned long getKeyboardNPO(); // keys drawn per octave
     unsigned long getKeyboardNumSlots(); // number of drawable keyboard slots
     int keyboardSlotToNoteNumber(int slot); // -1 when slot is out of range

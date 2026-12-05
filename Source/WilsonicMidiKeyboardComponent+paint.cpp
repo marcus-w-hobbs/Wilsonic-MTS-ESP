@@ -111,7 +111,7 @@ void WilsonicMidiKeyboardComponent::_paint_microtonal(Graphics& g) {
     }
 
     // Define the shadow colour
-    auto x = _getKeyPos(_rangeEnd).getEnd();
+    auto x = _getKeyPos(_effectiveRangeEnd()).getEnd();
     auto shadowCol = findColour(shadowColourId);
     if (!shadowCol.isTransparent()) {
         g.setGradientFill(ColourGradient(shadowCol, x1, y1, shadowCol.withAlpha(0.0f), x2, y2, false));

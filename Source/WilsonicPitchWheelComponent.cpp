@@ -87,12 +87,24 @@ void WilsonicPitchWheelComponent::_paint04(Graphics& g) {
         return y0 + radius * cosf(2 * pi * -pitch + pitchOffset);
     };
 
+    // Genus Space: the wheel shows the whole tuning table, and the notes that
+    // are not in the keyboard subset are dimmed.  An empty set means no dimming.
+    set<string> subsetMembers {};
+    if(_dimNotesOutsideKeyboardSubset) {
+        auto const descriptions = _processor.getAppTuningModel()->getKeyboardSubsetDescriptions();
+        subsetMembers.insert(descriptions.begin(), descriptions.end());
+    }
+    auto isDimmed = [&](auto& mt) -> bool {
+        return !subsetMembers.empty() && subsetMembers.count(mt->getShortDescriptionText()) == 0;
+    };
+    auto drawAlpha = 1.f; // read by the draw lambda
+
     // Define lambda function for drawing a line from origin to the dot
     // This function takes a microtone and a velocity magnitude as parameters
     auto draw = [&](auto& mt, auto vmag) -> void {
         // Get colour based on microtone pitch
         auto const p = mt->getPitchValue01();
-        auto const colour = _processor.getAppTuningModel()->colorForPitch01(p);
+        auto const colour = _processor.getAppTuningModel()->colorForPitch01(p).withMultipliedAlpha(drawAlpha);
         g.setColour(colour);
 
         // Draw line
@@ -223,10 +235,17 @@ void WilsonicPitchWheelComponent::_paint04(Graphics& g) {
     }
 
     // Draw a constant line+dot for each microtone(min line width)
-    for(int i = static_cast<int>(ma.count()) - 1; i >= 0; i--) {
-        auto const mt = ma.microtoneAtIndex(static_cast<unsigned long>(i));
-        draw(mt, 0.f);// Draw microtone with rms 0
+    // Two passes so the dimmed notes never cover the notes of the subset
+    for(auto const dimmedPass : {true, false}) {
+        drawAlpha = dimmedPass ? __dimmedNoteAlpha : 1.f;
+        for(int i = static_cast<int>(ma.count()) - 1; i >= 0; i--) {
+            auto const mt = ma.microtoneAtIndex(static_cast<unsigned long>(i));
+            if(isDimmed(mt) == dimmedPass) {
+                draw(mt, 0.f);// Draw microtone with rms 0
+            }
+        }
     }
+    drawAlpha = 1.f; // playing notes are drawn at full strength
 
     auto const tolerance = 0.001f; // technically the tolerance comparison should be in pitch space
 
@@ -342,6 +361,15 @@ void WilsonicPitchWheelComponent::setCustomFontScale(float scale01) {
         _customFontScale = scale01;
         repaint();
     }
+}
+
+/**
+ * @brief Sets whether to draw text
+ * @param draw_text Whether to draw text
+ */
+void WilsonicPitchWheelComponent::setDimNotesOutsideKeyboardSubset(bool should_dim) {
+    _dimNotesOutsideKeyboardSubset = should_dim;
+    repaint();
 }
 
 /**

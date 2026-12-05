@@ -30,6 +30,22 @@ AppRootComponent::~AppRootComponent() {
     _keyboardContainerComponent.removeActionListener(this);
 }
 
+#pragma mark - key presses
+
+// JUCE offers an unhandled key press to each parent of the focused component.
+// The keyboard and the design page are siblings under this component, so an
+// arrow key pressed while the keyboard has focus (including while the mouse
+// is held down in it) arrives here and is passed to the design page.
+bool AppRootComponent::keyPressed(const KeyPress& key) {
+    auto const isArrowKey = key.isKeyCode(KeyPress::leftKey) || key.isKeyCode(KeyPress::rightKey)
+                         || key.isKeyCode(KeyPress::upKey) || key.isKeyCode(KeyPress::downKey);
+    if (!isArrowKey || key.getModifiers().isAnyModifierKeyDown()) {
+        return false;
+    }
+
+    return _rootComponent.keyPressedInCurrentTuningComponent(key);
+}
+
 #pragma mark - drawing
 
 void AppRootComponent::paint(Graphics& g) {

@@ -183,6 +183,7 @@ WilsonicKeyboardContainerComponent::WilsonicKeyboardContainerComponent
     _pitchWheel->setCustomFontScale(WilsonicAppSkin::defaultPitchWheelFontScale);
     _pitchWheel->setTuning(_processor.getAppTuningModel()->getTuning());
     _pitchWheel->setDrawText(false);
+    _pitchWheel->setDimNotesOutsideKeyboardSubset(true); // Genus Space: the wheel shows the master set
     addAndMakeVisible(*_pitchWheel);
     _showPitchWheel = _processor.restorePitchWheelInKeyboard();
     _pitchWheel->setVisible(_showPitchWheel);
