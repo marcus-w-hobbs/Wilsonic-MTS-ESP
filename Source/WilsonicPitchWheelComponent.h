@@ -84,6 +84,12 @@ public:
      */
     void setDrawText(bool draw_text);
 
+    /**
+     * @brief Dims the notes that are not in the app tuning's keyboard subset (Genus Space).
+     * @param bool - Boolean value to enable dimming. Off by default.
+     */
+    void setDimNotesOutsideKeyboardSubset(bool should_dim);
+
 private:
     /**
      * @brief Private member variables.
@@ -91,6 +97,8 @@ private:
     shared_ptr<Tuning> _tuning {nullptr}; ///< Shared pointer to the Tuning object.
     bool _updateBasedOnAppTuningSynthNotes {true}; ///< Boolean value to set the update based on AppTuningSynthNotes.
     bool _drawText {true}; ///< Boolean value to set the draw text.
+    bool _dimNotesOutsideKeyboardSubset {false}; ///< Dim the notes outside the app tuning's keyboard subset.
+    static constexpr float __dimmedNoteAlpha = 0.22f; ///< Alpha of a note outside the keyboard subset.
     float _customFontScale {2.2248f}; ///< Float value to set the custom font scale.
 
     /**

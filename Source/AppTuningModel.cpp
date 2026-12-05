@@ -383,6 +383,11 @@ bool AppTuningModel::keyboardSubsetActive() {
     return _keyboardSubsetActive;
 }
 
+vector<string> AppTuningModel::getKeyboardSubsetDescriptions() {
+    const ScopedLock sl(_lock);
+    return _keyboardSubsetActive ? _keyboardSubsetDescriptions : vector<string> {};
+}
+
 unsigned long AppTuningModel::getKeyboardNPO() {
     const ScopedLock sl(_lock);
     return _keyboardSubsetActive ? _keyboardNPO : getTuningTableNPO();

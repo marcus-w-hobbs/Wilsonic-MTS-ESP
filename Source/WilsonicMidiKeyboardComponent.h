@@ -612,6 +612,8 @@ private:
     float _velocity = 1.0f; ///< Velocity of MIDI note
     Array<int> _mouseOverNotes; ///< Array of notes over which mouse is hovering
     Array<int> _mouseDownNotes; ///< Array of notes which are being pressed
+    Array<int> _mouseDownMidiNotes; ///< MIDI note sent for each pressed slot, so a note-off survives a Genus Space remap
+    int _firstVisibleMidiNote = -1; ///< MIDI note of the lowest visible key, kept across a Genus Space remap
     BigInteger _keysPressed; ///< Bitset representing keys being pressed
     BigInteger _keysCurrentlyDrawnDown; ///< Bitset representing keys currently drawn down
     bool _shouldCheckState = false; ///< Flag to check state
@@ -638,6 +640,8 @@ private:
     int _remappedXYToNote(Point<float>, float& mousePositionVelocity) const; ///< Remap x,y coordinates to note
     int _remappedXYToNoteLinear(Point<float> pos, float& mousePositionVelocity) const; ///< Remap x,y coordinates to note in linear mode
     int _remappedXYToNoteMicrotonal(Point<float> pos, float& mousePositionVelocity) const; ///< Remap x,y coordinates to note in microtonal mode
+    int _effectiveRangeEnd() const; ///< Last drawable key slot: _rangeEnd, or the last slot of an active Genus Space keyboard subset
+    void _keyboardMappingChanged(); ///< Re-lays out the keyboard after the tuning or the Genus Space keyboard subset changed
     int _slotToMidiNote(int slot) const; ///< Genus Space: map a drawn key slot to its MIDI note number (identity when no keyboard subset is active)
     void _resetAnyKeysInUse(); ///< Reset any keys in use
     void _updateNoteUnderMouse(Point<float>, bool isDown, int fingerNum); ///< Update note under mouse

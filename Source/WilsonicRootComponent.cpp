@@ -559,3 +559,18 @@ void WilsonicRootComponent::actionListenerCallback(const String& message)
     }
 }
 
+#pragma mark - key presses
+
+// Called by AppRootComponent with a key press that nothing handled
+bool WilsonicRootComponent::keyPressedInCurrentTuningComponent(const KeyPress& key) {
+    if (_currentTuningComponent == nullptr || !_currentTuningComponent->isShowing()) {
+        return false;
+    }
+
+    // focus is inside the page already, so the page has seen and declined this key
+    if (_currentTuningComponent->hasKeyboardFocus(true)) {
+        return false;
+    }
+
+    return static_cast<Component*>(_currentTuningComponent.get())->keyPressed(key);
+}

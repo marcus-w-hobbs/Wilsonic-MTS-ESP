@@ -38,6 +38,9 @@ public:
     void paint(Graphics&) override;
     void resized() override;
 
+    // arrow keys nobody handled (e.g. focus is in the keyboard) go to the design page
+    bool keyPressed(const KeyPress& key) override;
+
     // ADD NEW SCALE DESIGN HERE
 
     // DesignsProtocol

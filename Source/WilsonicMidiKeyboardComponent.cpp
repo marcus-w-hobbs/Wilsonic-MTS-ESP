@@ -68,6 +68,7 @@ Orientation orientation
 
     _mouseOverNotes.insertMultiple(0, -1, 32);
     _mouseDownNotes.insertMultiple(0, -1, 32);
+    _mouseDownMidiNotes.insertMultiple(0, -1, 32);
 
     colourChanged();
     setWantsKeyboardFocus(true);
@@ -160,7 +161,7 @@ void WilsonicMidiKeyboardComponent::setLowestVisibleKey(int noteNumber) {
 }
 
 void WilsonicMidiKeyboardComponent::_setLowestVisibleKeyFloat(float noteNumber) {
-    noteNumber = jlimit(static_cast<float>(_rangeStart), static_cast<float>(_rangeEnd), noteNumber);
+    noteNumber = jlimit(static_cast<float>(_rangeStart), static_cast<float>(_effectiveRangeEnd()), noteNumber);
     if (WilsonicMath::floatsAreNotEqual(noteNumber, _firstKey, WilsonicMath::Epsilon::UI)) {
         bool hasMoved = (static_cast<int>(_firstKey) != static_cast<int>(noteNumber));
         _firstKey = noteNumber;
@@ -226,6 +227,17 @@ int WilsonicMidiKeyboardComponent::_slotToMidiNote(int slot) const {
     }
 
     return _processor.getAppTuningModel()->keyboardSlotToNoteNumber(slot);
+}
+
+// Genus Space: a keyboard subset has fewer slots than MIDI notes, so layout,
+// scrolling and painting stop at its last slot rather than at _rangeEnd
+int WilsonicMidiKeyboardComponent::_effectiveRangeEnd() const {
+    if (_displayMode != microtonal) {
+        return _rangeEnd;
+    }
+    auto const numSlots = static_cast<int>(_processor.getAppTuningModel()->getKeyboardNumSlots());
+
+    return jmin(_rangeEnd, jmax(_rangeStart, numSlots - 1));
 }
 
 Range<float> WilsonicMidiKeyboardComponent::_getKeyPositionMicrotonal(int midiNoteNumber, float targetKeyWidth) const {
@@ -317,7 +329,7 @@ float WilsonicMidiKeyboardComponent::getKeyStartPosition(int midiNoteNumber) con
 }
 
 float WilsonicMidiKeyboardComponent::getTotalKeyboardWidth() const noexcept {
-    return _getKeyPos(_rangeEnd).getEnd();
+    return _getKeyPos(_effectiveRangeEnd()).getEnd();
 }
 
 int WilsonicMidiKeyboardComponent::getNoteAtPosition(Point<float> p) {
@@ -524,14 +536,24 @@ void WilsonicMidiKeyboardComponent::resized() {
     auto const wf = _displayMode == microtonal ? _keyWidthFactor : 1.f;// key width
     auto kw = wf * w / (float)WilsonicProcessorConstants::numMidiNotes;
     if (kw < __minimum_keyWidth) kw = __minimum_keyWidth;
+
+    // never leave empty space after the last key: when there are too few keys
+    // to fill the component (a small Genus Space subset), widen them to fit
+    auto const rangeEnd = _effectiveRangeEnd();
+    auto const numKeys = rangeEnd - _rangeStart + 1;
+    auto const keyboardLength = static_cast<float>(_orientation == horizontalKeyboard ? w : h);
+    if (_displayMode == microtonal && numKeys > 0 && kw * static_cast<float>(numKeys) < keyboardLength) {
+        kw = keyboardLength / static_cast<float>(numKeys);
+    }
     _keyWidth = kw;
+    _firstKey = jlimit(static_cast<float>(_rangeStart), static_cast<float>(rangeEnd), _firstKey);
     if (w > 0 && h > 0) {
         if (_orientation != horizontalKeyboard)
             swap (w, h);
-        auto kx2 = _getKeyPos(_rangeEnd).getEnd();
+        auto kx2 = _getKeyPos(rangeEnd).getEnd();
         if (static_cast<int>(_firstKey) != _rangeStart) {
             auto kx1 = _getKeyPos(_rangeStart).getStart();
-            if (kx2 - kx1 <= (float) w) {
+            if (kx2 - kx1 <= (float) w + 0.5f) { // half a pixel of slack for keys widened to fit
                 _firstKey = (float) _rangeStart;
                 sendChangeMessage();
                 repaint();
@@ -553,12 +575,12 @@ void WilsonicMidiKeyboardComponent::resized() {
                 _scrollUp  ->setBounds(r.removeFromTop   (scrollButtonW));
             }
 
-            auto endOfLastKey = _getKeyPos(_rangeEnd).getEnd();
+            auto endOfLastKey = _getKeyPos(rangeEnd).getEnd();
             float mousePositionVelocity;
             auto spaceAvailable = w;
             auto lastStartKey = _remappedXYToNote({ endOfLastKey - (float) spaceAvailable, 0 }, mousePositionVelocity) + 1;
             if (lastStartKey >= 0 && static_cast<int>(_firstKey) > lastStartKey) {
-                _firstKey = (float) jlimit(_rangeStart, _rangeEnd, lastStartKey);
+                _firstKey = (float) jlimit(_rangeStart, rangeEnd, lastStartKey);
                 sendChangeMessage();
             }
 
@@ -567,7 +589,8 @@ void WilsonicMidiKeyboardComponent::resized() {
             _firstKey = (float) _rangeStart;
         }
 
-        _scrollUp->setVisible(_canScroll && _getKeyPos(_rangeEnd).getStart() > (float) w);
+        _scrollUp->setVisible(_canScroll && _getKeyPos(rangeEnd).getEnd() > (float) w + 0.5f);
+        _firstVisibleMidiNote = _slotToMidiNote(static_cast<int>(_firstKey));
         repaint();
     }
 }
@@ -603,11 +626,12 @@ void WilsonicMidiKeyboardComponent::_resetAnyKeysInUse() {
     }
 
     for (int i = _mouseDownNotes.size(); --i >= 0;) {
-        auto noteDown = _mouseDownNotes.getUnchecked(i);
-        if (noteDown >= 0) {
-            _processor.getKeyboardState()->noteOff(_midiChannel, _slotToMidiNote(noteDown), 0.0f);
-            _mouseDownNotes.set(i, -1);
+        auto const midiNoteDown = _mouseDownMidiNotes.getUnchecked(i);
+        if (midiNoteDown >= 0) {
+            _processor.getKeyboardState()->noteOff(_midiChannel, midiNoteDown, 0.0f);
         }
+        _mouseDownNotes.set(i, -1);
+        _mouseDownMidiNotes.set(i, -1);
         _mouseOverNotes.set(i, -1);
     }
 }
@@ -621,6 +645,15 @@ void WilsonicMidiKeyboardComponent::_updateNoteUnderMouse(Point<float> pos, bool
     auto const newNote = _xyToNote(pos, mousePositionVelocity);
     auto const oldNote = _mouseOverNotes.getUnchecked(fingerNum);
     auto const oldNoteDown = _mouseDownNotes.getUnchecked(fingerNum);
+    // note-offs use the MIDI note that was sent, never the slot's current
+    // mapping: a Genus Space subset can change while a key is held
+    auto releaseOldNoteDown = [&](float releaseVelocity) {
+        auto const oldMidiNote = _mouseDownMidiNotes.getUnchecked(fingerNum);
+        _mouseDownNotes.set(fingerNum, -1);
+        _mouseDownMidiNotes.set(fingerNum, -1);
+        if (oldMidiNote >= 0 && !_mouseDownMidiNotes.contains(oldMidiNote))
+            _processor.getKeyboardState()->noteOff(_midiChannel, oldMidiNote, releaseVelocity);
+    };
     auto const eventVelocity = _useMousePositionForVelocity ? mousePositionVelocity * _velocity : _velocity;
 
     if (oldNote != newNote) {
@@ -632,20 +665,18 @@ void WilsonicMidiKeyboardComponent::_updateNoteUnderMouse(Point<float> pos, bool
     if (isDown) {
         if (newNote != oldNoteDown) {
             if (oldNoteDown >= 0) {
-                _mouseDownNotes.set(fingerNum, -1);
-                if (!_mouseDownNotes.contains(oldNoteDown))
-                    _processor.getKeyboardState()->noteOff(_midiChannel, _slotToMidiNote(oldNoteDown), eventVelocity);
+                releaseOldNoteDown(eventVelocity);
             }
 
-            if (newNote >= 0 && !_mouseDownNotes.contains(newNote) && _slotToMidiNote(newNote) >= 0) {
-                _processor.getKeyboardState()->noteOn(_midiChannel, _slotToMidiNote(newNote), eventVelocity);
+            auto const newMidiNote = _slotToMidiNote(newNote);
+            if (newNote >= 0 && !_mouseDownNotes.contains(newNote) && newMidiNote >= 0) {
+                _processor.getKeyboardState()->noteOn(_midiChannel, newMidiNote, eventVelocity);
                 _mouseDownNotes.set(fingerNum, newNote);
+                _mouseDownMidiNotes.set(fingerNum, newMidiNote);
             }
         }
     } else if (oldNoteDown >= 0) {
-        _mouseDownNotes.set(fingerNum, -1);
-        if (!_mouseDownNotes.contains(oldNoteDown))
-            _processor.getKeyboardState()->noteOff(_midiChannel, _slotToMidiNote(oldNoteDown), eventVelocity);
+        releaseOldNoteDown(eventVelocity);
     }
 }
 
@@ -780,11 +811,53 @@ void WilsonicMidiKeyboardComponent::focusLost(FocusChangeType) {
     _resetAnyKeysInUse();
 }
 
+#pragma mark - Keyboard mapping changed
+
+// The tuning, or the Genus Space keyboard subset, changed.  The number of key
+// slots and the slot-to-note map may be different now, so the layout (key
+// width, scroll limits, scroll buttons) has to be recomputed, not just repainted.
+void WilsonicMidiKeyboardComponent::_keyboardMappingChanged() {
+    auto const atm = _processor.getAppTuningModel();
+
+    // a held key whose slot now maps to another note: release the note that
+    // was sent, then (below) sound the note that is now under the mouse
+    bool retrigger = false;
+    for (int i = _mouseDownNotes.size(); --i >= 0;) {
+        auto const slotDown = _mouseDownNotes.getUnchecked(i);
+        auto const midiNoteDown = _mouseDownMidiNotes.getUnchecked(i);
+        if (slotDown >= 0 && _slotToMidiNote(slotDown) != midiNoteDown) {
+            _mouseDownNotes.set(i, -1);
+            _mouseDownMidiNotes.set(i, -1);
+            if (midiNoteDown >= 0 && !_mouseDownMidiNotes.contains(midiNoteDown))
+                _processor.getKeyboardState()->noteOff(_midiChannel, midiNoteDown, 0.0f);
+            retrigger = true;
+        }
+    }
+
+    // keep the same register in view: scroll to the slot of the note that was
+    // the lowest visible key (the identity when no keyboard subset is active)
+    if (_displayMode == microtonal && _firstVisibleMidiNote >= 0) {
+        auto slot = -1;
+        for (int nn = _firstVisibleMidiNote; nn < static_cast<int>(WilsonicProcessorConstants::numMidiNotes) && slot < 0; nn++) {
+            slot = atm->noteNumberToKeyboardSlot(nn);
+        }
+        if (slot >= 0 && slot != static_cast<int>(_firstKey)) {
+            _firstKey = static_cast<float>(slot);
+        }
+    }
+
+    resized(); // repaints
+    _shouldCheckState = true;
+    if (retrigger && isMouseButtonDown()) {
+        _updateNoteUnderMouse(getMouseXYRelative().toFloat(), true, 0);
+    }
+}
+
 #pragma mark - ActionListener
 
 void WilsonicMidiKeyboardComponent::actionListenerCallback(const String& message) {
     if (message == AppTuningModel::getAppTuningModelChangedMessage()) {
-        repaint();
+        _keyboardMappingChanged();
     } else if (message == WilsonicAppSkin::getAppSkinChangedMessage()) {
         repaint();
     }
