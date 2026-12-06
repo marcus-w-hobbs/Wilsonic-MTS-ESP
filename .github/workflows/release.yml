@@ -1,12 +1,16 @@
 name: release
 run-name: release ${{ inputs.version || github.ref_name }}
-# The release pipeline from plans/release-pipeline.md. Phases 2, 3 and 4: the
-# prepare, mac and windows jobs. The release job comes in Phase 5.
+# The release pipeline from plans/release-pipeline.md. Phases 2 to 5: the
+# prepare, mac, windows and release jobs.
 #
 # Runs on a v* tag push, by hand, and on pull requests that touch the
-# release tooling. A manual run never publishes anything in this phase: the
-# .pkg, the .exe, the dSYMs and the PDBs stay attached to the workflow run as
-# artifacts for 90 days.
+# release tooling. A tag push ends with a draft GitHub release that carries
+# the .pkg and the .exe, and so does a manual run with "publish" ticked.
+# Nothing here ever publishes: a draft is invisible to the public and to the
+# website until I click Publish on the release page. A manual run without
+# "publish" creates no release, and on every run the .pkg, the .exe, the
+# dSYMs and the PDBs stay attached to the workflow run as artifacts for 90
+# days.
 #
 # A tag push and a manual run sign the macOS package with the Developer ID
 # certificates, notarize it with Apple and staple the ticket (Phase 3). Six
@@ -23,7 +27,10 @@ run-name: release ${{ inputs.version || github.ref_name }}
 # reads no secrets: prepare forces signing=0 on pull_request, every step that
 # names a secret is skipped on that output, signing-keychain.sh refuses a
 # pull_request event on its own account, and the artifacts keep their
-# -unsigned suffix. Secrets are not available to pull requests from forks in
+# -unsigned suffix. It ends in release-dry-run, which downloads the two
+# installers the way the release job does and runs draft-release.sh with
+# --dry-run under a read-only token; the release job, the only one with
+# contents: write, does not run on a pull request at all. Secrets are not available to pull requests from forks in
 # any case. A dry run also builds without debug symbols and uploads no dSYMs
 # or PDBs: dsymutil on the universal binaries cost 65 and 47 minutes of the
 # 3 h 39 min job in run 43054238610, and a dry run only has to prove the
@@ -43,7 +50,7 @@ on:
         required: false
         type: string
       publish:
-        description: 'Create a draft GitHub release (reserved for the release job, Phase 5; ignored today)'
+        description: 'Create a draft GitHub release with both installers. A draft is not public until it is published by hand.'
         required: false
         type: boolean
         default: false
@@ -70,8 +77,13 @@ jobs:
       mac_asset: ${{ steps.version.outputs.mac_asset }}
       win_signing: ${{ steps.version.outputs.win_signing }}
       win_asset: ${{ steps.version.outputs.win_asset }}
+      mac_artifact: ${{ steps.version.outputs.mac_artifact }}
+      win_artifact: ${{ steps.version.outputs.win_artifact }}
+      publish: ${{ steps.version.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test the release script
+        run: release/github/test-draft-release.sh
       - name: Check version consistency
         run: scripts/check-version.sh
       - name: Check tag matches VERSION.txt
@@ -90,7 +102,7 @@ jobs:
         id: version
         env:
           EVENT_NAME: ${{ github.event_name }}
-          PUBLISH: ${{ inputs.publish || false }}
+          PUBLISH_INPUT: ${{ inputs.publish || false }}
         run: |
           version="$(tr -d '[:space:]' < VERSION.txt)"
           case "$version" in
@@ -126,6 +138,17 @@ jobs:
           else
             win_asset="Wilsonic_Win64_v${version}-unsigned.exe"
           fi
+          # The mac and windows jobs upload each installer in an artifact
+          # named after the file without its extension.
+          mac_artifact="${mac_asset%.pkg}"
+          win_artifact="${win_asset%.exe}"
+          # A draft release is created on a v* tag push, and on a manual run
+          # only when "publish" is ticked. Never on a pull request.
+          publish=false
+          case "$EVENT_NAME" in
+            push)              publish=true ;;
+            workflow_dispatch) if [ "$PUBLISH_INPUT" = "true" ]; then publish=true; fi ;;
+          esac
           {
             echo "version=$version"
             echo "is_prerelease=$is_prerelease"
@@ -135,8 +158,11 @@ jobs:
             echo "mac_asset=$mac_asset"
             echo "win_signing=$win_signing"
             echo "win_asset=$win_asset"
+            echo "mac_artifact=$mac_artifact"
+            echo "win_artifact=$win_artifact"
+            echo "publish=$publish"
           } >> "$GITHUB_OUTPUT"
-          echo "version $version, prerelease $is_prerelease, dry run $dry_run, signing $signing, debug symbols $debug_symbols, mac asset $mac_asset, windows signing $win_signing, windows asset $win_asset, publish $PUBLISH"
+          echo "version $version, prerelease $is_prerelease, dry run $dry_run, signing $signing, debug symbols $debug_symbols, mac asset $mac_asset, windows signing $win_signing, windows asset $win_asset, publish $publish"
 
   mac:
     needs: prepare
@@ -511,3 +537,82 @@ jobs:
           name: Wilsonic_Win64_v${{ env.VERSION }}-PDBs
           path: Builds/VisualStudio2022*/x64/Release/**/*.pdb
           if-no-files-found: warn
+
+  # Phase 5. Runs after both installers exist, on a v* tag push and on a
+  # manual run with "publish" ticked. It downloads the two installer artifacts
+  # (never the dSYMs, PDBs or build logs) and hands them to
+  # draft-release.sh, which creates a draft release with generated notes and
+  # the sha256 of each file. The files keep the names they were built with,
+  # so the Windows installer is attached as -unsigned.exe while it is
+  # unsigned. A version with a suffix, 0.45.0-beta, becomes a pre-release.
+  #
+  # This is the only job with a token that can write, and it runs none of the
+  # build: it checks out the scripts, downloads two files and calls gh.
+  # On a tag push the tag already exists. On a manual run it does not, and
+  # GitHub creates it at the commit this run built when the draft is
+  # published, so prepare has already checked that VERSION.txt on that commit
+  # is the version being released.
+  release:
+    needs: [prepare, mac, windows]
+    if: needs.prepare.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the macOS installer
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.mac_artifact }}
+          path: release/out
+      - name: Download the Windows installer
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.win_artifact }}
+          path: release/out
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          IS_PRERELEASE: ${{ needs.prepare.outputs.is_prerelease }}
+          MAC_ASSET: ${{ needs.prepare.outputs.mac_asset }}
+          WIN_ASSET: ${{ needs.prepare.outputs.win_asset }}
+        run: |
+          flags=()
+          if [ "$IS_PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          release/github/draft-release.sh --version "$VERSION" --target "$GITHUB_SHA" \
+            "${flags[@]}" "release/out/$MAC_ASSET" "release/out/$WIN_ASSET"
+
+  # The same downloads and the same script as the release job, with --dry-run
+  # and a read-only token, on every run that does not create a release: a
+  # pull request and a manual run without "publish". It proves the artifact
+  # names, the file checks and the notes header before a tag depends on them.
+  release-dry-run:
+    needs: [prepare, mac, windows]
+    if: needs.prepare.outputs.publish != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the macOS installer
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.mac_artifact }}
+          path: release/out
+      - name: Download the Windows installer
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.win_artifact }}
+          path: release/out
+      - name: Dry-run the draft release
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          IS_PRERELEASE: ${{ needs.prepare.outputs.is_prerelease }}
+          MAC_ASSET: ${{ needs.prepare.outputs.mac_asset }}
+          WIN_ASSET: ${{ needs.prepare.outputs.win_asset }}
+        run: |
+          flags=(--dry-run)
+          if [ "$IS_PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          release/github/draft-release.sh --version "$VERSION" --target "$GITHUB_SHA" \
+            "${flags[@]}" "release/out/$MAC_ASSET" "release/out/$WIN_ASSET"

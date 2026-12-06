@@ -5,7 +5,8 @@ and the phases it is built in are in [plans/release-pipeline.md](../plans/releas
 As of Phase 3 a tag push or a manual run builds the macOS package signed
 with my Developer ID certificates, notarized by Apple and stapled. The
 Windows installer is built unsigned. A pull request builds both unsigned as
-a dry run. The GitHub release itself is a later phase.
+a dry run. As of Phase 5 a tag push ends with a draft GitHub release that
+has both installers attached, and I publish it by hand after testing them.
 
 ## What is here
 
@@ -28,6 +29,8 @@ a dry run. The GitHub release itself is a later phase.
 | `windows/build-installer.sh` | Checks libMTS against `PIN`, checks the products are x64, and runs Inno Setup's `ISCC.exe` on `wilsonic.iss`. |
 | `windows/smoke-install.ps1` | Installs an installer silently, checks what landed, and uninstalls. With `-UpgradeFrom` it installs an older installer first. For the CI runner or a VM. |
 | `windows/test-windows-scripts.sh` | Test for the scripts above. It fakes `msbuild`, `ISCC.exe` and the build products, so it runs on a Mac. |
+| `github/draft-release.sh` | Creates the draft GitHub release for one version with `gh` and attaches the `.pkg` and the `.exe`. It checks the two files are the installers for that version, refuses an unsigned macOS package, a pull request and a tag that already has a release, and puts the sha256 of each file in front of the generated notes. `--dry-run` does the checks and prints the command. |
+| `github/test-draft-release.sh` | Test for `draft-release.sh`. It fakes `gh`, so it never talks to GitHub. |
 | `mts-esp/` | ODDSound's libMTS 1.03 as vendored: the universal `Mac/libMTS.dylib`, both Windows `LIBMTS.dll`, `MTS-ESP.conf`, their 0BSD `LICENSE`, and `PIN`. |
 | `mts-esp/PIN` | The ODDSound commit, the libMTS version from their changelog, and the sha256 of each binary. `build-pkg.sh` refuses to package if a file does not match. |
 
@@ -376,10 +379,43 @@ that runs on Windows Server with no audio host, so it does not tell me that
 the VST3 loads in Live or that a tuning reaches a client. I still have to do
 that by hand on a Windows machine.
 
-The `publish` input is accepted and ignored. It belongs to the `release` job
-in Phase 5. The only steps that read a secret are the secrets check, the signing
-setup and the notarization in the `mac` job, and all three are skipped on a
-pull request.
+The `release` job runs last, on a tag push and on a manual run with the
+`publish` input ticked. It downloads the two installer artifacts and calls
+`github/draft-release.sh`, which creates a draft release named
+`Wilsonic <version>` on tag `v<version>`. A version with a suffix such as
+`0.45.0-beta` is marked as a pre-release. The notes are the sha256 of each
+installer followed by GitHub's generated list of merged pull requests since
+the last release, grouped by the labels in `.github/release.yml`. On every
+other run `release-dry-run` does the same downloads and runs the script with
+`--dry-run`, so the artifact names and the file checks are tried out on each
+pull request. The only steps that read a secret are the secrets check, the
+signing setup and the notarization in the `mac` job, and all three are
+skipped on a pull request. The `release` job is the only one whose token can
+write to the repository, and it does not run on a pull request.
+
+## Cutting a release
+
+```bash
+scripts/set-version.sh 0.44.0        # only when VERSION.txt is not already the version
+git tag v0.44.0 && git push origin v0.44.0
+```
+
+The tag has to equal `v$(cat VERSION.txt)` on the tagged commit, and
+`prepare` fails the run in the first minute when it does not. About three and
+a half hours later the releases page has a draft with
+`Wilsonic_Mac_v0.44.0.pkg` and `Wilsonic_Win64_v0.44.0-unsigned.exe`. A draft
+is visible only to me, and the website does not see it. I download both
+files from the draft, install them over the previous version, run the checks
+in the test gate of the plan, edit the notes and click Publish. Publishing
+fires `website-deploy-hook.yml`, and the download buttons on the website
+point at the new installers about a minute later.
+
+If a test fails I delete the draft and the tag, fix the problem and tag
+again. If only the `release` job failed, I delete any draft it left behind
+and re-run that one job from the run page, which reuses the installers that
+were already built. A manual run with `publish` ticked makes the same draft
+without a tag, and GitHub then creates the tag at the commit that was built
+when I publish.
 
 To try it by hand:
 

@@ -250,6 +250,8 @@ gives for a release,
 `Wilsonic_Win64_v0.45.0-beta.exe`, has no suffix, so Phase 5 has to decide
 whether the release job publishes the file under its `-unsigned` name or
 renames it. Revisit in Phase 5, and again when a certificate exists.
+Phase 5 decided it on 2026-12-05: the file is published under its
+`-unsigned` name. See that entry below.
 
 ### 2026-11-15: bash scripts under Git Bash, Inno Setup from the runner image, and a silent install on the runner
 
@@ -435,6 +437,75 @@ mismatches, all in the controller bundles. It does not check that the
 binary exports the factory symbol, and it does not check the Windows
 products. Revisit if a product is added, or if a code ever has to change on
 purpose.
+
+### 2026-12-05: the next release is 0.44.0
+
+Decision 10 in the table says `0.45.0-beta`, and I have changed my mind:
+the next version is 0.44. `VERSION.txt` already holds `0.44.0`, so the tag
+is `v0.44.0`. It has no suffix, so the draft is an ordinary release and not
+a pre-release. The examples further down this file still say
+`0.45.0-beta`, and they are examples of the naming rule only.
+
+### 2026-12-05: I installed the pipeline's installers on a Mac and on Windows
+
+Phases 3 and 4 were both merged with "not yet installed on a real machine"
+against them. I have now installed the signed macOS package and the Windows
+installer from the pipeline and both work. I did not write down the run
+number at the time, which I should have, so this entry records the date and
+the result only.
+
+### 2026-12-05: the release job only ever drafts, and it attaches the files as built (Phase 5)
+
+The `release` job runs after `mac` and `windows` on a tag push, and on a
+manual run when `publish` is ticked. It creates a draft with
+`gh release create --draft --generate-notes`, so nothing reaches the public
+or the website until I publish by hand, which is the test gate in decision
+11. These are the choices I made while building it:
+
+- The Windows installer is attached as `Wilsonic_Win64_v<version>-unsigned.exe`.
+  Renaming it would mean the file I tested from the workflow run and the
+  file on the release page have different names, and the suffix is true:
+  the file is unsigned and SmartScreen will say so. The notes carry one
+  sentence about it. The website's picker already accepts both names and
+  prefers a signed one when both exist. When a certificate exists the
+  suffix goes away at the source, in `prepare`.
+- An unsigned macOS package is never attached. `draft-release.sh` refuses
+  one outside `--dry-run`, as a second check behind the workflow.
+- The notes start with the sha256 of each installer, so anyone can check a
+  download and the next pipeline can pin this release for the Windows
+  upgrade smoke test.
+- The logic is in `release/github/draft-release.sh` with a test that fakes
+  `gh`, like the other release scripts, so it is exercised on a Mac and in
+  `prepare` on every run without touching GitHub.
+- Only the `release` job has `contents: write`. It builds nothing and does
+  not run on pull requests. A separate `release-dry-run` job with the
+  default read-only token does the same downloads and runs the script with
+  `--dry-run` on pull requests and on manual runs without `publish`. I
+  wanted the artifact names proven on a pull request, because finding a
+  wrong name at the end of a three and a half hour tag build would cost a
+  whole rebuild. Two jobs duplicate a dozen lines of YAML, and I accepted
+  that because `permissions` cannot depend on the event.
+- An existing release for the tag stops the job before anything is created.
+  GitHub allows several drafts with one tag name, so a re-run would
+  otherwise leave two. The message says to delete the draft and run the job
+  again, and re-running only that job reuses the installers already built.
+- The dSYMs and PDBs are not attached. They stay on the workflow run for 90
+  days. The dSYMs are 1.9 GB, close to GitHub's 2 GB limit per asset, and
+  users do not need them. Revisit if I need to symbolicate a crash from a
+  release older than 90 days.
+- `.github/release.yml` groups the notes by the labels the repository
+  already has (`enhancement`, `bug`, `documentation`) and puts everything
+  else under "Other changes". I label very few pull requests today, so most
+  of the list lands there and I edit it before publishing. This partly
+  answers open question 6 without creating new labels.
+- `website-deploy-hook.yml` now also runs on `release: published`. That line
+  belongs to Phase 6 in the table, and I added it here because the website
+  side merged first (wilsonic-website #12) and this is the last piece that
+  makes a publish show up on the site within a minute instead of an hour.
+
+What this has not been through: a real tag. The script test passes and the
+dry run exercises the downloads, and the first real `gh release create` from
+the runner will be the `v0.44.0` tag or a manual run with `publish` ticked.
 
 ## Facts that shape the design
 
@@ -790,10 +861,10 @@ What has to happen on a calendar, whether or not there is a release.
 | 0 | Apple secrets in place | `security find-identity` inside a manual workflow run lists both Developer ID certs | Complete, 2026-11-16 |
 | 1 | `VERSION.txt`, `set-version.sh`, `check-version.sh`, CI check on PRs | A PR that edits `version.h` by hand fails CI | Merged, #83 |
 | 2 | `release/mac/*`, `mac` job, manual run unsigned | `.pkg` artifact installs on M2 with `SIGNING=0` semantics | Merged, #84, #85 and #86 |
-| 3 | `mac` job signed and notarized | `spctl --assess --type install` passes on the downloaded `.pkg` | Merged 2026-11-16, #89. Run 43988398507 produced the signed package. Not yet installed on a real Mac |
-| 4 | `release/windows/*`, `windows` job | `.exe` artifact installs on claw or a Windows VM | Merged 2026-11-16, #88. Not yet installed on a real Windows machine |
-| 5 | `release` job, draft pre-release, generated notes | Tag `v0.45.0-beta` produces a draft with two assets and a notes body | |
-| 6 | Website reads releases, hook on publish | Publishing the draft changes the download buttons within a few minutes | |
+| 3 | `mac` job signed and notarized | `spctl --assess --type install` passes on the downloaded `.pkg` | Merged 2026-11-16, #89. Run 43988398507 produced the signed package. Installed on a Mac and working, 2026-12-05 |
+| 4 | `release/windows/*`, `windows` job | `.exe` artifact installs on claw or a Windows VM | Merged 2026-11-16, #88. Installed on Windows and working, 2026-12-05 |
+| 5 | `release` job, draft release, generated notes | Tag `v0.44.0` produces a draft with two assets and a notes body | Built 2026-12-05. Not yet run on a real tag |
+| 6 | Website reads releases, hook on publish | Publishing the draft changes the download buttons within a few minutes | Website side merged, wilsonic-website #12. Hook trigger added with Phase 5. Not yet seen with a real publish |
 | 7 | Docs check and manual updates | `check-release-docs.sh` passes on main | |
 | 8 | `mts-esp-bump.yml` | Manual run against a fake older `PIN` opens a PR | |
 | 9 | Installer repo archived | Repo shows Archived on GitHub | |

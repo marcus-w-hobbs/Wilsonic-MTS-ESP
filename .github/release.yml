@@ -1,0 +1,15 @@
+# Categories for the notes GitHub generates for a release ("gh release create
+# --generate-notes" in release/github/draft-release.sh). A merged pull
+# request lands under the first category whose label it carries, and under
+# "Other changes" when it has none of them, so nothing is left out. I edit
+# the draft's notes before I publish.
+changelog:
+  categories:
+    - title: New
+      labels: [enhancement]
+    - title: Fixed
+      labels: [bug]
+    - title: Documentation
+      labels: [documentation]
+    - title: Other changes
+      labels: ['*']

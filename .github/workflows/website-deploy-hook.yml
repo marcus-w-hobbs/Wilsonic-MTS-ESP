@@ -1,4 +1,6 @@
-# Rebuilds wilsonic.co when documentation or research content merges to main.
+# Rebuilds wilsonic.co when documentation or research content merges to main,
+# and when I publish a release, so the download buttons pick up the new
+# installers within about a minute.
 #
 # The website renders docs/manual, docs/blog, and the research notes directly
 # from this repository with a one-hour ISR cache; this hook turns that hour
@@ -19,6 +21,10 @@ on:
     paths:
       - "docs/**"
       - "README.md"
+  # Publishing a draft by hand on the release page fires this. The website
+  # reads the newest published release for its download buttons.
+  release:
+    types: [published]
 
 jobs:
   trigger-website-rebuild:
