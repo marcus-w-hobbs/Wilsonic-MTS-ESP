@@ -76,7 +76,7 @@ build/RecurrenceRelation_verbatim.cpp: $(SRC)/RecurrenceRelation.cpp
 # -DNDEBUG compiles jassert out, as in the shipped plugin, so the test
 # sees release behaviour (a hang) and not a debug abort.
 test_recurrence: test_recurrence.cpp build/RecurrenceRelation_verbatim.cpp $(CORE_SRCS)
-	$(CXX) $(CXXFLAGS) -DNDEBUG $^ -o $@
+	$(CXX) $(CXXFLAGS) -O2 -DNDEBUG $^ -o $@
 
 # Headless research tool (built on demand, not part of `run`): emits real
 # scale generation + analyzer counts as JSON for experiments/triads/.

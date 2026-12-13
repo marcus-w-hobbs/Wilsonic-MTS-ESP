@@ -111,15 +111,20 @@ void testHarmonicExtremesOfEveryOtherSetting()
     {
         for (unsigned long seedSpace : {0ul, 1ul}) // Frequency, Period
         {
+            // Harmonic goes first so every update on the way stops as soon
+            // as it diverges. In Arithmetic, a 1/8 coefficient can grow too
+            // slowly to diverge, and each update then runs all 500
+            // iterations, which is slow on the CI runner without being a hang.
             Harness h;
-            h.rr.setNumberOfTerms(128);
-            h.rr.setOffset(127);
+            h.rr.setSumTypeByIndex(1);
+            h.rr.setSeedSpaceByIndex(seedSpace);
             for (unsigned long k = 1; k <= 9; k++)
             {
                 h.rr.setCoefficientByIndex(coefficient, k);
             }
-            h.rr.setSeedSpaceByIndex(seedSpace);
-            h.rr.setSumTypeByIndex(1);
+            h.divergences = 0;
+            h.rr.setNumberOfTerms(128);
+            h.rr.setOffset(127);
             CHECK(h.divergences >= 1);
         }
     }
