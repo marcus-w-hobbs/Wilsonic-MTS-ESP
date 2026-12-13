@@ -2,8 +2,15 @@ name: plugin
 run-name: plugin lane
 # Plugin-lane gate (see CONTRIBUTING.md): full JUCE builds on Linux + macOS,
 # C++ unit tests, and the research-seam CLI build. Runs on PRs (fork or
-# same-repo) and on pushes to main. Path-filtered so research-only changes
-# don't pay for two JUCE builds.
+# same-repo) and on pushes to main.
+#
+# build_linux and build_mac are required checks on main, so they must report
+# on EVERY pull request, or a research or chore PR would wait forever for
+# checks that never start. So pull_request has no path filter. The `changes`
+# job looks at what the PR touches, and the two builds only do real work
+# when a plugin path changed. Otherwise they are skipped, and GitHub counts
+# a skipped required check as passing, so research-only changes still don't
+# pay for two JUCE builds. Keep PLUGIN_PATHS in step with the push filter.
 on:
   push:
     branches: [main]
@@ -16,16 +23,40 @@ on:
       - 'version.h'
       - '.github/workflows/plugin.yml'
   pull_request:
-    paths:
-      - 'Source/**'
-      - 'tests/**'
-      - 'Resources/**'
-      - 'Tunings/**'
-      - '*.jucer'
-      - 'version.h'
-      - '.github/workflows/plugin.yml'
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      plugin: ${{ steps.diff.outputs.plugin }}
+    steps:
+      - name: Check out repository code
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Did a plugin path change?
+        id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          PLUGIN_PATHS: '^(Source/|tests/|Resources/|Tunings/|[^/]*\.jucer$|version\.h$|\.github/workflows/plugin\.yml$)'
+        run: |
+          # A push to main already passed the path filter above.
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "plugin=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The checkout is GitHub's test merge of the PR into main, so its
+          # first parent is main and this diff is exactly what the PR changes.
+          changed="$(git diff --name-only HEAD^1 HEAD)"
+          echo "$changed"
+          if echo "$changed" | grep -Eq "$PLUGIN_PATHS"; then
+            echo "plugin=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "plugin=false" >> "$GITHUB_OUTPUT"
+          fi
   build_linux:
+    needs: changes
+    if: needs.changes.outputs.plugin == 'true'
     runs-on: ubuntu-22.04
     steps:
       - name: Check out repository code
@@ -87,6 +118,8 @@ jobs:
             name: Wilsonic_Linux_${{ github.sha }}
             path: upload
   build_mac:
+    needs: changes
+    if: needs.changes.outputs.plugin == 'true'
     runs-on: macos-15
     steps:
       - name: Check out repository code
