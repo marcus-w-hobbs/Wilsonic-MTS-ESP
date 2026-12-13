@@ -26,6 +26,15 @@
       if a refactor moved code that `experiments/triads/cpp_mirror.py` cites
       by line range, say so here
 
+## Manual
+
+<!-- Plugin PRs: if a user can see or hear this change, update the chapter
+     in docs/manual/ in this same PR (see CONTRIBUTING.md), and add a
+     docs/manual/screenshots.json entry for a new view. -->
+
+- [ ] `docs/manual/` is updated in this PR
+- [ ] Nothing here is visible to a user
+
 ## Test plan
 
 <!-- Plugin: local build + `make -C tests run`. Research: harness suite +

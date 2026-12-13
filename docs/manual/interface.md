@@ -42,6 +42,28 @@ frequencies:
 These triads audibly lock in — their difference tones reinforce instead of
 beating — and the keyboard highlights them as you play.
 
+Since version 0.44 the keyboard can also mark **geometric triads**, where
+the middle note is the
+[geometric mean](https://en.wikipedia.org/wiki/Geometric_mean) of the outer
+two. They have their own button beside the keyboard, and it is off by
+default, so the keyboard looks the way it did until you turn it on. Equal
+temperaments and Moments of Symmetry scales have many geometric triads, so
+expect dense rows there.
+
+The analysis counts a note as the mean when it is within 0.865 cents of it,
+and that tolerance is the same everywhere in the octave.
+
+### Out-of-range keys
+
+A scale with few notes per octave stretches the 128 MIDI keys across many
+octaves, so the outer keys can land below 4 Hz or above 21 kHz. Since
+version 0.44 Wilsonic mutes those keys by default and draws them grey on the
+keyboard, which matches what Ableton Live 12 does with its own tuning
+systems. If you would rather hear them, click the MTS-ESP status light at
+the top right, open **Out-of-range keys (below 4 Hz or above 21 kHz)** and
+choose **Play anyway**. The setting is saved per machine, so it is not part
+of a preset or a DAW session.
+
 ### Keyboard toggles
 
 ![The interface in Gral keyboard mode with the toggle controls visible](images/keyboard-controls.jpg)

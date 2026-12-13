@@ -395,6 +395,22 @@ write to the repository, and it does not run on a pull request.
 
 ## Cutting a release
 
+The short way is to tell Claude Code in this repository that I am ready,
+with `/cut-release 0.45.0`. The skill in `.claude/skills/cut-release/` then
+opens one pull request with the version bump, the release notes in
+`release/notes/v0.45.0.md`, the manual changes and the social posts in
+`release/social/v0.45.0.md`. After I merge it, the session pushes the tag,
+and when the draft exists it regenerates the manual's screenshots from the
+release package with `scripts/screenshots-from-pkg.sh` and walks me through
+the installer tests. Publishing the draft and posting the announcement stay
+with me. The steps underneath are what the skill runs, and they work by hand
+as well.
+
+When `release/notes/v<version>.md` exists on the tagged commit, the draft's
+body is that file, with the table of installers and checksums in place of
+its `<!-- installers -->` line. Without the file the draft gets GitHub's
+generated notes, as before.
+
 ```bash
 scripts/set-version.sh 0.44.0        # only when VERSION.txt is not already the version
 git tag v0.44.0 && git push origin v0.44.0

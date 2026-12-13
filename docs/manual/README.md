@@ -14,9 +14,10 @@ would rather hear about the next gap sooner.
 2. [Which Wilsonic Is Which](which-wilsonic.md) — Wilsonic, WilsonicController, and Wilsonic for iOS
 3. [Installation](installation.md) — macOS and Windows, and the MTS-ESP status indicator
 4. [MTS-ESP and Your DAW](daw-setup.md) — what MTS-ESP is and how to retune your synths
-5. [The Interface](interface.md) — the microtonal keyboard, the pitch wheel, and Favorites
-6. [Scale Designs](scale-designs.md) — all of the scale designs, one section each
-7. [Troubleshooting](troubleshooting.md) — answers to the questions I get most
+5. [Exporting for Ableton Live (.ascl)](ableton-live-ascl-export.md) — play a Wilsonic tuning in a Live Set that has no MTS-ESP
+6. [The Interface](interface.md) — the microtonal keyboard, the pitch wheel, and Favorites
+7. [Scale Designs](scale-designs.md) — all of the scale designs, one section each
+8. [Troubleshooting](troubleshooting.md) — answers to the questions I get most
 
 ## Editing
 

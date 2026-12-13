@@ -27,6 +27,15 @@
         "CPSD": 7,
         "APPTUNINGNOTENUMBERMIDDLEC": 52
       }
+    },
+    {
+      "output": "euler-genus-6-genus-space.png",
+      "design": "Euler Genus 6",
+      "params": {
+        "EULERGENUS6": "||EulerGenus_6_A_B_C_D_E_F||CPS_6_3_A_B_C_D_E_F__CPS_5_2_A_B_C_D_E__X_F",
+        "EULERGENUS6GENUSSPACE": 1,
+        "APPTUNINGNOTENUMBERMIDDLEC": 60
+      }
     }
   ]
 }

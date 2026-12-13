@@ -507,6 +507,55 @@ What this has not been through: a real tag. The script test passes and the
 dry run exercises the downloads, and the first real `gh release create` from
 the runner will be the `v0.44.0` tag or a manual run with `publish` ticked.
 
+### 2026-12-12: one signal cuts a release, and the notes are written before the tag
+
+I wanted to be able to merge tested features and then say once that I am
+ready to release. The pieces were already there, and what was missing was
+the order they run in and a few gaps between them, so the Claude Code
+session of this date added a project skill, `/cut-release <version>`, in
+`.claude/skills/cut-release/`. It prepares one pull request with the version
+bump, the release notes, the manual changes and the social posts, and after
+I merge it the session pushes the tag.
+
+The release notes now live in `release/notes/v<version>.md` and are reviewed
+in that pull request. `draft-release.sh` takes them with `--notes`, puts the
+table of installers where the file says `<!-- installers -->`, and leaves
+GitHub's generated notes out. For 0.44.0 the notes were edited into the
+draft by hand after the build, which meant nobody reviewed them and a
+deleted draft would have lost them. I backfilled `release/notes/v0.44.0.md`
+from that draft as the example to follow.
+
+The social posts are drafts in `release/social/v<version>.md`, and I post
+them by hand. Nothing in the pipeline posts for me, because an announcement
+should go out after I have seen the website show the new installers.
+
+The manual's screenshots are regenerated from the release package itself.
+`scripts/screenshots-from-pkg.sh` expands the `.pkg` without installing it
+and runs the standalone's snapshot mode, so the pictures come from the
+binary that users download. Run against the 0.44.0 package on my M2 it
+wrote both manifest entries, and the capture shows "Wilsonic registered as
+MTS-ESP Source", so the signed standalone does load ODDSound's library on
+this machine, which bears on open question 7. Only two screens are in the
+snapshot manifest today, and the other pictures in the manual are still
+captured by hand.
+
+The same day I asked why Genus Space, which shipped in 0.44.0, had no page
+in the manual. The feature pull request could only touch `Source/` under the
+lane rules, and nothing afterwards asked for the documentation, and when the
+session checked it found that none of the five new features in 0.44.0 were
+in the manual. So a plugin pull request that changes what a user sees or
+hears now updates `docs/manual/` in the same pull request (CONTRIBUTING.md
+and a box in the template), and `/cut-release` checks every New and Changed
+item in the notes against the manual before the tag. The five were written
+up in the pull request that added the skill, with the Genus Space picture
+taken from the 0.44.0 package.
+
+The website needs no change per release. It reads the newest published
+release for the download buttons and renders `docs/manual` from `main`, and
+the deploy hook fires on both. The tag stays a separate step after the merge
+because the tag has to point at the merged commit, and publishing stays a
+click of mine after the installer tests.
+
 ## Facts that shape the design
 
 - This repo is public, so GitHub-hosted runners cost nothing, macOS included.
@@ -865,7 +914,7 @@ What has to happen on a calendar, whether or not there is a release.
 | 4 | `release/windows/*`, `windows` job | `.exe` artifact installs on claw or a Windows VM | Merged 2026-11-16, #88. Installed on Windows and working, 2026-12-05 |
 | 5 | `release` job, draft release, generated notes | Tag `v0.44.0` produces a draft with two assets and a notes body | Built 2026-12-05. Not yet run on a real tag |
 | 6 | Website reads releases, hook on publish | Publishing the draft changes the download buttons within a few minutes | Website side merged, wilsonic-website #12. Hook trigger added with Phase 5. Not yet seen with a real publish |
-| 7 | Docs check and manual updates | `check-release-docs.sh` passes on main | |
+| 7 | Docs check and manual updates | `check-release-docs.sh` passes on main | Manual updates are a step of `/cut-release` since 2026-12-12. The docs check script is not written |
 | 8 | `mts-esp-bump.yml` | Manual run against a fake older `PIN` opens a PR | |
 | 9 | Installer repo archived | Repo shows Archived on GitHub | |
 
