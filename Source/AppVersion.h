@@ -56,6 +56,17 @@ public:
         return String(WilsonicProcessorConstants::identifier);
     }
 
+    // year this translation unit was compiled, for the copyright line.
+    // __DATE__ is "Mmm dd yyyy", so the year is the last four characters.
+    // A clean release build stamps the build year; honours SOURCE_DATE_EPOCH
+    // under clang/gcc for reproducible builds.
+    static const String getCopyrightYear()
+    {
+        static constexpr char buildDate[] = __DATE__;
+        static_assert (sizeof (buildDate) == 12, "__DATE__ is expected to be 'Mmm dd yyyy'");
+        return String (buildDate + 7, 4);
+    }
+
     static const String getDocumentationURL()
     {
         return String ("https://wilsonic.co/documentation/documentation-mts-esp/");

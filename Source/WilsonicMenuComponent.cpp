@@ -262,7 +262,7 @@ void WilsonicMenuComponent::_popupMenuHelper()
     _menu.addItem(disabledID, version, false);
 
     // by Marcus Satellite
-    _menu.addItem(disabledID, "(c) 2023 Marcus Satellite", false);
+    _menu.addItem(disabledID, "(c) " + AppVersion::getCopyrightYear() + " Marcus Satellite", false);
 
     // --
     _menu.addSeparator();
