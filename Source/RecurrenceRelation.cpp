@@ -618,18 +618,21 @@ void RecurrenceRelation::_updateRecurrenceRelation()
             auto const sum = a + b;
             f = (sum > 1e-10f) ? (a * b) / sum : 0.f;
         }
-        if(std::isnan(f) || std::isinf(f) || f < 0)
+        // A term must be a positive, finite frequency. The arithmetic sum
+        // can overflow to inf, and the harmonic sum shrinks every term until
+        // it reaches 0, which octaveReduce cannot fold into the period.
+        if(!std::isfinite(f) || !(f > 0.f))
         {
             _log += "\n! \n! Sequence did not converge.\n";
             if(_divergenceCompletionBlock != nullptr)
             {
                 _divergenceCompletionBlock();
-                return;
             }
             else
             {
                 jassertfalse;
             }
+            return;
         }
         auto const mtf = make_shared<Microtone>(f);
         raw_ma.addMicrotone(mtf);
