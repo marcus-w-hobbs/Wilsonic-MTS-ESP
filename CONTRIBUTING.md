@@ -22,6 +22,12 @@ Rules that make parallelism safe:
 1. **One lane per PR.** A PR that touches both `Source/` and `experiments/`
    will be asked to split. (Exception: the maintainer may land cross-lane
    changes, e.g. a seam migration — see below.)
+   A plugin PR that changes what a user sees or hears **also updates
+   `docs/manual/` in the same PR**. This is the one place a plugin PR
+   reaches into `docs/`, and it exists because Genus Space shipped in 0.44
+   with no page in the manual: the feature PR could only touch `Source/`,
+   and nothing asked for the documentation afterwards. The PR template has
+   a box for it, and `/cut-release` checks the manual again before a tag.
 2. **The research firewall is one-way.** Research code *reads* plugin source
    (to build its bit-exact mirror) but **never edits it**. Bugs the harness
    finds in `Source/` are filed as GitHub issues, not fixed in research PRs.

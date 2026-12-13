@@ -541,8 +541,9 @@ jobs:
   # Phase 5. Runs after both installers exist, on a v* tag push and on a
   # manual run with "publish" ticked. It downloads the two installer artifacts
   # (never the dSYMs, PDBs or build logs) and hands them to
-  # draft-release.sh, which creates a draft release with generated notes and
-  # the sha256 of each file. The files keep the names they were built with,
+  # draft-release.sh, which creates a draft release with the sha256 of each
+  # file and the notes in release/notes/v<version>.md, or GitHub's generated
+  # notes when that file does not exist. The files keep the names they were built with,
   # so the Windows installer is attached as -unsigned.exe while it is
   # unsigned. A version with a suffix, 0.45.0-beta, becomes a pre-release.
   #
@@ -581,6 +582,9 @@ jobs:
         run: |
           flags=()
           if [ "$IS_PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          # The notes I wrote for this version, when the tagged commit has them.
+          # An empty file is passed on too, so the script refuses it.
+          if [ -e "release/notes/v$VERSION.md" ]; then flags+=(--notes "release/notes/v$VERSION.md"); fi
           release/github/draft-release.sh --version "$VERSION" --target "$GITHUB_SHA" \
             "${flags[@]}" "release/out/$MAC_ASSET" "release/out/$WIN_ASSET"
 
@@ -614,5 +618,8 @@ jobs:
         run: |
           flags=(--dry-run)
           if [ "$IS_PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          # The notes I wrote for this version, when the tagged commit has them.
+          # An empty file is passed on too, so the script refuses it.
+          if [ -e "release/notes/v$VERSION.md" ]; then flags+=(--notes "release/notes/v$VERSION.md"); fi
           release/github/draft-release.sh --version "$VERSION" --target "$GITHUB_SHA" \
             "${flags[@]}" "release/out/$MAC_ASSET" "release/out/$WIN_ASSET"

@@ -116,6 +116,39 @@ right. Ctrl-click navigates down into a subset, command-click navigates up
 into the superset, and the cursor keys move the selection in all four
 directions.
 
+### Genus Space
+
+![Euler Genus 6 with Genus Space on and a dekany selected inside the eikosany](images/euler-genus-6-genus-space.png)
+
+Genus Space is the toggle to the right of the seeds, and it is new in
+version 0.44. I built it because I wanted to move between the hexanies and
+dekanies of one genus while everything I had recorded kept playing the right
+pitches.
+
+With the toggle off, selecting a subset makes that subset the tuning, so the
+tuning table that MTS-ESP sends changes and the same MIDI note plays a
+different pitch than it did a moment ago. With the toggle on, the set you
+first drilled into from the main page, the eikosany for example, stays as
+the tuning table and the MIDI mapping, and selecting a subset below it
+changes only which keys the keyboard shows.
+In the picture above the eikosany is the tuning table, a dekany is selected,
+and the keyboard shows the ten notes of that dekany on the MIDI note numbers
+they already have in the eikosany. That is why the note numbers along the
+bottom of the keyboard skip.
+
+While Genus Space is on:
+
+- The pitch wheel keeps drawing the full set, and it dims the notes that are
+  outside the selected subset.
+- The arrow keys select subsets while the keyboard has focus, so I can step
+  through the subsets while I play.
+- A part recorded in your DAW keeps its pitches when you change subsets,
+  because the tuning table has not changed. The subset is a view of which
+  notes to play.
+- The toggle is an automatable parameter, named "Euler Genus 6|Genus Space"
+  in your DAW, and it is off by default, so existing sessions behave as they
+  did.
+
 The Combination Product Sets and Euler Genus 6 designs implement these
 canonical papers:
 
@@ -145,6 +178,16 @@ is a sum of earlier terms, these scales optimize for difference tones.
    term.
 
 The final scale is sorted as if octave-reduced, and the period is 2.
+
+Version 0.44 added two controls to this design, and both can be automated:
+
+- **Sum Type** chooses how each new term is made from the earlier ones.
+  Arithmetic is the plain sum a+b that Erv used, and Harmonic is
+  ab/(a+b).
+- **Seed Space** chooses how the seeds are read. Frequency takes them as
+  they are, and Period inverts them first.
+
+Together they give four ways to generate a scale from the same seeds.
 
 ## Equal Temperament
 

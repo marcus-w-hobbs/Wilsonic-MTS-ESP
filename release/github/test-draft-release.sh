@@ -106,6 +106,32 @@ expect_rc "a suffix without --prerelease is refused" 1 "$LOG" "$SCRIPT" --versio
 expect_rc "--prerelease without a suffix is refused" 1 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --prerelease "$PKG" "$EXE"
 if [ -e "$CALLS" ]; then bad "gh was called for a refused version"; else ok "gh never called"; fi
 
+echo "written notes replace the generated ones"
+reset
+NOTES="$F/v0.44.0.md"
+printf 'This is what I built.\n\n<!-- installers -->\n\n## New\n\nGenus Space.\n' > "$NOTES"
+expect_rc "exit status 0" 0 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --notes "$NOTES" "$PKG" "$EXE"
+expect_no_grep "no generated notes" "--generate-notes" "$CALLS"
+expect_grep "body carries my notes" "This is what I built" "$CALLS.notes"
+expect_grep "body carries the package sha256" "$PKG_SHA" "$CALLS.notes"
+expect_no_grep "the marker is replaced" "<!-- installers -->" "$CALLS.notes"
+if [ "$(grep -n 'sha256' "$CALLS.notes" | head -1 | cut -d: -f1)" -lt "$(grep -n '^## New' "$CALLS.notes" | cut -d: -f1)" ]; then
+    ok "the table sits where the marker was"; else bad "the table sits where the marker was"; fi
+reset
+printf 'Intro.\r\n\r\n<!-- installers -->\r\n\r\n## New\r\n' > "$NOTES"
+expect_rc "notes with CRLF endings" 0 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --notes "$NOTES" "$PKG" "$EXE"
+expect_no_grep "the marker is still replaced" "<!-- installers -->" "$CALLS.notes"
+reset
+printf 'Notes with no marker.\n' > "$NOTES"
+expect_rc "notes without a marker" 0 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --notes "$NOTES" "$PKG" "$EXE"
+if [ "$(grep -n 'Notes with no marker' "$CALLS.notes" | cut -d: -f1)" -lt "$(grep -n 'sha256' "$CALLS.notes" | head -1 | cut -d: -f1)" ]; then
+    ok "the table goes at the end"; else bad "the table goes at the end"; fi
+reset
+expect_rc "a notes file that does not exist is refused" 1 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --notes "$F/nope.md" "$PKG" "$EXE"
+: > "$NOTES"
+expect_rc "an empty notes file is refused" 1 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --notes "$NOTES" "$PKG" "$EXE"
+if [ -e "$CALLS" ]; then bad "gh was called for refused notes"; else ok "gh never called"; fi
+
 echo "a dry run checks everything and creates nothing"
 reset
 expect_rc "exit status 0 with an unsigned package" 0 "$LOG" "$SCRIPT" --version 0.44.0 --target "$SHA" --dry-run \
