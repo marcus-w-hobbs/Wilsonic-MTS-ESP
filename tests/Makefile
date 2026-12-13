@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence
 RESEARCH_CLI = research_cli
 
 CORE_SRCS = \
@@ -66,6 +66,18 @@ test_outofband: test_outofband.cpp $(SRC)/TuningOutput.cpp $(CORE_SRCS)
 test_ascl: test_ascl.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
+# RecurrenceRelation.cpp quote-includes "WilsonicProcessor.h" for paint();
+# the verbatim copy in build/ picks up the stub in this directory instead.
+build/RecurrenceRelation_verbatim.cpp: $(SRC)/RecurrenceRelation.cpp
+	mkdir -p build
+	cp $< $@
+	cmp $< $@
+
+# -DNDEBUG compiles jassert out, as in the shipped plugin, so the test
+# sees release behaviour (a hang) and not a debug abort.
+test_recurrence: test_recurrence.cpp build/RecurrenceRelation_verbatim.cpp $(CORE_SRCS)
+	$(CXX) $(CXXFLAGS) -DNDEBUG $^ -o $@
+
 # Headless research tool (built on demand, not part of `run`): emits real
 # scale generation + analyzer counts as JSON for experiments/triads/.
 $(RESEARCH_CLI): research_cli.cpp $(CORE_SRCS)
@@ -76,6 +88,7 @@ run: $(TARGETS)
 	./test_tuning
 	./test_outofband
 	./test_ascl
+	./test_recurrence
 
 clean:
 	rm -rf $(TARGETS) $(RESEARCH_CLI) build

@@ -516,6 +516,12 @@ void Microtone::octaveReduce(float period) {
         float microtoneValue = _microtoneRational.floatValue();
         if(_space == Space::Linear) {
             jassert(microtoneValue > 0.f);
+            // release builds compile the jassert out, and the loops below
+            // never end for a value of 0, so fold it to unison instead
+            if(!(microtoneValue > 0.f) || !std::isfinite(microtoneValue)) {
+                _microtoneRational = Fraction(1, 1);
+                return;
+            }
             while(_microtoneRational.floatValue() >= _period)
                 _microtoneRational = _microtoneRational / period_r;
             while(_microtoneRational.floatValue() < 1.f)
@@ -546,6 +552,12 @@ void Microtone::octaveReduce(float period) {
         // Perform an octave reduction based on the space of the Microtone object
         if(_space == Space::Linear) {
             jassert(_microtoneNumber > 0.0f);
+            // release builds compile the jassert out, and the loops below
+            // never end for 0 or infinity, so fold it to unison instead
+            if(!(_microtoneNumber > 0.f) || !std::isfinite(_microtoneNumber)) {
+                _microtoneNumber = 1.f;
+                return;
+            }
             while(_microtoneNumber < 1.f)
                 _microtoneNumber *= _period;
             while(_microtoneNumber >= _period)

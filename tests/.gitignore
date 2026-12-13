@@ -4,3 +4,4 @@ research_cli
 build/
 test_outofband
 test_ascl
+test_recurrence
