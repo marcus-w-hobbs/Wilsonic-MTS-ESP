@@ -1,16 +1,16 @@
 name: plugin
 run-name: plugin lane
-# Plugin-lane gate (see CONTRIBUTING.md): full JUCE builds on Linux + macOS,
-# C++ unit tests, and the research-seam CLI build. Runs on PRs (fork or
+# Plugin-lane gate (see CONTRIBUTING.md): full JUCE builds on Linux, macOS
+# and Windows, C++ unit tests, and the research-seam CLI build. Runs on PRs (fork or
 # same-repo) and on pushes to main.
 #
-# build_linux and build_mac are required checks on main, so they must report
+# build_linux, build_mac and build_windows are required checks on main, so they must report
 # on EVERY pull request, or a research or chore PR would wait forever for
 # checks that never start. So pull_request has no path filter. The `changes`
-# job looks at what the PR touches, and the two builds only do real work
+# job looks at what the PR touches, and the builds only do real work
 # when a plugin path changed. Otherwise they are skipped, and GitHub counts
 # a skipped required check as passing, so research-only changes still don't
-# pay for two JUCE builds. Keep PLUGIN_PATHS in step with the push filter.
+# pay for JUCE builds. Keep PLUGIN_PATHS in step with the push filter.
 on:
   push:
     branches: [main]
@@ -143,3 +143,72 @@ jobs:
             ~/JUCE/extras/Projucer/Builds/MacOSX/build/Debug/Projucer.app/Contents/MacOS/Projucer --resave WilsonicController.jucer
             cd Builds/MacOSX-WilsonicController
             xcodebuild -project WilsonicController.xcodeproj -scheme 'WilsonicController - All' -sdk macosx15.5 CODE_SIGN_IDENTITY="-"
+  # Windows is the one platform the release built that no PR did, so a
+  # change that only MSVC rejects surfaced after tagging, three and a half
+  # hours in. This is the release job's build with nothing after it: no
+  # installer, no signing, no smoke test. It reuses release/windows/
+  # build-project.sh, so both builds take the same switches.
+  build_windows:
+    needs: changes
+    if: needs.changes.outputs.plugin == 'true'
+    runs-on: windows-2022
+    # Two builds of eleven to fourteen minutes each in the release job, plus
+    # the Projucer when the cache misses.
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      JUCE_TAG: 9.0.1
+      # Whole program optimisation does not fit on this runner (see the
+      # release job), and a check build needs no .pdb.
+      LTO: 'NO'
+      DEBUG_SYMBOLS: 'NO'
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Put msbuild on PATH
+        uses: microsoft/setup-msbuild@v2
+
+      # Both .jucer files use the Projucer's global module path, which on
+      # Windows defaults to C:\JUCE\modules. The clone comes before the cache
+      # restore, because git refuses to clone into a non-empty folder.
+      - name: Clone JUCE ${{ env.JUCE_TAG }}
+        run: git clone --depth=1 -b "$JUCE_TAG" https://github.com/juce-framework/JUCE.git /c/JUCE
+
+      - name: Restore the Projucer build
+        id: projucer
+        uses: actions/cache@v4
+        with:
+          path: C:\JUCE\extras\Projucer\Builds\VisualStudio2022\x64\Release\App\Projucer.exe
+          key: projucer-windows-2022-juce-${{ env.JUCE_TAG }}
+
+      - name: Build the Projucer
+        if: steps.projucer.outputs.cache-hit != 'true'
+        run: |
+          msbuild.exe 'C:\JUCE\extras\Projucer\Builds\VisualStudio2022\Projucer.sln' \
+            -m -nologo -v:minimal -p:Configuration=Release -p:Platform=x64
+
+      - name: Resave the projects
+        run: |
+          PROJUCER='/c/JUCE/extras/Projucer/Builds/VisualStudio2022/x64/Release/App/Projucer.exe'
+          "$PROJUCER" --resave Wilsonic.jucer
+          "$PROJUCER" --resave WilsonicController.jucer
+          # The Projucer is a GUI program, so do not trust its exit status alone.
+          test -f Builds/VisualStudio2022/Wilsonic.sln
+          test -f Builds/VisualStudio2022-WilsonicController/WilsonicController.sln
+
+      - name: Build Wilsonic (Release, x64)
+        run: release/windows/build-project.sh Builds/VisualStudio2022/Wilsonic.sln
+
+      - name: Build WilsonicController (Release, x64)
+        run: release/windows/build-project.sh Builds/VisualStudio2022-WilsonicController/WilsonicController.sln
+
+      - name: Upload the build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wilsonic_Win64_${{ github.sha }}-build-logs
+          path: Builds/VisualStudio2022*/msbuild-*.log
+          if-no-files-found: ignore
