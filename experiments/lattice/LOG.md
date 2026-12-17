@@ -6321,3 +6321,99 @@ tonics are not run. The solver returns one optimum; other templates with
 the same objective may exist, so P-K3 is about the returned one. The
 objective is gral's, not a measure of playability that anyone has
 validated by hand.
+
+## 2026-12-17 — KBD-001 results + verdicts
+
+Run as registered (`kbd001.py` 1.0.0, gral `332cf51`, OR-tools 9.15.6755,
+no scorer). Receipt `results/kbd001.json`; a second run gave the same
+receipt apart from wall time (17.0 s and 19.9 s). CP-SAT returned OPTIMAL
+with objective equal to bound (9.102852), and the objective recomputed
+in pure Python from the returned template is the same number.
+
+| | Erv's fig-24 template | box-opt |
+|---|---|---|
+| 2/1, 3/2, 5/4, 7/4, 11/8 | (2,5) (1,3) (0,2) (0,5) (−2,4) | (6,1) (4,0) (2,0) (4,2) (3,0) |
+| 21 distinct keys, pitch rising | yes | yes |
+| box (width × height) | 6 × 8 | 7 × 4 |
+| width + height | 14 | 11 |
+| area, occupancy | 48 keys, 0.44 | 28 keys, 0.75 |
+| gral objective | 12.151846 | 9.102852 |
+| determinant of 3/2 and 2/1 | −1 | 4 |
+| Hermite normal form | [1 0 −2 −5 −10; 0 1 4 10 18] | [1 0 0 2 0; 0 4 2 −8 3] |
+
+box-opt's layout, top row first:
+
+```
+7/6     77/60   7/5     77/48   7/4     77/40   .
+21/20   .       21/16   231/160 63/40   11/6    2
+1       11/10   .       11/8    3/2     33/20   9/5
+.       33/32   9/8     99/80   .       .       .
+```
+
+**Verdicts.**
+- P-K1 KEPT. Erv's template places the 21 points on 21 distinct keys with
+  pitch rising along every row and up every column, with no violations.
+- P-K2 KEPT. 11 against 14. This was the safe prediction, because box-opt
+  optimizes this quantity and Erv's template was drawn for the 38-tone
+  D'Alessandro on a 31-degree modulus.
+- P-K3 KEPT. The Hermite normal forms differ. Erv's second row reads 4,
+  10, 18 for 5/4, 7/4, 11/8, which are the chain positions BRIDGE-000
+  transcribed, so the family test agrees with the earlier receipt.
+- P-K4 KEPT. Optimal in 17 s.
+
+**What the registered run does not say.** On box-opt's template the fifth
+and the octave have determinant 4, so they do not form a keyboard basis
+and the keyboard splits into four chains of fifths. Erv's template has
+determinant −1 (the 4/7 Bosanquet keyboard). So the two templates differ
+in kind as well as in size, and the comparison in P-K2 is between a
+layout that keeps the Bosanquet property and one that does not.
+
+**Post hoc, exploratory, not registered** (`kbd001.py --posthoc`,
+`results/kbd001_posthoc.json`). Two things were added after seeing the
+result above.
+
+1. The same model with gral's own `--basis` constraint on 3/2 and 2/1,
+   which asks for the smallest box among templates on which the fifth
+   and the octave form a basis. OPTIMAL in 19 s, objective 10.117724:
+   2/1 (2,3), 3/2 (1,2), 5/4 (−1,2), 7/4 (3,1), 11/8 (0,2), which is a
+   3/5 keyboard, 6 × 6 (width + height 12, 36 keys, occupancy 0.58). Its
+   Hermite normal form is [1 0 −4 5 −2; 0 1 7 −7 4], so it puts 5/4 at
+   +7 fifths, 7/4 at −7 and 11/8 at +4, where Erv has +4, +10 and +18.
+   It is not in Erv's family either.
+
+```
+.       .       11/6    2       .       .
+.       11/8    3/2     33/20   9/5     .
+33/32   9/8     99/80   77/48   7/4     77/40
+.       1       11/10   21/16   231/160 63/40
+.       .       .       7/6     77/60   7/5
+.       .       .       .       21/20   .
+```
+
+2. A regularity measure: the least-squares fit of pitch in cents to
+   gx·x + gy·y over the 21 points, and its largest residual.
+
+| template | x step | y step | largest residual |
+|---|---|---|---|
+| Erv's fig-24 | 114.3¢ | 195.0¢ | 12.7¢ |
+| box-opt | 174.4¢ | 131.3¢ | 46.8¢ |
+| box-opt with 3/2, 2/1 basis | 212.7¢ | 253.8¢ | 139.0¢ |
+
+Erv's steps are close to 3 and 5 degrees of 31 (116.1¢ and 193.5¢), so
+his keyboard is nearly a regular pitch grid: equal moves are nearly
+equal intervals, and a 31-tone tuning plays on the same keys. The two
+box-opt templates are compact, but equal moves on them are not close to
+equal intervals. The default box-opt objective does not ask for this
+(gral has a separate `--pitch-grid` option that does, not used here).
+
+**Reading.** On the eikosany, Erv's template is feasible under box-opt's
+constraints and is 27% larger in width + height than the optimum (14
+against 11) and 71% larger in area (48 against 28). What it has that
+the optimum lacks is the Bosanquet basis and a near-regular pitch grid.
+This is one scale, one tonic and one objective, and the two post hoc
+measures were chosen after seeing the result, so the reading is a
+hypothesis for a registered follow-up: with gral's pitch-grid tolerance
+set near 13¢ and the basis constraint on, box-opt should return a
+template in Erv's family, or a smaller one, which would be the finding.
+
+**Gate.** G-042 opened (PENDING).
