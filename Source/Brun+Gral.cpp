@@ -58,9 +58,6 @@ void Brun::_mapGralToBrunMicrotones(MicrotoneArray& microtoneArray, Point<float>
     auto mos_pattern_add = [this,octave_vector](Point<float> p) {
         // calculate the index of the point in the Gral column pattern
         auto index = static_cast<unsigned long>(p.x + p.y) % static_cast<unsigned long>(octave_vector.x + octave_vector.y);
-        if (index >= 0) {
-            (*_gral_column_pattern)[index]++; // increment the value at the index in the Gral column pattern
-        }
         (*_gral_column_pattern)[index]++; // increment the value at the index in the Gral column pattern
     };
 
