@@ -6991,3 +6991,79 @@ that no better template exists, because the search proved nothing.
 window is chosen by box size. Arm B is a five-minute search from one
 start with no useful bound. Three seed sets, square-grid adjacency,
 nothing played.
+
+## 2026-12-17 — G-046 (b) decided; KBD-005 pre-registration
+
+Marcus decided part (b) of the KBD-004 gate on 2026-12-17: register
+KBD-005 with the exact enumeration. That gate was G-045 when I wrote it
+and is G-046 since the merge with main, where CATALOG-001 holds G-045.
+
+**Question.** KBD-004's arm B looked for an eikosany template chosen for
+the subsets and its six searches ended where they started, with no
+proof. Is KBD-002's keyboard really the best fixed keyboard for the
+subsets under a basis and a 13¢ grid, or was the search just weak?
+
+**Method.** No solver. `kbd005.py` lists every harmonic template that
+keeps every tone of the eikosany's window within 12 keys of the origin
+in each direction (KBD-004's cap), has 3/2 and 2/1 as a basis, satisfies
+gral's 13¢ pitch-grid constraint exactly as gral states it (integer grid
+steps in hundredths of a cent, between 0 and 1200¢, cents rounded to
+hundredths), and obeys gral's increasing-pitch rule in the eikosany's
+window. Each one that also obeys the rule over two adjacent octaves (the
+rule KBD-004's arm B imposed) is scored with KBD-004's objective: every
+subset in its best octave window, summed, plus 0.01 × the eikosany's
+box. The best of a complete list is the optimum.
+
+**Why the list is complete.** Templates are built one harmonic at a
+time, 2/1 then 3/2 then the rest. A partial template is kept only while
+some real-valued grid step still satisfies every condition already
+decidable: for two tones whose difference involves only assigned
+harmonics the keys differ by a known vector d, and then
+|g·d − cents| ≤ 2 × 13.006 and |d| ≤ 24 (13.006 and 12 when one tone is
+the origin). These follow from the constraints, so nothing feasible is
+cut. The 0.006 covers gral's rounding. Every complete template then
+takes the exact integer test. On Marcus's set 13 and 29 only occur
+together, so 29/16 is put at (0,0) and 13/8 carries the pair; only
+their sum reaches any key.
+
+**Checks that would void the run.** (C1) In each seed set the smallest
+gral objective in the list must equal the optimum CP-SAT proved in
+KBD-002 for basis + 13¢ (11.129566, 12.141348, 12.137612). (C2)
+KBD-002's keyboard must be in the list. If either fails the enumeration
+is wrong and I will say so and stop.
+
+**Runs.** The three seed sets, basis + 13¢ only.
+
+**Dry run, disclosed.** I drafted the predictions, then ran the
+enumerator once on the unregistered seed set 1·3·5·13·17·19. It took
+205 s, listed 27,084 feasible templates, reproduced the CP-SAT optimum
+for that set exactly (13.156806, same template), and found a template
+scoring 502.16 where the keyboard KBD-004's search stayed on scores
+548.11, which ranks seventh. So I already know the count in P-K27 is
+wrong by a wide margin on one seed set and that P-K24 held there. I have
+left all five as drafted.
+
+**Predictions.**
+
+- P-K24: in at least two of the three seed sets a template strictly
+  better for the subsets than KBD-002's exists.
+- P-K25: the improvement in the objective is under 10 per cent in every
+  seed set.
+- P-K26: with the best template, fewer than 15 of 30 hexanies are in
+  one piece in their best window and the mean hexany box is at least 15
+  keys, in every seed set.
+- P-K27: fewer than 500 templates are feasible in each seed set.
+- P-K28: on the canonical set the best template for the subsets is in
+  Erv's D'Alessandro family.
+
+**Output for looking.** The best template of each seed set is added to
+`docs/genus-keyboard-playground.html` as one more choice under
+Constraints, if it differs from the keyboards already there.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** "Best" is best inside the 12-key cap and
+for this objective, which sums box sizes and does not count pieces. The
+enumeration covers basis + 13¢ only. Completeness rests on the argument
+above and on C1 and C2, and a brute-force comparison on a five-note
+scale is in the tests. Three seed sets, nothing played.
