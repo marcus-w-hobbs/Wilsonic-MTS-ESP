@@ -7067,3 +7067,83 @@ for this objective, which sums box sizes and does not count pieces. The
 enumeration covers basis + 13¢ only. Completeness rests on the argument
 above and on C1 and C2, and a brute-force comparison on a five-note
 scale is in the tests. Three seed sets, nothing played.
+
+## 2026-12-17 — KBD-005 results + verdicts
+
+Run as registered (`kbd005.py` 1.0.0, pure Python, no solver, no
+scorer). Receipt `results/kbd005.json`. 56 s, 159 s and 22 s.
+
+**Voiding checks.** C1 passed in all three seed sets: the smallest gral
+objective in each list is CP-SAT's proved optimum from KBD-002
+(11.129566, 12.141348, 12.137612). C2 passed: KBD-002's keyboard is in
+each list.
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| templates passing the real-valued conditions | 6,818 | 20,838 | 4,668 |
+| feasible (exact grid, increasing pitch) | 6,792 | 20,724 | 2,878 |
+| of those, valid over two octaves | all | all | all |
+| of those, clean over three octaves each way | all | all | all |
+| rank of KBD-002's keyboard for the subsets | 1 | 9 | 2 |
+| KBD-002's objective | 484.13 | 488.36 | 528.40 |
+| best objective | 484.13 | 427.52 | 528.34 |
+| best template's eikosany box | 7 × 6 | 7 × 9 | 10 × 6 |
+| hexanies in one piece, KBD-002 → best (of 30) | 4 → 4 | 6 → 8 | 2 → 4 |
+| mean hexany box in keys, KBD-002 → best | 19.5 → 19.5 | 20.0 → 14.7 | 22.8 → 23.6 |
+| dekanies in one piece, KBD-002 → best (of 12) | 2 → 2 | 2 → 6 | 0 → 0 |
+| tetrads in one piece, KBD-002 → best (of 30) | 2 → 2 | 2 → 8 | 2 → 6 |
+
+**Canonical.** Of 6,792 feasible templates, the best for the subsets is
+the one KBD-002 returned, which is Erv's D'Alessandro template with the
+axes exchanged. So on 1·3·5·7·9·11, under a basis and a 13¢ grid and
+inside the cap, Erv's keyboard is the smallest for the eikosany and also
+the best fixed keyboard for the 72 subsets. The next three templates are
+within 0.1 per cent of it.
+
+**Flagship.** KBD-002's keyboard ranks ninth of 20,724. The best is
+2/1 (5,7), 3/2 (3,4), 5/4 (1,4), 7/4 (4,6), 11/8 (1,7), 29/16 (4,7),
+with grid steps 157.2¢ and 57.3¢. Its objective is 12.5 per cent lower.
+The eikosany's own box grows from 8 × 6 to 7 × 9 and its window has a
+gap of three empty rows above the two lowest tones, so it is a worse
+keyboard for the whole eikosany and a better one for the subsets.
+
+**Marcus.** KBD-002's keyboard ranks second of 2,878 and the best beats
+it by 0.06 in 528, which is 0.01 per cent. The top four are within 0.2
+per cent. The best has 4 hexanies and 6 tetrads in one piece against 2
+and 2, a larger mean hexany box and a 10 × 6 eikosany, so I read these
+two as a tie on this objective. No dekany is in one piece on either.
+
+**Verdicts.**
+
+- P-K24 KEPT. A strictly better template exists on the flagship set and
+  on Marcus's set, though on Marcus's set the margin is 0.01 per cent.
+- P-K25 FALSIFIED. The flagship improvement is 12.5 per cent.
+- P-K26 FALSIFIED. Fewer than 15 hexanies are in one piece everywhere
+  (4, 8 and 4), but the flagship's mean hexany box is 14.7 keys, under
+  the 15 I predicted.
+- P-K27 FALSIFIED, as the dry run had already told me. There are
+  thousands of feasible templates in each seed set.
+- P-K28 KEPT. The canonical best is in Erv's family, and is his
+  template.
+
+**About KBD-004's arm B.** Its "nothing better found" was correct for
+the canonical set, off by a tie-break for Marcus's set and wrong for the
+flagship set, where eight better templates exist. That search proved
+nothing and this list does.
+
+**Observed, not predicted.** Every feasible template in every seed set
+is clean over three octaves each way. With a basis and a 13¢ grid,
+gral's rule in one window was enough to make the keyboard valid in every
+octave here.
+
+**What I take from it.** The exact answer does not change the trade.
+Even the best fixed keyboard leaves at most 8 of 30 hexanies and 6 of 12
+dekanies in one piece, and its hexany boxes are 1.5 to 2.4 times
+KBD-003's shared shape. What it adds is that Erv's template is optimal
+twice over on the canonical set, and that on the flagship set the
+keyboard that is best for the eikosany and the keyboard that is best for
+its subsets are different keyboards.
+
+**Limits.** Best inside the 12-key cap, for an objective that sums box
+sizes and does not count pieces, under basis + 13¢ only. Three seed
+sets, square-grid adjacency, nothing played.
