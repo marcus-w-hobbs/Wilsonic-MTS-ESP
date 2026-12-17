@@ -1,5 +1,28 @@
 # Findings — dated, one paragraph each, linked to artifacts
 
+**2026-12-16 — CATALOG-001: the list of just triads is finite, I now have
+all of it through the 13-limit, and an eikosany holds less than half of the
+11-limit part.** This started with the AI proofs of the abc conjecture,
+because a proportional triad a:b:c with a + c = 2b turns out to be the same
+object as a sum x + y = z of numbers with no common factor. The theorem that
+helped is much older: Benne de Weger proved in the 1980s that exactly 545 of
+those sums use only primes up to 13, and the enumeration finds all 545, so
+the list is complete. Within an octave there are 1, 5, 13, 39 and 107
+proportional shapes in the 3-, 5-, 7-, 11- and 13-limit, and the subcontrary
+shapes are their mirrors. Then I asked how many of the 39 one eikosany can
+hold, over all 25,218 twenty-tone eikosanies with 11-limit seeds up to 99.
+The canonical 1-3-5-7-9-11 holds 15, the best hold 18, and it takes eight
+of them together to reach the 35 shapes that any of them can reach.
+What surprised me is that the set with the most triads uses no 11 at all:
+5-15-27-35-45-75 has P = S = 64 against the canonical 57, on only 10 shapes,
+and it stays ahead at the LOCK and EAR tiers. So variety and quantity pull
+apart among the leaders, even though they rise together across the whole
+population (ρ = 0.843). The count includes 2:3:4, which has two pitch
+classes; without it the two sets have 50 and 45. This covers exact just
+triads only, and whether more triads or more kinds of triad sounds better is
+for the ear (G-045). Artifacts: results/catalog001.json,
+results/catalog001_posthoc.json, results/scl/catalog001/.
+
 **2026-10-17 — Geometric triads in CPS scales come only from seed
 coincidences, and the mirror now covers them bit-for-bit.** PR #59 made the
 plugin analyzer compute geometric triads (b² = ac) under the same window,
