@@ -65,6 +65,28 @@ the worst neighbor has 52 tie-pairs. So the 1975 template is, by machine
 check, the optimal 31-degree addressing of these 38 tones, and it is the
 only accurate val at the optimum.
 
+I have to add a note here, dated 2026-12-17, because Naren Ratan reached
+this template before I did. His Xenharmonikon article,
+[Another look at Wilson's keyboard mapping system](https://www.xenharmonikon.org/2026/05/19/another-look-at-wilsons-keyboard-mapping-system/),
+came out in May 2026, three months before this post. In its first
+appendix he applies Erv's own heuristic for finding harmonic templates to
+31 with a generator of 18 steps, and he arrives at chain positions 1, 4,
+10 and 18 and degrees 18, 10, 25 and 14 for 3, 5, 7 and 11, which are the
+anchors I transcribed from figure 24, and he also arrives at the
+alternative position of −13 for 11 that Erv uses in figure 27. I did not
+know his article when I ran BRIDGE-000, so I should have cited it and I
+am citing it now, and I am glad to have a second derivation that agrees
+with the transcription. His article also taught me how to see my own
+search. He writes a harmonic template as a matrix with one row for chain
+position and one row for modulus, and the val I swept is the modulus row
+of that matrix, so H-B1 tested one row of a two-row object. He wrote a
+solver called
+[box-opt](https://github.com/narenratan/gral/blob/main/src/gral/box_opt.py)
+that searches both rows at once for the template that fits a scale into
+the smallest area of the keyboard while pitch rises along every row and
+up every column, and he tells me it reproduces Erv's D'Alessandro
+template from that different objective.
+
 I want to say what that felt like, because it was the moment this post
 started to exist. I sat next to Erv for ten years and I watched him do
 this kind of thing with a pencil, and I always assumed he was choosing

@@ -78,6 +78,12 @@ GATE_PAIRS = {
                "lattice.gapfill002.canonical_eikosany_table_EPI-AM", "lattice.gapfill002.canonical_eikosany_table_GENUS"),
               ("All exact pools vs one MOS chain (351.444c)",
                "lattice.gapfill002.canonical_eikosany_table_EXACT", "lattice.gapfill002.canonical_eikosany_table_MOS")],
+    "G-045": [("Most triads (64, on 10 shapes) vs canonical eikosany (57, on 15 shapes)",
+               "triads.catalog001.catalog001_P_leader_5-15-27-35-45-75",
+               "triads.catalog001.catalog001_canonical_1-3-5-7-9-11"),
+              ("Most shapes (18, with 42 triads) vs canonical eikosany",
+               "triads.catalog001.catalog001_coverage_leader_3-7-9-15-33-63",
+               "triads.catalog001.catalog001_canonical_1-3-5-7-9-11")],
 }
 SUBSET_TAG = re.compile(r"hexany\[in=(\d+),out=(\d+)\]")
 # GAPFILL-001 names its canonical subsets kind_in<x>_out<y>; the subset census

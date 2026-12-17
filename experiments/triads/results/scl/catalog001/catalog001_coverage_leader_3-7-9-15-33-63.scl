@@ -1,0 +1,38 @@
+! eikosany 3-7-9-15-33-63  18 of 39 triad shapes, P = S = 42
+!
+! RECREATE IN WILSONIC:
+!   Design: Combination Product Sets
+!   Scale: 6_3   [Eikosany (20 tones)]
+!   A = 3
+!   B = 7
+!   C = 9
+!   D = 15
+!   E = 33
+!   F = 63
+!   APVTS: CPSCALE=6_3, CPSA=3, CPSB=7, CPSC=9, CPSD=15, CPSE=33, CPSF=63
+!   Notation: canonical CPS(6,3) = 6 seeds choose 3; Erv writes this 3)6.
+! PROVENANCE: CATALOG-001 1.1.0, coverage_leader, scorer 1.1.0
+!
+eikosany 3-7-9-15-33-63  18 of 39 triad shapes, P = S = 42
+ 20
+!
+ 45/44
+ 15/14
+ 9/8
+ 40/33
+ 14/11
+ 4/3
+ 15/11
+ 10/7
+ 16/11
+ 3/2
+ 120/77
+ 35/22
+ 18/11
+ 5/3
+ 12/7
+ 7/4
+ 20/11
+ 15/8
+ 21/11
+ 2/1

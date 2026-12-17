@@ -750,3 +750,107 @@ its default; EAR lives in the report layer (`epstier002.tiers`,
 `epstier002.collapse`, `epstier002.score_tier`). New experiments should
 import those rather than retype the numbers.
 
+
+## 2026-12-16 — PRE-REGISTRATION: CATALOG-001, the complete list of just triads (G-045)
+
+**Question.** Which proportional triad shapes exist at all in a given prime
+limit, and which of them can one eikosany hold?
+
+**Why the list is finite and complete.** A primitive proportional triad
+a : b : c (gcd 1, a < b < c, a + c = 2b) is the same object as a coprime sum
+x + y = z with x < y. If z is even the triad is (x, z/2, y); if z is odd it
+is (2x, z, 2y). Going back, a and c are both odd (x = a, y = c, z = 2b) or
+both even (x = a/2, y = c/2, z = b). Neither direction adds a prime other
+than 2. B. M. M. de Weger (Algorithms for Diophantine Equations, CWI 1989,
+Theorem 6.3; J. Number Theory 26 (1987) 325–367) proved that exactly 545
+coprime sums x + y = z, x <= y, use only primes up to 13. I take that from
+OEIS A303332 and A362593, which cite it; I have not read the tract. An
+enumeration that finds 545 has therefore found all of them, and the lists
+for the 3-, 5-, 7- and 11-limit are complete as sublists. The one sum
+1 + 1 = 2 gives no triad. Subcontrary shapes are the mirrors.
+
+**Scope.** Exact just triads only, outer span at most an octave (scorer
+v1.1.0). Nothing here speaks about tempered triads. 2:3:4 is in the list
+because the scorer counts it, though it has only two pitch classes, so
+results are also given without it.
+
+**Already seen in a scratch run today, so these are replications and no
+evidence of foresight.** Sum counts 4, 17, 63, 190, 545 for the 3- to
+13-limit; octave-span shapes 1, 5, 13, 39, 107; the 1-3-5-7-9-11 eikosany
+P = 57 on 15 of the 39 shapes; 1-3-5-7-9-15 P = 44 on 10;
+1-3-7-9-11-15 P = 51 on 15.
+
+**New part, not yet run.** Domain: every 6-subset with gcd 1 of the 20 odd
+numbers up to 99 whose primes are at most 11. Primary population: those with
+20 distinct tones. Coverage = number of the 39 shapes present at least once.
+
+- **C1.** No eikosany in the domain covers more than 20 of the 39.
+- **C2.** 1-3-5-7-9-11 is not among the coverage leaders.
+- **C3.** The coverage leaders and the P leaders share no seed set.
+- **C4.** Spearman ρ between coverage and P is above 0.5.
+- **C5.** No two eikosanies in the domain together cover all 39.
+
+**Rails (a failure is a bug, and stops the run).** R1: 545 sums at the
+13-limit. R2: the triad map round-trips on every sum. R3: the occurrence
+count equals the frozen scorer's P on every 97th row and on every leader.
+R4: for each row with 20 tones, the mirrored catalogue gives the same
+coverage and count (CPS(6,3) is its own inversion up to transposition).
+
+**Machinery.** `catalog001.py`, python3.12 stdlib only, no randomness or
+wall-clock fields, bit-identical across two runs; tests
+`tests/test_catalog001.py` green before the first run; receipts
+`results/catalog001.json`. Leaders are exported to
+`results/scl/catalog001/` for the Ear Bench.
+
+## 2026-12-16 — CATALOG-001 results (G-045)
+
+**Run.** `catalog001.py` 1.1.0, receipt `results/catalog001.json` (sha1
+980094ec…), bit-identical across two runs, about 35 s each. All four rails
+held. 13 tests written before the runner, 2 added with 1.1.0. Domain: 38,290 seed sets, 25,218
+of them with 20 distinct tones.
+
+**The catalogue (replication).** 4, 17, 63, 190 and 545 sums; 1, 5, 13, 39
+and 107 triad shapes within an octave for the 3-, 5-, 7-, 11- and 13-limit.
+
+**Verdicts.**
+- **C1 KEPT.** The most any eikosany covers is 18 of 39, and four seed sets
+  tie there. 3-7-9-15-33-63 has the most triads of the four (P = 42).
+- **C2 KEPT.** 1-3-5-7-9-11 covers 15; 223 sets cover more.
+- **C3 KEPT.** The P leader is unique, 5-15-27-35-45-75, with P = 64 on 10
+  shapes. No set is on both lists.
+- **C4 KEPT.** ρ = 0.843 across the whole population. The top end bends the
+  other way: the best P at each coverage peaks at 64 (coverage 10) and falls
+  to 42 at coverage 18, so the overall correlation does not describe the
+  leaders.
+- **C5 KEPT, but it was a weak prediction.** It follows from C1, since two
+  sets of 18 reach at most 36 of 39. The informative number is the exact
+  minimum cover: the 35 shapes the 20-tone sets reach need eight of them.
+
+**Four shapes are in no 20-tone set of the domain:** 343:484:625,
+490:729:968, 726:875:1024 and 4096:4235:4374. One of them is a
+matter of scope: 490:729:968 does occur in the domain, in 18-tone sets such as
+11-35-63-77-81-99, so over every row 36 shapes are reached and the minimum
+cover is nine. The other three are in no row at all. Post-hoc
+(`catalog001_posthoc.py`, `results/catalog001_posthoc.json`), seeding an
+eikosany with each shape's own odd parts holds it three times.
+
+**Reporting tiers, post-hoc (P / S, collapse on; nothing collapses).**
+
+| Eikosany | exact | LOCK | EAR5 | EAR | steps |
+|---|---|---|---|---|---|
+| 5-15-27-35-45-75 | 64 / 64 | 66 / 66 | 77 / 77 | 115 / 104 | 21.5–97.9¢ |
+| 1-3-5-7-9-11 | 57 / 57 | 61 / 61 | 74 / 74 | 100 / 89 | 31.2–102.0¢ |
+| 3-7-9-15-33-63 | 42 / 42 | 47 / 47 | 60 / 60 | 86 / 82 | 31.2–129.1¢ |
+
+The order is the same at every tier.
+
+**Correction made before the first commit of these results.** Runner 1.0.0
+computed reach and cover over the 20-tone sets only, and my first write-up
+called that "the domain" and blamed the seed cap for all four shapes. The
+review pass caught it; 1.1.0 reports both scopes, and no other number moved.
+The review recounted every row with its own exact-fraction code (N, P and
+shape set, 0 mismatches in 38,290) and confirmed both covers with a separate
+search. It also pointed out that rail R4 cannot fail, because complementing
+each 3-subset of seeds inverts any CPS(6,3), so R4 is no evidence about the
+code. One line of the review, that 2:3:4 occurs once in 5-15-27-35-45-75, is
+wrong: a direct count gives 14, as the receipt says.
