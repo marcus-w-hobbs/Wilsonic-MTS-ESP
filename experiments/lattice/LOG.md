@@ -6417,3 +6417,113 @@ set near 13¢ and the basis constraint on, box-opt should return a
 template in Erv's family, or a smaller one, which would be the finding.
 
 **Gate.** G-042 opened (PENDING).
+
+## 2026-12-17 — G-042 (b) decided; KBD-002 pre-registration (entry before the registered run)
+
+**Decision.** Marcus (2026-12-17): "register KBD-002 with the basis and
+pitch-grid constraints. I want to see how this mapping works with my
+favorite seeds for euler genus." He ties it to the standing design goal:
+map a top-level Euler genus object such as CPS(6,3) to a Gral keyboard,
+then map, label and filter every subset on it, which is what 0.44's Genus
+Space does on the linear keyboard. That settles G-042 (b). Parts (a) and
+(c) of G-042 stay open.
+
+**Why.** KBD-001 found that box-opt's smallest box for the eikosany
+gives up two things Erv's fig-24 template has: the fifth and octave as a
+keyboard basis, and a near-regular pitch grid (12.7¢ against 46.8¢ and
+139.0¢). Both of those findings were post hoc. gral has an option for
+each, so this run turns them on and registers what should follow.
+
+**Instrument.** As KBD-001: gral `332cf51`, OR-tools 9.15.6755, objective
+weights box = 1 and pairwise distance = 1e-4, `random_seed = 0`. Changes:
+`num_workers = 4` (the machine has 4 cores) and a 300 s limit per solve.
+Two gral options are used:
+- **basis**: gral's `add_basis_constraint`, applied to the template
+  columns of 3/2 and 2/1 (determinant +1 or −1), so that it does not need
+  3/2 to be a tone of the scale. All three seed sets contain the prime 3.
+- **pitch grid**: gral's `add_pitch_grid_constraint` with tolerance T:
+  there must be an x step and a y step (in 0.01¢ units) with every tone
+  within T cents of x_step·x + y_step·y. This is a minimax condition;
+  the least-squares fit of KBD-001 is reported next to it.
+
+**Arm A (the G-042 (b) test).** KBD-001's object unchanged: canonical
+1·3·5·7·9·11 eikosany, 1·3·5 tonic, plus 2/1. Basis on, T swept over 5,
+8, 13, 20, 30 cents. Erv's fig-24 template is the reference; "same
+family" is equality of Hermite normal forms, as in KBD-001.
+
+**Arm B (the top-level object and its subsets).** Three seed sets, the
+ones GAPFILL-001 used: canonical 1·3·5·7·9·11, the CS-EIK-001 flagship
+1·7·9·11·15·29, and Marcus's 1·45·135·225·19·377. For each, the top-level
+object is the eikosany as Genus Space holds it: the 20 products of three
+seeds octave-reduced to [1, 2) in pitch order. The keyboard origin is the
+lowest tone and 2/1 above it is added, so the 21 points are tone / lowest
+and 2 (dividing by the lowest tone needs no re-reduction, so the pitch
+order and the octave window are the plugin's). Four configurations each:
+free (KBD-001's), basis, basis + grid 13¢, basis + grid 30¢. Template
+columns are 2/1 and the octave-reduced odd primes present (canonical: 3/2,
+5/4, 7/4, 11/8; flagship adds 29/16; Marcus's set uses 3/2, 5/4, 13/8,
+19/16, 29/16).
+
+Then every subset of the SUBSET-MEL-000 census (12 dekanies, 30 hexanies,
+30 tetrads) is laid out on the keys its tones already have in the
+eikosany. Nothing is re-solved per subset: this is the Genus Space rule
+(the eikosany stays the mapping, a subset only filters it) moved to the
+Gral keyboard, and each key is labelled by its three seeds.
+
+**Measures.** Per case: solver status, objective, bound, wall time;
+template; positions; box width, height, area, occupancy; determinant of
+3/2 and 2/1; Hermite normal form; least-squares grid fit; and **periodic
+violations**, the number of key pairs that collide or break rising pitch
+when the layout is repeated by its octave vector over seven octaves. The
+model only constrains one octave window, so zero periodic violations
+means the template works at every octave and for every tonic. Per
+subset: its keys, box, number of connected pieces (keys touching by an
+edge or a corner), and shape up to translation. Per kind: distinct
+shapes, how many subsets are in one piece, largest box, mean box. For
+hexanies: of the 15 twin pairs (the same four seeds times either of the
+other two), how many have the same shape in the window.
+
+**Stated in advance about twins.** A template is linear, so twin
+hexanies are always translates of each other on the keyboard repeated by
+the octave vector. The window measure asks how often that survives
+cutting the keyboard to one octave.
+
+**Dry run disclosed.** Before this entry the code was run once for timing
+on a seed set that is not registered here, 1·3·5·13·17·19, in all four
+configurations. Each solve was OPTIMAL in 26 to 37 s with zero periodic
+violations, the boxes were 7 × 4, 6 × 5, 8 × 7 (13¢) and 7 × 6 (30¢), and
+2 to 4 of the 15 twin pairs kept their shape. P-K9 and P-K10 are informed
+by that and should be read as weaker evidence than the others.
+
+**Predictions.**
+- P-K5 (arm A): at T = 13 with the basis, box-opt returns a template in
+  Erv's family. Erv's own template is feasible there (its least-squares
+  residual is 12.7¢, and the minimax error can only be smaller), so the
+  objective is at most his 12.151846.
+- P-K6 (arm A): Erv's family is also returned at T = 20 and is not
+  returned at T = 30.
+- P-K7 (arm B): every one of the 12 cases is solved to OPTIMAL within
+  300 s.
+- P-K8 (arm B): under basis + grid 13¢, Marcus's set needs at least 1.5
+  times the box area of the canonical set.
+- P-K9 (arm B): every returned template has zero periodic violations.
+- P-K10 (arm B): in every case, at most 7 of the 15 twin hexany pairs
+  keep the same shape in the window.
+- P-K11 (arm B): under basis + grid 13¢ on the canonical top-level
+  object (lowest-tone window), the template is in Erv's family, so arm
+  A's answer does not depend on the tonic.
+
+**Output for looking.** A page, `docs/genus-keyboard-playground.html`,
+that draws each case's keyboard with every key labelled and lets one
+subset at a time be highlighted. It is a view of the receipt and adds no
+measure.
+
+**No scorer.** Keyboard geometry only; no `.scl`, no Ear Bench audition.
+
+**Limits stated in advance.** gral's objective and constraints, not a
+playability measure anyone has validated by hand. Square-grid adjacency
+(edge or corner) stands in for hexagon adjacency, which depends on a
+skew this run does not choose. Three seed sets. "Bosanquet basis" is
+read as 3/2 with 2/1 for all three, which is Erv's practice on the
+canonical set and an assumption on the other two. If a solve stops at
+the time limit it is reported as best found with its bound.
