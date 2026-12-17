@@ -6741,3 +6741,87 @@ and the dry run's hexany template (octave three keys to the right, two
 rows) is close to that, so a small box here says less about playability
 than it did in KBD-002. Remapping is measured within a family only.
 Three seed sets, nothing played.
+
+## 2026-12-17 — KBD-003 results + verdicts
+
+Run as registered (`kbd003.py` 1.0.0, OR-tools 9.15.6755, no scorer).
+Receipt `results/kbd003.json`. All 15 family solves and all 216
+single-member solves returned OPTIMAL, each in under a second. Every
+family template has zero periodic violations over three octaves each
+way, and every member window of every family is in one piece.
+
+"Box" is the widest by the tallest member window with the octave key
+included. "Alone" is the largest width + height any member needs when it
+is solved by itself. "Inherited" is the mean box of the same subsets on
+the eikosany's keys in KBD-002, for the smallest-box eikosany and for
+basis + 13¢. "Kept" is the share of shared tones that keep their key
+between two members under the best translation.
+
+| seeds | family | members | box | width + height, family / alone | inherited mean keys (free / basis + 13¢) | kept |
+|---|---|---|---|---|---|---|
+| canonical | dekany-in | 6 | 6 × 3 | 9 / 8 | 24.3 / 32.8 | 0.73 |
+| canonical | dekany-out | 6 | 6 × 3 | 9 / 8 | 24.7 / 31.5 | 0.73 |
+| canonical | hexany | 30 | 5 × 2 | 7 / 6 | 18.8 / 23.8 | 0.73 |
+| canonical | tetrad-in | 15 | 3 × 2 | 5 / 5 | 12.6 / 17.2 | n/a |
+| canonical | tetrad-out | 15 | 3 × 2 | 5 / 5 | 12.7 / 16.9 | n/a |
+| flagship | dekany-in | 6 | 4 × 3 | 7 / 7 | 21.8 / 37.3 | 0.68 |
+| flagship | dekany-out | 6 | 6 × 3 | 9 / 8 | 21.3 / 35.8 | 0.68 |
+| flagship | hexany | 30 | 5 × 2 | 7 / 6 | 16.5 / 26.0 | 0.73 |
+| flagship | tetrad-in | 15 | 3 × 2 | 5 / 5 | 13.3 / 19.5 | n/a |
+| flagship | tetrad-out | 15 | 3 × 2 | 5 / 5 | 12.1 / 18.4 | n/a |
+| Marcus | dekany-in | 6 | 6 × 3 | 9 / 8 | 27.7 / 35.8 | 0.73 |
+| Marcus | dekany-out | 6 | 6 × 4 | 10 / 8 | 27.8 / 35.2 | 0.68 |
+| Marcus | hexany | 30 | 5 × 2 | 7 / 6 | 20.2 / 26.2 | 0.73 |
+| Marcus | tetrad-in | 15 | 3 × 2 | 5 / 5 | 15.5 / 18.9 | n/a |
+| Marcus | tetrad-out | 15 | 3 × 2 | 5 / 5 | 15.2 / 17.9 | n/a |
+
+Two tetrads never share two tones, so there is no kept fraction for
+them.
+
+The hexany template is the same kind of thing in all three seed sets:
+the octave is three keys to the right, and the six tones fill a block
+three keys wide and two rows tall with no gaps. On Marcus's set the
+slots are (0,0), (−1,1), (0,1), (1,1). The tetrad templates fill a
+2 × 2 block.
+
+**Verdicts.**
+
+- P-K12 KEPT. 15 of 15 OPTIMAL, all under a second.
+- P-K13 KEPT. The hexany family box is 10 keys in every seed set,
+  against 23.8, 26.0 and 26.2 inherited.
+- P-K14 FALSIFIED. Sharing costs nothing for the six tetrad families
+  and costs one or two keys of width + height for eight of the nine
+  hexany and dekany families, but the flagship dekany-in family fits
+  the same 4 × 3 its members need alone.
+- P-K15 KEPT. 30 of 30 hexany windows are in one piece in every seed
+  set.
+- P-K16 KEPT, narrowly. The hexany kept fraction is 0.7333 in all three
+  seed sets, so a little over a quarter of the tones two hexanies share
+  change key when I move between them.
+
+**Post hoc, not registered.** I checked how many member layouts are
+simply the tones in pitch order written row by row, because the limits
+section warned that nothing here stops a folded linear keyboard. For
+hexanies it is 12, 6 and 10 of 30. For tetrad-in it is all 15 (by rows
+or by columns), which follows from the slots being sorted by pitch. For
+dekanies and tetrad-out it is none. So the hexany shape is a filled
+3 × 2 block that is a plain fold of the scale for a third of the
+hexanies or fewer, and for the rest the lattice sums put the tones in
+another order inside the same block.
+
+**What I take from it.** A shared hand shape per family is cheap under
+gral's rule alone: it costs at most two keys of width + height over the
+best a single member can do, every member is contiguous, and the boxes
+are a third to a half of what the same subsets occupy on inherited keys.
+What it gives up is what KBD-002 had: the keys no longer form a regular
+pitch grid, the same key carries a different pitch in each subset, and
+about 27 to 32 per cent of shared tones move between members. The
+kept fraction being 0.7333 for all three hexany families suggests it is
+set by the slot bookkeeping and has little to do with the seeds, which I
+have not proved.
+
+**Limits.** One slot assignment (sorted octave-reduced seeds), not
+searched. No pitch grid and no basis, so these layouts are compact but
+I do not know that they are playable in the sense Erv's are. Remapping
+is within a family only; moving from a hexany to a dekany changes the
+template altogether. Three seed sets, nothing played.

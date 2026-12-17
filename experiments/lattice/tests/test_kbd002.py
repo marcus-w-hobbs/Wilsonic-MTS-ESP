@@ -247,7 +247,7 @@ class TestPage(unittest.TestCase):
         if not (k.RESULTS.exists() and page.PAGE.exists()):
             raise unittest.SkipTest("no page on this ref")
         r = json.loads(k.RESULTS.read_text())
-        data = json.dumps(page.page_data(r), separators=(",", ":"),
+        data = json.dumps(page.load_data(), separators=(",", ":"),
                           ensure_ascii=False).replace("</", "<\\/")
         self.assertEqual(page.PAGE.read_text(),
                          page.HTML.replace("__DATA__", data))

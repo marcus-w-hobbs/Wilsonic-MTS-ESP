@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import kbd002 as k  # noqa: E402
+import kbd003 as k3  # noqa: E402
 
 PAGE = HERE.parent.parent / "docs" / "genus-keyboard-playground.html"
 
@@ -35,8 +36,57 @@ SEED_TITLES = {
 }
 
 
-def page_data(receipt: dict) -> dict:
+FAMILY_TITLES = {
+    "dekany_in": "Dekanies with one seed in every tone",
+    "dekany_out": "Dekanies with one seed in no tone",
+    "hexany": "Hexanies",
+    "tetrad_in": "Tetrads with two seeds in every tone",
+    "tetrad_out": "Tetrads with two seeds in no tone",
+}
+
+
+def family_data(receipt3: dict) -> dict:
+    """KBD-003: one shared shape per subset family."""
+    out = {}
+    for name, entry in receipt3["seedsets"].items():
+        seeds = tuple(entry["seeds"])
+        subs = {s["name"]: s for s in k.subsets(seeds)}
+        fams = {}
+        for kind, f in entry["families"].items():
+            m = f.get("measure")
+            if not m:
+                continue
+            mems = {mm["name"]: mm for mm in k3.members(seeds, kind)}
+            rows = []
+            for r in m["members"]:
+                cents = {t["label"]: round(1200 * log2(t["pitch"]), 1)
+                         for t in mems[r["name"]]["tones"]}
+                sub = subs[r["name"]]
+                rows.append({
+                    "kind": kind, "in": sub["fixed_in"],
+                    "out": sub["fixed_out"], "slots": r["slot_seeds"],
+                    "pieces": r["components"],
+                    "keys": [{"label": lab, "x": xy[0], "y": xy[1],
+                              "cents": cents[lab]}
+                             for lab, xy in r["keys"].items()]})
+            alone = [a["width"] + a["height"] for a in f["alone"]
+                     if "width" in a]
+            fams[kind] = {
+                "title": FAMILY_TITLES[kind], "status": f["solver"]["status"],
+                "slots": m["slots"], "octave": m["octave"],
+                "width": m["width"], "height": m["height"],
+                "one_piece": m["one_piece"], "violations": m["violations"],
+                "kept": m["remap"]["kept_fraction"],
+                "alone_max": max(alone) if alone else None,
+                "inherited": f["inherited"], "members": rows}
+        out[name] = fams
+    return out
+
+
+def page_data(receipt: dict, receipt3: dict | None = None) -> dict:
     out = {"seedsets": {}, "arm_a": []}
+    if receipt3 is not None:
+        out["families"] = family_data(receipt3)
     for name, entry in receipt["arm_b"].items():
         seeds = tuple(entry["seeds"])
         low = Fraction(entry["origin_tone"])
@@ -216,10 +266,43 @@ to form a basis and the pitch-grid tolerance swept. "Erv's family" means the
 template is Erv's D'Alessandro template up to a change of keyboard basis.</p>
 <div class="panel tablewrap"><table id="arma"></table></div>
 
-<p class="muted" style="margin-top:24px">Receipt:
-<code>experiments/lattice/results/kbd002.json</code>. Solver: box-opt from
-github.com/narenratan/gral (MIT), CP-SAT. No scorer is involved; this is
-keyboard geometry only.</p>
+<div id="famsection" hidden>
+<h2>One hand shape for every subset of a family</h2>
+<p>This is experiment KBD-003. The keyboards above map the eikosany once and
+a subset inherits whatever keys its tones have, so the subsets come out
+scattered. Here I asked for the opposite: one template for all the hexanies,
+one for each kind of dekany and one for each kind of tetrad, so that every
+member of a family is played with the same hand shape. The seeds of a subset
+are sorted by pitch within the octave and each takes a slot, and a tone sits
+at the sum of the vectors of its slots.</p>
+<p class="muted">Step through a family and the shape stays put while the
+tones change. The dashed keys are the same layout one octave down and one
+octave up. There is no pitch grid here, so the same key carries different
+pitches in different subsets.</p>
+<div class="controls">
+  <label>Seeds <select id="fseed"></select></label>
+  <label>Family <select id="ffam"></select></label>
+  <label>Member <select id="fmem"></select></label>
+  <label>&nbsp;<span><button id="fprev" type="button">Previous member</button>
+    <button id="fnext" type="button">Next member</button></span></label>
+</div>
+<div class="panel board"><div id="fboard"></div></div>
+<div class="grid2">
+  <div class="panel"><h2 style="margin-top:0">This family's shape</h2>
+    <div class="tablewrap"><table id="ffacts"></table></div></div>
+  <div class="panel"><h2 style="margin-top:0">Slots</h2>
+    <p class="muted" style="margin:0 0 8px">The vector of each slot, and the
+    seed of this member that takes it.</p>
+    <div class="tablewrap"><table id="fslots"></table></div></div>
+</div>
+</div>
+
+<p class="muted" style="margin-top:24px">Receipts:
+<code>experiments/lattice/results/kbd002.json</code> and
+<code>kbd003.json</code>. Solver: box-opt from github.com/narenratan/gral
+(MIT) for the eikosany keyboards, and its increasing-pitch rule on a slot
+template for the family shapes, both on CP-SAT. No scorer is involved; this
+is keyboard geometry only.</p>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -397,7 +480,67 @@ function step(d) {
   const s = $('subset'), n = s.options.length;
   s.selectedIndex = (s.selectedIndex + d + n) % n; draw();
 }
-fillSelectors();
+function famInit() {
+  if (!DATA.families) return;
+  $('famsection').hidden = false;
+  for (const name in DATA.families) option($('fseed'), name, DATA.seedsets[name].title);
+  for (const kind in DATA.families[$('fseed').value]) option($('ffam'), kind, DATA.families[$('fseed').value][kind].title);
+  $('fseed').value = 'marcus'; $('ffam').value = 'hexany';
+  famMembers(); famDraw();
+  $('fseed').addEventListener('change', () => { famMembers(); famDraw(); });
+  $('ffam').addEventListener('change', () => { famMembers(); famDraw(); });
+  $('fmem').addEventListener('change', famDraw);
+  $('fprev').addEventListener('click', () => famStep(-1));
+  $('fnext').addEventListener('click', () => famStep(1));
+}
+function fam() { return DATA.families[$('fseed').value][$('ffam').value]; }
+function famMembers() {
+  const keep = $('fmem').selectedIndex;
+  $('fmem').textContent = '';
+  fam().members.forEach((m, i) => option($('fmem'), i, subsetTitle(m)));
+  if (keep > 0 && keep < fam().members.length) $('fmem').selectedIndex = keep;
+}
+function famStep(d) {
+  const s = $('fmem'), n = s.options.length;
+  s.selectedIndex = (s.selectedIndex + d + n) % n; famDraw();
+}
+function famDraw() {
+  const f = fam(), m = f.members[$('fmem').selectedIndex], O = f.octave;
+  const cells = [];
+  for (const j of [-1, 0, 1]) m.keys.forEach(q => cells.push({
+    label: q.label, x: q.x + j * O[0], y: q.y + j * O[1], cents: q.cents + 1200 * j, ghost: j !== 0}));
+  const xs = cells.map(q => q.x), ys = cells.map(q => q.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const W = 86, H = 46, pad = 8;
+  const svg = el('svg', {width: (x1 - x0 + 1) * W + 2 * pad, height: (y1 - y0 + 1) * H + 2 * pad,
+    role: 'img', 'aria-label': 'Family keyboard layout, ' + f.title});
+  cells.forEach(q => {
+    let cls = 'key';
+    if (q.ghost) cls += ' ghost'; else cls += ' on';
+    if (!q.ghost && q.cents === 0) cls += ' origin';
+    const g = el('g', {class: cls, transform: 'translate(' + (pad + (q.x - x0) * W) + ',' + (pad + (y1 - q.y) * H) + ')'});
+    g.appendChild(el('rect', {x: 2, y: 2, width: W - 4, height: H - 4, rx: 7}));
+    g.appendChild(el('text', {class: 'seed', x: W / 2, y: 20}, q.label));
+    g.appendChild(el('text', {class: 'cents', x: W / 2, y: 35}, q.cents.toFixed(0) + '¢'));
+    g.appendChild(el('title', {}, q.label + ', ' + q.cents.toFixed(1) + '¢, key (' + q.x + ', ' + q.y + ')'));
+    svg.appendChild(g);
+  });
+  $('fboard').textContent = ''; $('fboard').appendChild(svg);
+  const t = $('ffacts'); t.textContent = '';
+  const n = f.members.length, inh = f.inherited;
+  row(t, ['Solver', f.status]);
+  row(t, ['Box, octave key included', f.width + ' × ' + f.height + ' (widest by tallest member)']);
+  row(t, ['Octave vector', '(' + O[0] + ', ' + O[1] + ')']);
+  row(t, ['Members in one piece', f.one_piece + ' of ' + n]);
+  row(t, ['Same subsets on inherited keys', inh.free.one_piece + ' of ' + n + ' in one piece, mean box ' + inh.free.mean_box_keys + ' keys (smallest-box eikosany); ' + inh.basis_grid13.one_piece + ' of ' + n + ', ' + inh.basis_grid13.mean_box_keys + ' keys (basis and 13¢ grid)']);
+  row(t, ['Largest member solved alone', 'width + height ' + f.alone_max + ', against ' + (f.width + f.height) + ' for the shared shape']);
+  row(t, ['Shared tones that keep their key between members', f.kept === null ? 'no two members share two tones' : Math.round(100 * f.kept) + '%']);
+  row(t, ['Repeats cleanly at every octave', f.violations === 0 ? 'yes' : 'no (' + f.violations + ' conflicts)']);
+  const sl = $('fslots'); sl.textContent = '';
+  row(sl, ['Slot', 'x', 'y', 'Seed in this member'], true);
+  f.slots.forEach((v, i) => row(sl, [String(i + 1), v[0], v[1], String(m.slots[i])]));
+}
+fillSelectors(); famInit();
 $('seedset').value = 'marcus'; fillCases(); fillSubsets();
 $('case').value = 'basis_grid13';
 draw(); drawArmA();
@@ -416,9 +559,15 @@ document.addEventListener('keydown', e => {
 """
 
 
-def main() -> None:
+def load_data() -> dict:
     receipt = json.loads(k.RESULTS.read_text())
-    data = json.dumps(page_data(receipt), separators=(",", ":"),
+    receipt3 = (json.loads(k3.RESULTS.read_text())
+                if k3.RESULTS.exists() else None)
+    return page_data(receipt, receipt3)
+
+
+def main() -> None:
+    data = json.dumps(load_data(), separators=(",", ":"),
                       ensure_ascii=False).replace("</", "<\\/")
     PAGE.write_text(HTML.replace("__DATA__", data))
     print(f"wrote {PAGE} ({PAGE.stat().st_size} bytes)")
