@@ -337,7 +337,10 @@ function draw() {
     const g = el('g', {class: cls, transform: 'translate(' + (pad + (q.x - x0) * W) + ',' + (pad + (y1 - q.y) * H) + ')'});
     g.appendChild(el('rect', {x: 2, y: 2, width: W - 4, height: H - 4, rx: 7}));
     g.appendChild(el('text', {class: 'seed', x: W / 2, y: 21}, isOct ? '2/1' : q.t.label));
-    g.appendChild(el('text', {class: 'ratio', x: W / 2, y: 35}, isOct ? 'octave' : q.t.ratio));
+    const rt = isOct ? 'octave' : q.t.ratio;
+    const ra = {class: 'ratio', x: W / 2, y: 35};
+    if (rt.length > 13) { ra.textLength = W - 8; ra.lengthAdjust = 'spacingAndGlyphs'; }
+    g.appendChild(el('text', ra, rt));
     const cents = q.t.cents + (q.shift || 0) * 1200;
     g.appendChild(el('text', {class: 'cents', x: W / 2, y: 48}, cents.toFixed(0) + '¢'));
     const title = el('title', {}, (isOct ? 'octave' : q.t.label + ' = ' + q.t.ratio) + ', ' + cents.toFixed(1) + '¢, key (' + q.x + ', ' + q.y + ')');
@@ -379,7 +382,7 @@ function draw() {
   row(sm, ['', 'Count', 'Different shapes', 'In one piece', 'Largest box'], true);
   for (const kind of ['dekany', 'hexany', 'tetrad']) {
     const s = c.summary[kind];
-    row(sm, [kind[0].toUpperCase() + kind.slice(1) + 's', s.count, s.distinct_shapes, s.one_piece, s.max_width + ' × ' + s.max_height]);
+    row(sm, [{dekany: 'Dekanies', hexany: 'Hexanies', tetrad: 'Tetrads'}[kind], s.count, s.distinct_shapes, s.one_piece, s.max_width + ' × ' + s.max_height]);
   }
   row(sm, ['Twin hexanies with the same shape', c.summary.hexany_twin_pairs_same_shape + ' of ' + c.summary.hexany_twin_pairs, '', '', '']);
 }
@@ -394,7 +397,10 @@ function step(d) {
   const s = $('subset'), n = s.options.length;
   s.selectedIndex = (s.selectedIndex + d + n) % n; draw();
 }
-fillSelectors(); draw(); drawArmA();
+fillSelectors();
+$('seedset').value = 'marcus'; fillCases(); fillSubsets();
+$('case').value = 'basis_grid13';
+draw(); drawArmA();
 $('seedset').addEventListener('change', () => { fillCases(); fillSubsets(); draw(); });
 for (const id of ['case', 'subset', 'ghost']) $(id).addEventListener('change', draw);
 $('prev').addEventListener('click', () => step(-1));

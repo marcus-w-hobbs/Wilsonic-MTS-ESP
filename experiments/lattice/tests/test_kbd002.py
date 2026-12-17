@@ -163,6 +163,27 @@ class TestReceipt(unittest.TestCase):
                 self.assertEqual(case["same_family_as_wilson"],
                                  k.wilson_family(case))
 
+    def test_grid13_returns_ervs_template_turned(self):
+        turned = {str(h): [y, x] for h, (x, y)
+                  in zip(k1.HARMONICS, k1.WILSON_TEMPLATE)}
+        a13 = self.r["arm_a"]["cases"]["13"]
+        self.assertEqual(a13["measure"]["template"], turned)
+        self.assertTrue(a13["same_family_as_wilson"])
+        b13 = self.r["arm_b"]["canonical"]["cases"]["basis_grid13"]
+        self.assertEqual(b13["measure"]["template"], turned)
+        for t in ("5", "8", "20", "30"):
+            self.assertFalse(
+                self.r["arm_a"]["cases"][t]["same_family_as_wilson"])
+
+    def test_every_solve_proved_optimal(self):
+        cases = list(self.r["arm_a"]["cases"].values())
+        for e in self.r["arm_b"].values():
+            cases += list(e["cases"].values())
+        self.assertEqual(len(cases), 17)
+        for c in cases:
+            self.assertEqual(c["solver"]["status"], "OPTIMAL")
+            self.assertEqual(c["measure"]["periodic_violations"], 0)
+
     def test_arm_b(self):
         self.assertEqual(set(self.r["arm_b"]), set(k.SEEDSETS))
         for name, seeds in k.SEEDSETS.items():

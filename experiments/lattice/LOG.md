@@ -6557,3 +6557,95 @@ receipt comes from one execution. The partial receipt of the crashed run
 is kept as `results/kbd002_run1_partial.json`. Objectives are proved
 optimal and must repeat; where optima tie, the returned template may
 differ between runs, and I will report it if it does.
+
+## 2026-12-17 — KBD-002 results + verdicts
+
+Run as registered apart from the one-line labelling fix disclosed above
+(`kbd002.py`, gral `332cf51`, OR-tools 9.15.6755, no scorer). Receipt
+`results/kbd002.json`, from the second execution. All 17 solves returned
+OPTIMAL with objective equal to bound, the slowest in 106.5 s. The 13
+cases the crashed run had finished came back with the same objectives
+and the same templates.
+
+**Arm A** (canonical eikosany on the 1·3·5 tonic, 3/2 and 2/1 a basis,
+pitch-grid tolerance T swept). Erv's fig-24 template for reference is
+6 × 8 and within 12.7¢ of a regular grid.
+
+| T | 2/1, 3/2, 5/4, 7/4, 11/8 | box | least-squares worst tone | Erv's family |
+|---|---|---|---|---|
+| 5¢ | (7,5) (4,3) (3,1) (7,3) (1,4) | 10 × 7 | 4.5¢ | no |
+| 8¢ | the same | 10 × 7 | 4.5¢ | no |
+| 13¢ | (5,2) (3,1) (2,0) (5,0) (4,−2) | 8 × 6 | 12.7¢ | yes |
+| 20¢ | (5,2) (3,1) (1,3) (4,2) (2,2) | 6 × 6 | 18.1¢ | no |
+| 30¢ | the same | 6 × 6 | 18.1¢ | no |
+
+The T = 13 template is Erv's own template with the two keyboard axes
+exchanged: his is (2,5) (1,3) (0,2) (0,5) (−2,4). gral's objective
+weights height 1.01 against width 1, so it prefers 8 wide by 6 tall to
+his 6 by 8, and the two are the same keyboard turned. The 5¢ and 8¢
+template has modulus row 1, −8, −14, 23, which puts 5/4 eight fifths
+down and 7/4 fourteen fifths down, so it is a schismatic keyboard.
+
+**Arm B** (top-level eikosany from its lowest tone, every subset on the
+keys it inherits). "One piece" counts subsets whose keys are all joined
+by edges or corners. Twin pairs are the 15 pairs of hexanies that swap
+the in-seed and the out-seed.
+
+| seeds | constraints | box | keys used | grid worst tone | dekanies in one piece (of 12) | hexanies (of 30) | tetrads (of 30) | twin pairs same shape |
+|---|---|---|---|---|---|---|---|---|
+| canonical | free | 6 × 5 | 21 of 30 | 174.2¢ | 4 | 6 | 2 | 0 |
+| canonical | basis | 6 × 5 | 21 of 30 | 22.1¢ | 4 | 6 | 4 | 0 |
+| canonical | basis + 13¢ | 7 × 6 | 21 of 42 | 12.9¢ | 2 | 4 | 1 | 0 |
+| canonical | basis + 30¢ | 6 × 5 | 21 of 30 | 22.1¢ | 4 | 6 | 4 | 0 |
+| flagship | free | 7 × 4 | 21 of 28 | 79.6¢ | 6 | 10 | 12 | 4 |
+| flagship | basis | 7 × 4 | 21 of 28 | 98.6¢ | 5 | 7 | 6 | 3 |
+| flagship | basis + 13¢ | 8 × 6 | 21 of 48 | 13.8¢ | 1 | 2 | 1 | 3 |
+| flagship | basis + 30¢ | 6 × 5 | 21 of 30 | 33.7¢ | 6 | 9 | 6 | 3 |
+| Marcus | free | 6 × 6 | 21 of 36 | 98.5¢ | 6 | 7 | 3 | 3 |
+| Marcus | basis | 7 × 6 | 21 of 42 | 96.4¢ | 4 | 3 | 0 | 2 |
+| Marcus | basis + 13¢ | 8 × 6 | 21 of 48 | 6.1¢ | 0 | 0 | 2 | 2 |
+| Marcus | basis + 30¢ | 8 × 6 | 21 of 48 | 6.1¢ | 0 | 0 | 2 | 2 |
+
+Every template has zero periodic violations. The canonical basis + 13¢
+template is the same turned Erv template that arm A returned at T = 13.
+
+**Verdicts.**
+
+- P-K5 KEPT. At T = 13 box-opt returns Erv's family, and in fact his
+  template turned.
+- P-K6 FALSIFIED. I predicted his family at T = 20 as well. At 20¢ a
+  6 × 6 keyboard outside his family is already allowed. The second half
+  (not his family at 30¢) held. His template is also not what comes back
+  at 5¢ or 8¢, so in this sweep it is the answer only at 13¢.
+- P-K7 KEPT. 12 of 12 OPTIMAL, 5 s to 107 s.
+- P-K8 FALSIFIED. Marcus's set under basis + 13¢ needs 48 keys against
+  42 for the canonical set, 1.14 times and well short of the 1.5 I
+  predicted. Its grid is the tightest of the three (6.1¢).
+- P-K9 KEPT. Zero periodic violations in all 17 templates.
+- P-K10 KEPT. At most 4 of 15 twin pairs share a shape (flagship, free).
+- P-K11 KEPT. The lowest-tone window gives the same family as the 1·3·5
+  tonic.
+
+**Observed, not predicted.**
+
+- Marcus's set under basis + grid has x step 93¢ and y step 202¢ with
+  2/1 at (2,5) and 3/2 at (1,3), which is five whole tones and two
+  limmas to the octave, the classic Bosanquet arrangement. 5/4 is at
+  (2,1), eight fifths down. His seeds are 1, 45, 135, 225, 19 and 377,
+  and four of them are products of 3 and 5, so the scale sits close to a
+  chain of fifths.
+- In his set 13 and 29 only ever appear together, inside 377. The
+  solver placed 29/16 at (0,0) and let 13/8 carry the pair, so the
+  template is really five harmonics wide, and 377 behaves as one
+  generator.
+- Making the keyboard regular costs the subsets their contiguity. Under
+  basis + 13¢ at most 2 of 12 dekanies and 4 of 30 hexanies are in one
+  piece, and on Marcus's set none are.
+- Almost every subset has its own shape. Dekanies and tetrads are all
+  distinct in every case and hexanies have 26 to 30 distinct shapes of
+  30.
+
+**Limits.** Three seed sets and one solver objective. Contiguity is
+measured on a square grid with corner adjacency and a real hexagon
+layout would join fewer keys. Where optima tie the template is one of
+several. Nothing here was played.
