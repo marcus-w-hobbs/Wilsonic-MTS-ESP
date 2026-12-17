@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE))
 
 import kbd002 as k  # noqa: E402
 import kbd003 as k3  # noqa: E402
+import kbd004 as k4  # noqa: E402
 
 PAGE = HERE.parent.parent / "docs" / "genus-keyboard-playground.html"
 
@@ -28,6 +29,8 @@ CASE_TITLES = {
     "basis": "3/2 and 2/1 form a basis",
     "basis_grid13": "Basis, and a pitch grid within 13¢",
     "basis_grid30": "Basis, and a pitch grid within 30¢",
+    "subsets_free": "Chosen for the subsets (no other constraint)",
+    "subsets_basis_grid13": "Chosen for the subsets, basis and 13¢ grid",
 }
 SEED_TITLES = {
     "canonical": "1·3·5·7·9·11 (canonical)",
@@ -83,7 +86,24 @@ def family_data(receipt3: dict) -> dict:
     return out
 
 
-def page_data(receipt: dict, receipt3: dict | None = None) -> dict:
+def page_case(cname: str, case: dict, windows: dict | None) -> dict:
+    c = {"title": CASE_TITLES[cname], "solver": case["solver"]}
+    m = case.get("measure")
+    if m:
+        c.update({key: m[key] for key in (
+            "template", "positions", "width", "height", "area",
+            "occupancy", "det_fifth_octave", "periodic_violations",
+            "grid_fit")})
+        c["summary"] = case["subsets"]["summary"]
+        c["wilson_family"] = case.get("same_family_as_wilson")
+        if windows:
+            c["win"] = {"up": [r["up"] for r in windows["rows"]],
+                        "summary": windows["summary"]}
+    return c
+
+
+def page_data(receipt: dict, receipt3: dict | None = None,
+              receipt4: dict | None = None) -> dict:
     out = {"seedsets": {}, "arm_a": []}
     if receipt3 is not None:
         out["families"] = family_data(receipt3)
@@ -101,16 +121,11 @@ def page_data(receipt: dict, receipt3: dict | None = None) -> dict:
             })
         cases = {}
         for cname, case in entry["cases"].items():
-            c = {"title": CASE_TITLES[cname], "solver": case["solver"]}
-            m = case.get("measure")
-            if m:
-                c.update({key: m[key] for key in (
-                    "template", "positions", "width", "height", "area",
-                    "occupancy", "det_fifth_octave", "periodic_violations",
-                    "grid_fit")})
-                c["summary"] = case["subsets"]["summary"]
-                c["wilson_family"] = case.get("same_family_as_wilson")
-            cases[cname] = c
+            win = receipt4["arm_a"][name][cname] if receipt4 else None
+            cases[cname] = page_case(cname, case, win)
+        if receipt4:
+            for cname, case in receipt4["arm_b"].get(name, {}).items():
+                cases[cname] = page_case(cname, case, case.get("windows"))
         out["seedsets"][name] = {
             "title": SEED_TITLES[name], "seeds": list(seeds),
             "origin": entry["origin_triple"], "tones": tones,
@@ -233,6 +248,9 @@ subsets.</p>
   <label>Seeds <select id="seedset"></select></label>
   <label>Constraints <select id="case"></select></label>
   <label>Subset <select id="subset"></select></label>
+  <label>Subset keys <select id="win">
+    <option value="0">In the eikosany's octave</option>
+    <option value="1">In the subset's own best octave</option></select></label>
   <label>Neighboring octaves <select id="ghost">
     <option value="0">Hide</option><option value="1">Show</option></select></label>
   <label>&nbsp;<span><button id="prev" type="button">Previous subset</button>
@@ -390,7 +408,9 @@ function draw() {
   }
   const on = sub ? new Set(sub.labels) : null;
   const oct = c.template['2'];
-  const ghosts = $('ghost').value === '1';
+  const moved = !!(sub && c.win && $('win').value === '1');
+  const up = new Set(moved ? c.win.up[si] : []);
+  const ghosts = $('ghost').value === '1' || up.size > 0;
   const cells = [];
   ss.tones.forEach(t => {
     const [x, y] = c.positions[t.p];
@@ -410,7 +430,8 @@ function draw() {
     role: 'img', 'aria-label': 'Keyboard layout, ' + ss.title + ', ' + c.title});
   shown.forEach(q => {
     const isOct = q.t.label === 'octave';
-    const lit = on ? on.has(q.t.label) : !q.ghost;
+    const lit = !on ? !q.ghost : !on.has(q.t.label) ? false
+      : !moved ? true : up.has(q.t.label) ? q.shift === 1 : !q.ghost;
     let cls = 'key';
     if (q.ghost) cls += ' ghost';
     if (isOct) cls += ' oct';
@@ -452,7 +473,11 @@ function draw() {
   const sf = $('subfacts');
   if (!sub) row(sf, ['Pick a subset to see its keys light up.']);
   else {
-    const keys = ss.tones.filter(t => on.has(t.label)).map(t => c.positions[t.p]);
+    const keys = ss.tones.filter(t => on.has(t.label)).map(t => {
+      const k = c.positions[t.p];
+      return up.has(t.label) ? [k[0] + oct[0], k[1] + oct[1]] : k;
+    });
+    if (moved) row(sf, ['Window', up.size ? up.size + ' of its tones taken one octave up' : 'the eikosany\'s octave is already its best']);
     const kx = keys.map(k => k[0]), ky = keys.map(k => k[1]);
     row(sf, ['Subset', subsetTitle(sub)]);
     row(sf, ['Tones', keys.length]);
@@ -462,12 +487,12 @@ function draw() {
   }
 
   const sm = $('summary');
-  row(sm, ['', 'Count', 'Different shapes', 'In one piece', 'Largest box'], true);
+  row(sm, ['', 'Count', 'Different shapes', 'In one piece', 'In one piece, own best octave', 'Largest box'], true);
   for (const kind of ['dekany', 'hexany', 'tetrad']) {
     const s = c.summary[kind];
-    row(sm, [{dekany: 'Dekanies', hexany: 'Hexanies', tetrad: 'Tetrads'}[kind], s.count, s.distinct_shapes, s.one_piece, s.max_width + ' × ' + s.max_height]);
+    row(sm, [{dekany: 'Dekanies', hexany: 'Hexanies', tetrad: 'Tetrads'}[kind], s.count, s.distinct_shapes, s.one_piece, c.win ? c.win.summary[kind].one_piece : '', s.max_width + ' × ' + s.max_height]);
   }
-  row(sm, ['Twin hexanies with the same shape', c.summary.hexany_twin_pairs_same_shape + ' of ' + c.summary.hexany_twin_pairs, '', '', '']);
+  row(sm, ['Twin hexanies with the same shape', c.summary.hexany_twin_pairs_same_shape + ' of ' + c.summary.hexany_twin_pairs, '', '', '', '']);
 }
 
 function drawArmA() {
@@ -545,7 +570,7 @@ $('seedset').value = 'marcus'; fillCases(); fillSubsets();
 $('case').value = 'basis_grid13';
 draw(); drawArmA();
 $('seedset').addEventListener('change', () => { fillCases(); fillSubsets(); draw(); });
-for (const id of ['case', 'subset', 'ghost']) $(id).addEventListener('change', draw);
+for (const id of ['case', 'subset', 'ghost', 'win']) $(id).addEventListener('change', draw);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 document.addEventListener('keydown', e => {
@@ -563,7 +588,9 @@ def load_data() -> dict:
     receipt = json.loads(k.RESULTS.read_text())
     receipt3 = (json.loads(k3.RESULTS.read_text())
                 if k3.RESULTS.exists() else None)
-    return page_data(receipt, receipt3)
+    receipt4 = (json.loads(k4.RESULTS.read_text())
+                if k4.RESULTS.exists() else None)
+    return page_data(receipt, receipt3, receipt4)
 
 
 def main() -> None:

@@ -6825,3 +6825,95 @@ searched. No pitch grid and no basis, so these layouts are compact but
 I do not know that they are playable in the sense Erv's are. Remapping
 is within a family only; moving from a hexany to a dekany changes the
 template altogether. Three seed sets, nothing played.
+
+## 2026-12-17 — G-044 (b) decided; KBD-004 pre-registration
+
+Marcus decided G-044 (b) on 2026-12-17: register KBD-004 with the
+translate-only hybrid. Parts (a) and (c) of G-044, and (a) and (c) of
+G-043, are still his.
+
+**Question.** KBD-002 kept one template for the eikosany and the subsets
+came out scattered. KBD-003 gave each family one shape and lost the
+pitch grid, and about 30 per cent of shared tones changed key. Can I
+keep the eikosany's template, so that no tone ever changes key and the
+pitch grid stays, and still get compact subsets by only moving each
+subset on the keyboard?
+
+**What "translate only" can mean.** When I worked it through, moving a
+subset's lowest tone to the origin changes nothing: every subset already
+lies inside the eikosany's one-octave window, so that is KBD-002's
+layout shifted as a block. The only freedom a fixed template has is the
+octave repeat. The keyboard repeats at the octave vector, so a subset
+can be played in any one-octave window that starts on one of its own
+tones, with the tones below the start taken one octave vector up. A
+subset with N tones has N windows. Its window is the one with the
+smallest width + 1.01 × height, then the fewest pieces, then the lowest
+start. Window 0 is KBD-002's inherited layout, so the best window can
+never be worse.
+
+**Arm A (no solver).** The twelve templates in `results/kbd002.json`
+(three seed sets × free, basis, basis + 13¢, basis + 30¢), every one of
+the 72 subsets moved to its best window. Deterministic, pure Python.
+
+**Arm B (gral + OR-tools 9.15.6755).** The eikosany template is chosen
+for the subsets. KBD-002's model with three changes: the objective is
+the sum over all 72 subsets of the best window's (width − 1) + 1.01 ×
+(height − 1), plus 0.01 × the eikosany's own box term; gral's
+increasing-pitch rule is required over two adjacent octaves, because
+subsets now use other octave windows; and the eikosany must lie within
+12 keys of its origin in each direction. Two configurations per seed
+set: no other constraint, and basis + 13¢. Each solve starts from
+KBD-002's answer for the same constraints as a hint. 300 s, 4 workers,
+seed 0.
+
+**Measures.** Per case and per kind of subset: how many are in one piece
+in their best window, how many are in one piece in some window, how many
+moved, the mean box in keys, the number of distinct shapes; for arm B
+also the eikosany's box, periodic violations over three octaves, the
+grid fit, and Erv's family on the canonical set. Compared with KBD-002's
+inherited numbers and KBD-003's family boxes.
+
+**Dry runs, disclosed.** I drafted the predictions below, then worked on
+arm B's model with the unregistered seed set 1·3·5·13·17·19, three
+times. The first version did not converge: after 300 s it held a 13 × 12
+eikosany that was far worse than KBD-002's. I added the 12-key cap and
+the start from KBD-002's answer. The second version returned a template
+with 18 periodic violations in the unconstrained configuration, which
+would make other octave windows invalid, so I added the two-octave
+pitch rule. In the second and third versions the solver stopped at the
+time limit with status FEASIBLE and a lower bound far below the value
+found (about 90 against 407, and 49 against 548), and under basis + 13¢
+it did not improve on its start at all. So arm B is a five-minute search
+from KBD-002's keyboard and I do not expect it to prove anything. P-K20
+was drafted before I knew that and I have left it as drafted; I expect
+it to be falsified. Arm A has not been run on anything.
+
+**Predictions.**
+
+- P-K17 (arm A): under basis + 13¢, more hexanies are in one piece in
+  their best window than on inherited keys, in every seed set (inherited:
+  4, 2 and 0 of 30).
+- P-K18 (arm A): under basis + 13¢, fewer than 15 of 30 hexanies are in
+  one piece in their best window, in every seed set.
+- P-K19 (arm A): under basis + 13¢, the mean hexany box in its best
+  window is at least 15 keys in every seed set, against 10 for KBD-003's
+  family shape.
+- P-K20 (arm B): all six solves are OPTIMAL within 300 s.
+- P-K21 (arm B): under basis + 13¢, in at least two of the three seed
+  sets the template differs from KBD-002's and the eikosany's box has
+  more keys.
+- P-K22 (arm B): under basis + 13¢, the mean hexany box stays at or
+  above 12 keys in every seed set.
+
+**Output for looking.** `docs/genus-keyboard-playground.html` gets a
+"Subset keys" selector (the eikosany's octave, or the subset's own best
+octave) and arm B's templates as two more choices under Constraints.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** A window is one octave starting on a tone
+of the subset; I do not let single tones jump further. The best window
+is chosen by box size, and a different rule (fewest pieces first) would
+choose differently. Arm B is a time-limited search without a useful
+bound, so "no better template found" is weaker than "none exists". The
+12-key cap is my choice. Three seed sets, nothing played.
