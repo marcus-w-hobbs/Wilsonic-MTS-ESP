@@ -6247,3 +6247,77 @@ for a single subset the division fill's added harmony won, and for the
 whole genus the smaller common-tone table won on melody and on harmony.
 Records appended to `experiments/ear_bench/judgments/marcus-w-hobbs.jsonl`.
 
+
+## 2026-12-17 — KBD-001 pre-registration (entry before the registered run)
+
+**Why.** Naren Ratan (Discussion #105, 2026-12-16) frames Erv's keyboard
+mapping as an optimization: find the harmonic template that maps a scale
+into the smallest box on the keyboard while pitch rises along every row
+and up every column. His solver `box-opt` (github.com/narenratan/gral,
+MIT) does this with CP-SAT, and he reports that it reproduces Erv's
+D'Alessandro template. Marcus (2026-12-17): "run box-opt on the eikosany
+in a research experiment." Issue #108 proposes a harmonic-template Gral
+keyboard for the CPS designs, and this run is its first data point. It is
+also an independent check on BRIDGE-000 from a different objective:
+BRIDGE-000 swept one row of the template (the modulus row, a val) for
+tie-pairs, and box-opt searches both rows for area.
+
+**Object.** The canonical 1·3·5·7·9·11 eikosany with the 1·3·5 tonic,
+which is the form in the Scala archive (`scl/eikosany.scl`): the 20
+products of three seeds divided by 1·3·5 and octave-reduced, plus 2/1,
+so 21 points with 1/1 at the origin. This is the input `box-opt` gets
+from that `.scl` file on its command line.
+
+**Instrument.** `gral` at commit `332cf5115a92ce17fb80eaebf89de77a55c335ce`,
+OR-tools 9.15.6755, Python 3.12. The model is built with gral's own
+functions (`add_decision_variables`, `add_increasing_pitch_constraint`,
+`add_objective`) and its command-line defaults: objective weights box = 1
+and pairwise distance = 1e-4, no basis constraint, no pitch grid, no
+shared keys. gral's objective is box width plus 1.01 × box height (a
+perimeter-style measure, with the origin always inside the box), with the
+pairwise distance as tie-break, so "smallest box" here means that
+quantity; area is recorded alongside it. The only departure from
+`box-opt` as shipped is the solve call, which this run makes itself so
+that it can record what the shipped one discards: solver status,
+objective, best bound and wall time, with `max_time_in_seconds = 600`,
+`num_workers = 8`, `random_seed = 0`. gral is not vendored and OR-tools
+is not a CI dependency; the receipt is committed and the test suite
+re-derives every reported property from the receipt in pure Python.
+
+**Reference.** Erv's fig-24 D'Alessandro template on the 4/7 keyboard, as
+given in Naren's article (Appendix A) and consistent with
+`BRIDGE000_TRANSCRIPTION.md`: 2/1 → (2, 5), 3/2 → (1, 3), 5/4 → (0, 2),
+7/4 → (0, 5), 11/8 → (−2, 4). The eikosany is a subset of the 32-tone
+genus that template was drawn for, so the template places it.
+
+**Measures (for each template).** Positions of the 21 points; whether
+they are distinct; whether pitch rises strictly along each row and up
+each column; box width, height, width + height and area (bounding box of
+the 21 points including the origin); occupancy (21 / area); the
+determinant of the 3/2 and 2/1 positions; and the Hermite normal form of
+the 2 × 5 template over (2/1, 3/2, 5/4, 7/4, 11/8), which decides whether
+two templates are in the same family in Naren's sense (related by a
+unimodular change of keyboard basis).
+
+**Predictions.**
+- P-K1: Erv's template restricted to the eikosany satisfies box-opt's
+  constraints (21 distinct keys, pitch rising along rows and up columns).
+- P-K2: box-opt's template has a strictly smaller width + height than
+  Erv's on this scale, because Erv's was drawn for 38 tones and a
+  31-degree modulus.
+- P-K3: box-opt's template is not in the same family as Erv's (the
+  Hermite normal forms differ).
+- P-K4: CP-SAT proves optimality within the 600 s limit. If it does not,
+  the result is reported as best found, with the bound, and P-K2 and
+  P-K3 are read as provisional.
+
+**No scorer.** Neither the frozen triad scorer nor `melodic.py` is used;
+this run measures keyboard geometry only. No `.scl` files are emitted, so
+there is no Ear Bench audition.
+
+**Limits stated in advance.** One scale, one tonic: the box depends on
+the tonic because octave reduction changes with it, and the other 19
+tonics are not run. The solver returns one optimum; other templates with
+the same objective may exist, so P-K3 is about the returned one. The
+objective is gral's, not a measure of playability that anyone has
+validated by hand.
