@@ -6649,3 +6649,95 @@ template is the same turned Erv template that arm A returned at T = 13.
 measured on a square grid with corner adjacency and a real hexagon
 layout would join fewer keys. Where optima tie the template is one of
 several. Nothing here was played.
+
+## 2026-12-17 — G-043 (b) decided; KBD-003 pre-registration
+
+Marcus decided G-043 (b) on 2026-12-17: register KBD-003 with one
+template per subset family. Parts (a) and (c) of the gate are still his.
+
+**Question.** KBD-002 mapped the eikosany once and let every subset
+inherit its keys, and the subsets came out scattered with almost no two
+sharing a shape. If instead every subset of one family must be played
+with the same hand shape, how large is that shape, and how many tones
+change key when I move from one subset to another?
+
+**Model (slot template).** A family is the CPS(m, k) pattern its members
+share: dekany-in (x times the pairs of the other five seeds, m = 5,
+k = 2), dekany-out (triples of five seeds, m = 5, k = 3), hexany (x
+times the pairs of four seeds, m = 4, k = 2), tetrad-in (x·y times one
+of four seeds, m = 4, k = 1) and tetrad-out (triples of four seeds,
+m = 4, k = 3). A member's m free seeds are octave-reduced to [1, 2) and
+sorted, and the i-th takes slot i. The template is one integer vector
+per slot and one octave vector O, and a tone that uses slots C sits at
+the sum of their vectors, give or take whole octave vectors. The set of
+keys is then the same for every member, which is what I mean by the
+same hand shape. Each member is laid out as KBD-002 laid out the
+eikosany: lowest tone at the origin, the rest in the octave above, the
+octave at O.
+
+**Constraint and objective.** gral's increasing-pitch rule (two keys in
+a row rise left to right, two keys in a column rise bottom to top),
+required of every member over two adjacent octaves. Minimise the widest
+member window plus 1.01 times the tallest, with a 1e-4 tie-break on the
+L1 size of the vectors. Coordinates bounded by ±30. There is no basis
+constraint and no pitch grid, because a slot is not 3/2 and one shape
+carries different pitches in different members.
+
+**Solver.** OR-tools 9.15.6755 CP-SAT, written directly in `kbd003.py`
+because gral's `box_opt` maps prime harmonics and a slot is not a prime.
+The increasing-pitch rule is reimplemented after gral `332cf51`. 300 s
+per family, 60 s per single member, 4 workers, seed 0.
+
+**Runs.** Three seed sets (1·3·5·7·9·11, 1·7·9·11·15·29,
+1·45·135·225·19·377) times five families: 15 family solves. For
+comparison, each of the 72 subsets per seed set is also solved alone
+with the same model (216 small solves), and KBD-002's inherited boxes
+for the same subsets are read from `results/kbd002.json`.
+
+**Measures.** Per family: the slot and octave vectors, the box (widest
+by tallest member window), how many member windows are in one piece
+(edge or corner adjacency, as in KBD-002), periodic violations over
+three octaves each way, and remapping. Remapping is measured over pairs
+of members that share at least two tones: I count the shared tones that
+keep their key, up to octaves, under the best single translation of one
+layout onto the other. Under KBD-002's inherited keys that fraction is 1
+by construction.
+
+**Dry run, disclosed.** I wrote the predictions below, then ran the
+model once on the unregistered seed set 1·3·5·13·17·19 to check the
+mechanics, before registering. Every solve was OPTIMAL in under a
+second. Family boxes were 4 × 4, 6 × 3, 5 × 2, 3 × 2 and 3 × 2, every
+member window was in one piece, there were no periodic violations, the
+kept fractions were 0.73, 0.73 and 0.69, and members solved alone
+needed at most 5 × 3 (dekanies), 4 × 2 (hexanies) and 3 × 2 (tetrads).
+So the predictions are not blind to how the model behaves. I have left
+them as I drafted them, including P-K14, which the dry run already
+contradicts for one dekany family. None of the three registered seed
+sets has been run.
+
+**Predictions.**
+
+- P-K12: all 15 family solves are OPTIMAL within 300 s.
+- P-K13: in every seed set the hexany family box has no more keys than
+  the mean inherited hexany box under basis + 13¢ in KBD-002 (23.8,
+  26.0 and 26.2 keys).
+- P-K14: sharing a shape costs nothing for the six tetrad families
+  (family width + height equals the largest width + height of a member
+  solved alone) and costs something (strictly larger) for all nine
+  hexany and dekany families.
+- P-K15: in every seed set at least 15 of the 30 hexany windows are in
+  one piece. KBD-002 had at most 10.
+- P-K16: in every seed set the hexany kept fraction is below 0.75.
+
+**Output for looking.** The family layouts are added to
+`docs/genus-keyboard-playground.html`.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** The slot assignment (sorted octave-reduced
+seeds) is one choice and I have not searched over others. Without a
+pitch grid nothing stops a template from being a folded linear keyboard,
+and the dry run's hexany template (octave three keys to the right, two
+rows) is close to that, so a small box here says less about playability
+than it did in KBD-002. Remapping is measured within a family only.
+Three seed sets, nothing played.
