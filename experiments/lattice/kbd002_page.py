@@ -124,8 +124,14 @@ def page_data(receipt: dict, receipt3: dict | None = None,
             win = receipt4["arm_a"][name][cname] if receipt4 else None
             cases[cname] = page_case(cname, case, win)
         if receipt4:
+            # An arm B case is listed only if the search left its start;
+            # otherwise it is the KBD-002 keyboard already in the list.
             for cname, case in receipt4["arm_b"].get(name, {}).items():
-                cases[cname] = page_case(cname, case, case.get("windows"))
+                m = case.get("measure")
+                if m and not any(c.get("positions") == m["positions"]
+                                 for c in cases.values()):
+                    cases[cname] = page_case(cname, case,
+                                             case.get("windows"))
         out["seedsets"][name] = {
             "title": SEED_TITLES[name], "seeds": list(seeds),
             "origin": entry["origin_triple"], "tones": tones,

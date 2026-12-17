@@ -160,6 +160,31 @@ class TestReceipt(unittest.TestCase):
                 self.assertLessEqual(case["solver"]["best_bound"],
                                      case["solver"]["objective"] + 1e-6, tag)
 
+    def test_arm_b_search_did_not_leave_its_start(self):
+        """The reported result: all six searches ended on KBD-002's
+        keyboard, unproved."""
+        same = {"subsets_free": "free",
+                "subsets_basis_grid13": "basis_grid13"}
+        for name in k.SEEDSETS:
+            for cname, case in self.r["arm_b"][name].items():
+                self.assertEqual(case["solver"]["status"], "FEASIBLE")
+                ref = self.r2["arm_b"][name]["cases"][same[cname]]
+                self.assertEqual(case["measure"]["positions"],
+                                 ref["measure"]["positions"])
+                self.assertEqual(case["windows"],
+                                 self.r["arm_a"][name][same[cname]])
+                self.assertEqual(case["measure"]["periodic_violations"], 0)
+
+    def test_reported_arm_a_numbers(self):
+        got = {n: self.r["arm_a"][n]["basis_grid13"]["summary"]["hexany"]
+               for n in k.SEEDSETS}
+        self.assertEqual({n: (v["one_piece"], v["mean_box_keys"],
+                              v["distinct_shapes"], v["moved"])
+                          for n, v in got.items()},
+                         {"canonical": (4, 19.47, 19, 23),
+                          "flagship": (6, 20.0, 16, 19),
+                          "marcus": (2, 22.8, 21, 18)})
+
     def test_arm_b_is_no_worse_than_its_start(self):
         for name, seeds in k.SEEDSETS.items():
             top = k2.top_level(seeds)

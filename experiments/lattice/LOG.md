@@ -6917,3 +6917,77 @@ is chosen by box size, and a different rule (fewest pieces first) would
 choose differently. Arm B is a time-limited search without a useful
 bound, so "no better template found" is weaker than "none exists". The
 12-key cap is my choice. Three seed sets, nothing played.
+
+## 2026-12-17 — KBD-004 results + verdicts
+
+Run as registered (`kbd004.py` 1.0.0, gral `332cf51`, OR-tools
+9.15.6755, no scorer). Receipt `results/kbd004.json`.
+
+**Arm A.** KBD-002's templates, every subset moved to its best octave
+window. Each cell is inherited → best window. "Pieces" is the number of
+subsets in one piece, "box" the mean box in keys.
+
+| seeds | constraints | dekany pieces (of 12) | dekany box | hexany pieces (of 30) | hexany box | hexany shapes | tetrad pieces (of 30) | tetrad box |
+|---|---|---|---|---|---|---|---|---|
+| canonical | free | 4 → 4 | 24.5 → 22.7 | 6 → 8 | 18.8 → 16.3 | 30 → 17 | 2 → 2 | 12.6 → 11.1 |
+| canonical | basis | 4 → 6 | 24.7 → 22.2 | 6 → 10 | 19.9 → 16.0 | 30 → 19 | 4 → 6 | 15.2 → 11.5 |
+| canonical | basis + 13¢ | 2 → 2 | 32.2 → 26.0 | 4 → 4 | 23.8 → 19.5 | 30 → 19 | 1 → 2 | 17.1 → 14.5 |
+| canonical | basis + 30¢ | 4 → 6 | 24.7 → 22.2 | 6 → 10 | 19.9 → 16.0 | 30 → 19 | 4 → 6 | 15.2 → 11.5 |
+| flagship | free | 6 → 6 | 21.6 → 18.3 | 10 → 16 | 16.5 → 13.6 | 26 → 16 | 12 → 18 | 12.7 → 9.9 |
+| flagship | basis | 5 → 6 | 21.3 → 17.7 | 7 → 12 | 15.9 → 12.3 | 27 → 15 | 6 → 8 | 11.8 → 10.0 |
+| flagship | basis + 13¢ | 1 → 2 | 36.6 → 28.2 | 2 → 6 | 26.0 → 20.0 | 27 → 16 | 1 → 2 | 18.9 → 14.5 |
+| flagship | basis + 30¢ | 6 → 6 | 23.6 → 18.8 | 9 → 12 | 17.9 → 13.5 | 27 → 17 | 6 → 8 | 13.7 → 10.3 |
+| Marcus | free | 6 → 8 | 27.8 → 21.5 | 7 → 10 | 20.2 → 14.6 | 27 → 20 | 3 → 6 | 15.3 → 11.7 |
+| Marcus | basis | 4 → 6 | 28.4 → 21.3 | 3 → 6 | 20.1 → 16.4 | 28 → 21 | 0 → 2 | 14.5 → 11.9 |
+| Marcus | basis + 13¢ | 0 → 0 | 35.5 → 30.5 | 0 → 2 | 26.2 → 22.8 | 28 → 21 | 2 → 2 | 18.4 → 16.0 |
+| Marcus | basis + 30¢ | 0 → 0 | 35.5 → 30.5 | 0 → 2 | 26.2 → 22.8 | 28 → 21 | 2 → 2 | 18.4 → 16.0 |
+
+Between half and all of the subsets of each kind move to a different
+window. Boxes shrink by 7 to 28 per cent (13 to 23 under basis + 13¢). The number of distinct hexany
+shapes falls from 26–30 to 15–21, so the octave window was hiding
+shapes that hexanies do share. Under basis + 13¢ the best window leaves
+4, 6 and 2 of 30 hexanies in one piece, and counting a hexany if any of
+its windows is in one piece gives the same 4, 6 and 2.
+
+**Arm B.** All six searches stopped at 300 s with status FEASIBLE, and
+all six ended on the keyboard they started from, which is KBD-002's for
+the same constraints. Lower bounds were 32 to 102 against values of 387
+to 528, so nothing is proved either way. On Marcus's set the returned
+template differs from KBD-002's only in how 13 and 29 share the vector
+of 377, and every key is the same. All six have zero periodic
+violations over three octaves.
+
+**Verdicts.**
+
+- P-K17 FALSIFIED. Under basis + 13¢ the flagship set goes from 2 to 6
+  hexanies in one piece and Marcus's from 0 to 2, but the canonical set
+  stays at 4.
+- P-K18 KEPT. 4, 6 and 2 of 30, all below 15.
+- P-K19 KEPT. Mean hexany boxes of 19.5, 20.0 and 22.8 keys, against 10
+  for KBD-003's family shape.
+- P-K20 FALSIFIED, as I expected after the dry runs. None of the six
+  solves is OPTIMAL.
+- P-K21 FALSIFIED. The search did not leave KBD-002's keyboard in any
+  seed set.
+- P-K22 KEPT, and only because of P-K21: the boxes are arm A's.
+
+**Page.** I registered that arm B's templates would be added to the page
+as two more choices. They are the keyboards already there, so the page
+builder lists an arm B case only when its keys differ from every case
+already listed, and none does. The "Subset keys" selector is added as
+registered.
+
+**What I take from it.** The octave repeat is real but small help. With
+Erv's kind of constraints (a basis and a 13¢ grid) a fixed eikosany
+keyboard leaves most hexanies and dekanies in several pieces whichever
+octave window I use, and their boxes are about twice KBD-003's shared
+shape. So on these three seed sets I have not found a way to keep both
+things: KBD-002 and KBD-004 keep the pitch grid and fixed keys and give
+up compact subsets, and KBD-003 gives compact subsets with one shape per
+family and gives up the pitch grid and fixed keys. Arm B does not show
+that no better template exists, because the search proved nothing.
+
+**Limits.** One-octave windows starting on a tone of the subset. The
+window is chosen by box size. Arm B is a five-minute search from one
+start with no useful bound. Three seed sets, square-grid adjacency,
+nothing played.
