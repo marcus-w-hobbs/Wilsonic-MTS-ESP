@@ -25,7 +25,7 @@ import scorer  # noqa: E402
 from families.cps import cps_products, wilsonic_recreation_lines  # noqa: E402
 from scala import write_scl  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"  # 1.1.0: reach and cover reported for both scopes
 PRIMES = (2, 3, 5, 7, 11, 13)
 #: Coprime sums x + y = z (x <= y) by prime limit, OEIS A362593; the
 #: 13-limit value is de Weger 1989, Theorem 6.3.
@@ -240,6 +240,19 @@ def _verdict(kept: bool, **evidence) -> dict:
     return {"verdict": "KEPT" if kept else "REFUTED", **evidence}
 
 
+def reach_and_cover(rows: Sequence[dict], shapes: Sequence[Triad]) -> dict:
+    """Which shapes these rows hold between them, and the fewest rows that do."""
+    best = {r["mask"]: r for r in sorted(rows, key=lambda r: (r["P"], r["seeds"]))}
+    reach = 0
+    for m in best:
+        reach |= m
+    cover = minimum_cover(best, reach)
+    return {"reached": reach.bit_count(),
+            "unreached_shapes": [list(s) for j, s in enumerate(shapes) if not reach >> j & 1],
+            "minimum_cover_size": len(cover),
+            "minimum_cover": [_public(best[m], shapes) for m in cover]}
+
+
 def summarize(rows: Sequence[dict], shapes: Sequence[Triad], lists: dict) -> dict:
     full = tuple(r for r in rows if r["N"] == 20)
     best_cov, best_p = max(r["coverage"] for r in full), max(r["P"] for r in full)
@@ -247,15 +260,9 @@ def summarize(rows: Sequence[dict], shapes: Sequence[Triad], lists: dict) -> dic
     p_lead = tuple(r for r in full if r["P"] == best_p)
     for r in (*cov_lead, *p_lead):
         check_scorer(r)
-    by_mask: dict[int, dict] = {}
-    for r in full:
-        if r["mask"] not in by_mask or r["P"] > by_mask[r["mask"]]["P"]:
-            by_mask = {**by_mask, r["mask"]: r}
-    reach = 0
-    for m in by_mask:
-        reach |= m
-    everything = (1 << len(shapes)) - 1
-    cover = minimum_cover(by_mask, reach)
+    scopes = {"20_tone_sets": reach_and_cover(full, shapes),
+              "whole_domain": reach_and_cover(rows, shapes)}
+    widest = scopes["whole_domain"]
     rho = spearman([r["coverage"] for r in full], [r["P"] for r in full])
     canonical = next(r for r in full if r["seeds"] == CANONICAL)
     shared = {r["seeds"] for r in cov_lead} & {r["seeds"] for r in p_lead}
@@ -273,7 +280,8 @@ def summarize(rows: Sequence[dict], shapes: Sequence[Triad], lists: dict) -> dic
                            sets_covering_more=sum(r["coverage"] > canonical["coverage"] for r in full)),
             "C3": _verdict(not shared, shared=sorted(map(list, shared))),
             "C4": _verdict(rho > 0.5, spearman=round(rho, 4)),
-            "C5": _verdict(reach != everything or len(cover) > 2, minimum_cover_size=len(cover)),
+            "C5": _verdict(bool(widest["unreached_shapes"]) or widest["minimum_cover_size"] > 2,
+                           minimum_cover_size={k: v["minimum_cover_size"] for k, v in scopes.items()}),
         },
         "canonical": {**_public(canonical, shapes),
                       "sets_with_more_P": sum(r["P"] > canonical["P"] for r in full)},
@@ -283,8 +291,7 @@ def summarize(rows: Sequence[dict], shapes: Sequence[Triad], lists: dict) -> dic
                                for k in sorted({r["coverage"] for r in full})},
         "shape_reach": {":".join(map(str, s)): sum(1 for r in full if r["counts"][j])
                         for j, s in enumerate(shapes)},
-        "unreached_shapes": [list(s) for j, s in enumerate(shapes) if not reach >> j & 1],
-        "minimum_cover": [_public(by_mask[m], shapes) for m in cover],
+        "reach": scopes,
     }
 
 
@@ -313,7 +320,7 @@ def main() -> None:
     summary = summarize(rows, shapes, lists)
     out = HERE / "results" / "catalog001.json"
     out.write_text(json.dumps(summary, indent=1) + "\n", encoding="ascii")
-    print(json.dumps({k: summary[k] for k in ("domain", "predictions", "unreached_shapes", "best_P_by_coverage")}, indent=1))
+    print(json.dumps({k: summary[k] for k in ("domain", "predictions", "best_P_by_coverage")}, indent=1))
     print("exported", *export(summary))
 
 

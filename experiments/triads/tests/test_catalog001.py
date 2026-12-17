@@ -90,6 +90,23 @@ class TestCoverAndRank(unittest.TestCase):
         self.assertAlmostEqual(cat.spearman([1, 1, 2, 2], [1, 1, 2, 2]), 1.0)
 
 
+class TestReach(unittest.TestCase):
+    def test_scope_matters_for_the_collided_set(self):
+        # 490:729:968 is absent from every 20-tone set but not from this one
+        shapes = cat.catalogue(11, 20_000)
+        seeds = (11, 35, 63, 77, 81, 99)
+        tones = cat.cps_vectors(seeds, 3)
+        counts = cat.occurrences(tones, cat.offsets(shapes))
+        self.assertEqual((len(tones), counts[shapes.index((490, 729, 968))]), (18, 1))
+
+    def test_reach_and_cover_reports_missing_shapes(self):
+        shapes = ((2, 3, 4), (3, 4, 5))
+        row = {"seeds": (1,), "N": 1, "P": 1, "coverage": 1, "counts": (1, 0), "mask": 1}
+        got = cat.reach_and_cover((row,), shapes)
+        self.assertEqual((got["reached"], got["unreached_shapes"], got["minimum_cover_size"]),
+                         (1, [[3, 4, 5]], 1))
+
+
 class TestDomain(unittest.TestCase):
     def test_seed_pool(self):
         self.assertEqual(cat.seed_pool(), (1, 3, 5, 7, 9, 11, 15, 21, 25, 27, 33,

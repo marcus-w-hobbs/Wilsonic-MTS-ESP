@@ -801,3 +801,56 @@ wall-clock fields, bit-identical across two runs; tests
 `tests/test_catalog001.py` green before the first run; receipts
 `results/catalog001.json`. Leaders are exported to
 `results/scl/catalog001/` for the Ear Bench.
+
+## 2026-12-16 — CATALOG-001 results (G-045)
+
+**Run.** `catalog001.py` 1.1.0, receipt `results/catalog001.json` (sha1
+980094ec…), bit-identical across two runs, about 35 s each. All four rails
+held. 13 tests written before the runner, 2 added with 1.1.0. Domain: 38,290 seed sets, 25,218
+of them with 20 distinct tones.
+
+**The catalogue (replication).** 4, 17, 63, 190 and 545 sums; 1, 5, 13, 39
+and 107 triad shapes within an octave for the 3-, 5-, 7-, 11- and 13-limit.
+
+**Verdicts.**
+- **C1 KEPT.** The most any eikosany covers is 18 of 39, and four seed sets
+  tie there. 3-7-9-15-33-63 has the most triads of the four (P = 42).
+- **C2 KEPT.** 1-3-5-7-9-11 covers 15; 223 sets cover more.
+- **C3 KEPT.** The P leader is unique, 5-15-27-35-45-75, with P = 64 on 10
+  shapes. No set is on both lists.
+- **C4 KEPT.** ρ = 0.843 across the whole population. The top end bends the
+  other way: the best P at each coverage peaks at 64 (coverage 10) and falls
+  to 42 at coverage 18, so the overall correlation does not describe the
+  leaders.
+- **C5 KEPT, but it was a weak prediction.** It follows from C1, since two
+  sets of 18 reach at most 36 of 39. The informative number is the exact
+  minimum cover: the 35 shapes the 20-tone sets reach need eight of them.
+
+**Four shapes are in no 20-tone set of the domain:** 343:484:625,
+490:729:968, 726:875:1024 and 4096:4235:4374. One of them is a
+matter of scope: 490:729:968 does occur in the domain, in 18-tone sets such as
+11-35-63-77-81-99, so over every row 36 shapes are reached and the minimum
+cover is nine. The other three are in no row at all. Post-hoc
+(`catalog001_posthoc.py`, `results/catalog001_posthoc.json`), seeding an
+eikosany with each shape's own odd parts holds it three times.
+
+**Reporting tiers, post-hoc (P / S, collapse on; nothing collapses).**
+
+| Eikosany | exact | LOCK | EAR5 | EAR | steps |
+|---|---|---|---|---|---|
+| 5-15-27-35-45-75 | 64 / 64 | 66 / 66 | 77 / 77 | 115 / 104 | 21.5–97.9¢ |
+| 1-3-5-7-9-11 | 57 / 57 | 61 / 61 | 74 / 74 | 100 / 89 | 31.2–102.0¢ |
+| 3-7-9-15-33-63 | 42 / 42 | 47 / 47 | 60 / 60 | 86 / 82 | 31.2–129.1¢ |
+
+The order is the same at every tier.
+
+**Correction made before the first commit of these results.** Runner 1.0.0
+computed reach and cover over the 20-tone sets only, and my first write-up
+called that "the domain" and blamed the seed cap for all four shapes. The
+review pass caught it; 1.1.0 reports both scopes, and no other number moved.
+The review recounted every row with its own exact-fraction code (N, P and
+shape set, 0 mismatches in 38,290) and confirmed both covers with a separate
+search. It also pointed out that rail R4 cannot fail, because complementing
+each 3-subset of seeds inverts any CPS(6,3), so R4 is no evidence about the
+code. One line of the review, that 2:3:4 occurs once in 5-15-27-35-45-75, is
+wrong: a direct count gives 14, as the receipt says.
