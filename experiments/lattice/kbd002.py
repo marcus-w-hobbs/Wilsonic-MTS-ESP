@@ -100,7 +100,7 @@ def top_level(seeds) -> dict:
         t = reduce_octave(Fraction(prod(c)))
         if t in tones:
             raise ValueError(f"{seeds}: {c} and {tones[t]} are the same tone")
-        tones[t] = c
+        tones[t] = tuple(sorted(c))
     low = min(tones)
     by_point = {t / low: c for t, c in tones.items()}
     points = tuple(sorted(by_point)) + (OCTAVE,)

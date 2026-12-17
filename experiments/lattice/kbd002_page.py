@@ -1,0 +1,422 @@
+"""Build docs/genus-keyboard-playground.html from results/kbd002.json.
+
+The page is a view of the KBD-002 receipt: it draws each case's keyboard
+with every key labelled by its three seeds and highlights one subset at a
+time. It adds no measure. Pure Python, no third-party imports.
+
+    python3.12 kbd002_page.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from fractions import Fraction
+from math import log2
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import kbd002 as k  # noqa: E402
+
+PAGE = HERE.parent.parent / "docs" / "genus-keyboard-playground.html"
+
+CASE_TITLES = {
+    "free": "Smallest box (no other constraint)",
+    "basis": "3/2 and 2/1 form a basis",
+    "basis_grid13": "Basis, and a pitch grid within 13¢",
+    "basis_grid30": "Basis, and a pitch grid within 30¢",
+}
+SEED_TITLES = {
+    "canonical": "1·3·5·7·9·11 (canonical)",
+    "flagship": "1·7·9·11·15·29 (first strictly proper eikosany)",
+    "marcus": "1·45·135·225·19·377 (Marcus)",
+}
+
+
+def page_data(receipt: dict) -> dict:
+    out = {"seedsets": {}, "arm_a": []}
+    for name, entry in receipt["arm_b"].items():
+        seeds = tuple(entry["seeds"])
+        low = Fraction(entry["origin_tone"])
+        tones = []
+        for p in entry["points"]:
+            f = Fraction(p)
+            tones.append({
+                "p": p,
+                "label": entry["labels"].get(p, "octave"),
+                "ratio": str(f * low) if p in entry["labels"] else "2/1",
+                "cents": round(1200 * log2(f), 1),
+            })
+        cases = {}
+        for cname, case in entry["cases"].items():
+            c = {"title": CASE_TITLES[cname], "solver": case["solver"]}
+            m = case.get("measure")
+            if m:
+                c.update({key: m[key] for key in (
+                    "template", "positions", "width", "height", "area",
+                    "occupancy", "det_fifth_octave", "periodic_violations",
+                    "grid_fit")})
+                c["summary"] = case["subsets"]["summary"]
+                c["wilson_family"] = case.get("same_family_as_wilson")
+            cases[cname] = c
+        out["seedsets"][name] = {
+            "title": SEED_TITLES[name], "seeds": list(seeds),
+            "origin": entry["origin_triple"], "tones": tones,
+            "subsets": [{"name": s["name"], "kind": s["kind"],
+                         "in": s["fixed_in"], "out": s["fixed_out"],
+                         "labels": [k.label(c) for c in s["triples"]]}
+                        for s in k.subsets(seeds)],
+            "cases": cases,
+        }
+    w = receipt["arm_a"]["wilson"]
+    out["arm_a"].append({"name": "Erv's fig-24 template", "tol": None,
+                         "box": f"{w['width']} × {w['height']}",
+                         "fit": w["grid_fit"]["max_residual_cents"],
+                         "family": True, "status": "reference"})
+    for tol, case in receipt["arm_a"]["cases"].items():
+        m = case.get("measure")
+        out["arm_a"].append({
+            "name": f"box-opt, basis, grid within {tol}¢", "tol": int(tol),
+            "box": f"{m['width']} × {m['height']}" if m else "none",
+            "fit": m["grid_fit"]["max_residual_cents"] if m else None,
+            "family": case.get("same_family_as_wilson"),
+            "status": case["solver"]["status"]})
+    return out
+
+
+HTML = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genus Keyboard Playground</title>
+<style>
+:root {
+  --bg: #f2f3ef; --paper: #fbfbf8; --fg: #1d2429; --muted: #5c6a72;
+  --line: #cfd6d3; --accent: #0c6f68; --accent-soft: rgba(12,111,104,0.14);
+  --harm: #b2671a; --harm-soft: rgba(178,103,26,0.16);
+  --key: #ffffff; --key-dim: #eceeea; --ghost: rgba(30,50,60,0.05);
+  --font-body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191c; --paper: #1c2125; --fg: #e6e9e7; --muted: #9aa7ad;
+    --line: #35403f; --accent: #4fc3b6; --accent-soft: rgba(79,195,182,0.18);
+    --harm: #e0a05a; --harm-soft: rgba(224,160,90,0.2);
+    --key: #262d32; --key-dim: #1f2529; --ghost: rgba(180,210,220,0.05);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191c; --paper: #1c2125; --fg: #e6e9e7; --muted: #9aa7ad;
+  --line: #35403f; --accent: #4fc3b6; --accent-soft: rgba(79,195,182,0.18);
+  --harm: #e0a05a; --harm-soft: rgba(224,160,90,0.2);
+  --key: #262d32; --key-dim: #1f2529; --ghost: rgba(180,210,220,0.05);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 var(--font-body); }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { font-size: 26px; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 28px 0 8px; }
+p { margin: 0 0 12px; max-width: 72ch; }
+.muted { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 18px 0 12px; }
+.controls label { display: flex; flex-direction: column; gap: 4px;
+  font-size: 12px; color: var(--muted); }
+select, button { font: inherit; color: var(--fg); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; padding: 14px; }
+.board { overflow-x: auto; }
+svg { display: block; margin: 0 auto; }
+.key rect { fill: var(--key); stroke: var(--line); }
+.key.dim rect { fill: var(--key-dim); }
+.key.dim text { fill: var(--muted); opacity: 0.55; }
+.key.on rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.key.origin rect { stroke: var(--harm); stroke-width: 2; }
+.key.oct rect { fill: var(--harm-soft); stroke: var(--harm); }
+.key.ghost rect { fill: var(--ghost); stroke: var(--line); stroke-dasharray: 3 3; }
+.key.ghost text { fill: var(--muted); opacity: 0.6; }
+.key.ghost.on rect { fill: var(--accent-soft); stroke: var(--accent); }
+.key text { fill: var(--fg); font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums; text-anchor: middle; }
+.key .seed { font-size: 12px; font-weight: 600; }
+.key .ratio, .key .cents { font-size: 10px; fill: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line);
+  vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); }
+.tablewrap { overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px;
+  color: var(--muted); margin-top: 8px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+  border: 1px solid var(--line); vertical-align: -2px; margin-right: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Genus Keyboard Playground</h1>
+<p>This page shows the result of experiment KBD-002. I took the eikosany of
+three seed sets, asked Naren Ratan's box-opt solver for one harmonic template
+for the whole eikosany under four different sets of constraints, and then
+laid out every dekany, hexany and tetrad on the keys its tones already have.
+The eikosany stays the mapping and a subset only filters it, which is what
+Genus Space does on the linear keyboard in Wilsonic 0.44.</p>
+<p class="muted">Each key shows its three seeds, its ratio in the eikosany
+and its cents above the lowest tone. Pitch rises along every row and up
+every column. Use the left and right arrow keys to step through the
+subsets.</p>
+
+<div class="controls">
+  <label>Seeds <select id="seedset"></select></label>
+  <label>Constraints <select id="case"></select></label>
+  <label>Subset <select id="subset"></select></label>
+  <label>Neighboring octaves <select id="ghost">
+    <option value="0">Hide</option><option value="1">Show</option></select></label>
+  <label>&nbsp;<span><button id="prev" type="button">Previous subset</button>
+    <button id="next" type="button">Next subset</button></span></label>
+</div>
+
+<div class="panel board"><div id="board"></div>
+<div class="legend">
+  <span><span class="sw" style="background:var(--accent-soft);border-color:var(--accent)"></span>in the selected subset</span>
+  <span><span class="sw" style="border-color:var(--harm)"></span>lowest tone (keyboard origin)</span>
+  <span><span class="sw" style="background:var(--harm-soft);border-color:var(--harm)"></span>octave above the origin</span>
+  <span><span class="sw" style="border-style:dashed"></span>same layout one octave up or down</span>
+</div></div>
+
+<div class="grid2">
+  <div class="panel"><h2 style="margin-top:0">This keyboard</h2>
+    <div class="tablewrap"><table id="facts"></table></div></div>
+  <div class="panel"><h2 style="margin-top:0">Template</h2>
+    <p class="muted">Where 2/1 and each octave-reduced harmonic sit. A tone is
+    placed at the sum of the positions of its factors.</p>
+    <div class="tablewrap"><table id="template"></table></div></div>
+  <div class="panel"><h2 style="margin-top:0">Selected subset</h2>
+    <div class="tablewrap"><table id="subfacts"></table></div></div>
+  <div class="panel"><h2 style="margin-top:0">All subsets on this keyboard</h2>
+    <div class="tablewrap"><table id="summary"></table></div></div>
+</div>
+
+<h2>Does box-opt find Erv's template when asked for his constraints?</h2>
+<p>This is the canonical eikosany on the 1·3·5 tonic, with 3/2 and 2/1 forced
+to form a basis and the pitch-grid tolerance swept. "Erv's family" means the
+template is Erv's D'Alessandro template up to a change of keyboard basis.</p>
+<div class="panel tablewrap"><table id="arma"></table></div>
+
+<p class="muted" style="margin-top:24px">Receipt:
+<code>experiments/lattice/results/kbd002.json</code>. Solver: box-opt from
+github.com/narenratan/gral (MIT), CP-SAT. No scorer is involved; this is
+keyboard geometry only.</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const SVG = 'http://www.w3.org/2000/svg';
+const KIND = {dekany_in: 'Dekany', dekany_out: 'Dekany', hexany: 'Hexany',
+              tetrad_in: 'Tetrad', tetrad_out: 'Tetrad'};
+
+function el(tag, attrs, text) {
+  const e = document.createElementNS(SVG, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function option(sel, value, text) {
+  const o = document.createElement('option');
+  o.value = value; o.textContent = text; sel.appendChild(o);
+}
+function subsetTitle(s) {
+  const k = KIND[s.kind];
+  if (s.kind === 'hexany') return k + ': ' + s.in[0] + ' in every tone, ' + s.out[0] + ' in none';
+  if (s.in.length) return k + ': ' + s.in.join(' and ') + ' in every tone';
+  return k + ': ' + s.out.join(' and ') + ' in no tone';
+}
+function row(table, cells, head) {
+  const tr = document.createElement('tr');
+  cells.forEach((c, i) => {
+    const td = document.createElement(head ? 'th' : 'td');
+    td.textContent = c;
+    if (i > 0 && typeof c === 'number') td.className = 'num';
+    tr.appendChild(td);
+  });
+  table.appendChild(tr);
+}
+function pieces(keys) {
+  const left = new Set(keys.map(k => k.join(',')));
+  let n = 0;
+  while (left.size) {
+    n++;
+    const first = left.values().next().value; left.delete(first);
+    const stack = [first.split(',').map(Number)];
+    while (stack.length) {
+      const [x, y] = stack.pop();
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const q = (x + dx) + ',' + (y + dy);
+        if (left.has(q)) { left.delete(q); stack.push([x + dx, y + dy]); }
+      }
+    }
+  }
+  return n;
+}
+
+function fillSelectors() {
+  for (const name in DATA.seedsets) option($('seedset'), name, DATA.seedsets[name].title);
+  fillCases(); fillSubsets();
+}
+function fillCases() {
+  const ss = DATA.seedsets[$('seedset').value];
+  const keep = $('case').value;
+  $('case').textContent = '';
+  for (const name in ss.cases) option($('case'), name, ss.cases[name].title);
+  if (keep in ss.cases) $('case').value = keep;
+}
+function fillSubsets() {
+  const ss = DATA.seedsets[$('seedset').value];
+  const keep = $('subset').selectedIndex;
+  $('subset').textContent = '';
+  option($('subset'), '-1', 'Whole eikosany');
+  ss.subsets.forEach((s, i) => option($('subset'), String(i), subsetTitle(s)));
+  if (keep > 0) $('subset').selectedIndex = keep;
+}
+
+function draw() {
+  const ss = DATA.seedsets[$('seedset').value];
+  const c = ss.cases[$('case').value];
+  const si = Number($('subset').value);
+  const sub = si >= 0 ? ss.subsets[si] : null;
+  const board = $('board');
+  board.textContent = '';
+  for (const id of ['facts', 'template', 'subfacts', 'summary']) $(id).textContent = '';
+  if (!c.positions) {
+    board.textContent = 'The solver returned ' + c.solver.status + ' for this case, so there is no layout to draw.';
+    return;
+  }
+  const on = sub ? new Set(sub.labels) : null;
+  const oct = c.template['2'];
+  const ghosts = $('ghost').value === '1';
+  const cells = [];
+  ss.tones.forEach(t => {
+    const [x, y] = c.positions[t.p];
+    cells.push({t, x, y, ghost: false});
+    if (ghosts && t.label !== 'octave') {
+      cells.push({t, x: x + oct[0], y: y + oct[1], ghost: true, shift: 1});
+      cells.push({t, x: x - oct[0], y: y - oct[1], ghost: true, shift: -1});
+    }
+  });
+  const real = cells.filter(q => !q.ghost);
+  const taken = new Set(real.map(q => q.x + ',' + q.y));
+  const shown = cells.filter(q => !q.ghost || !taken.has(q.x + ',' + q.y));
+  const xs = shown.map(q => q.x), ys = shown.map(q => q.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const W = 86, H = 58, pad = 8;
+  const svg = el('svg', {width: (x1 - x0 + 1) * W + 2 * pad, height: (y1 - y0 + 1) * H + 2 * pad,
+    role: 'img', 'aria-label': 'Keyboard layout, ' + ss.title + ', ' + c.title});
+  shown.forEach(q => {
+    const isOct = q.t.label === 'octave';
+    const lit = on ? on.has(q.t.label) : !q.ghost;
+    let cls = 'key';
+    if (q.ghost) cls += ' ghost';
+    if (isOct) cls += ' oct';
+    else if (on && lit) cls += ' on';
+    else if (on) cls += ' dim';
+    if (!q.ghost && q.t.cents === 0) cls += ' origin';
+    const g = el('g', {class: cls, transform: 'translate(' + (pad + (q.x - x0) * W) + ',' + (pad + (y1 - q.y) * H) + ')'});
+    g.appendChild(el('rect', {x: 2, y: 2, width: W - 4, height: H - 4, rx: 7}));
+    g.appendChild(el('text', {class: 'seed', x: W / 2, y: 21}, isOct ? '2/1' : q.t.label));
+    g.appendChild(el('text', {class: 'ratio', x: W / 2, y: 35}, isOct ? 'octave' : q.t.ratio));
+    const cents = q.t.cents + (q.shift || 0) * 1200;
+    g.appendChild(el('text', {class: 'cents', x: W / 2, y: 48}, cents.toFixed(0) + '¢'));
+    const title = el('title', {}, (isOct ? 'octave' : q.t.label + ' = ' + q.t.ratio) + ', ' + cents.toFixed(1) + '¢, key (' + q.x + ', ' + q.y + ')');
+    g.appendChild(title);
+    svg.appendChild(g);
+  });
+  board.appendChild(svg);
+
+  const f = $('facts');
+  row(f, ['Solver', c.solver.status + ' in ' + c.solver.wall_seconds + ' s']);
+  row(f, ['Box', c.width + ' × ' + c.height + ' = ' + c.area + ' keys']);
+  row(f, ['Keys used', '21 of ' + c.area + ' (' + Math.round(c.occupancy * 100) + '%)']);
+  row(f, ['3/2 and 2/1', c.det_fifth_octave === null ? 'no 3/2 in the template'
+    : Math.abs(c.det_fifth_octave) === 1 ? 'form a basis (one chain of fifths)'
+    : 'determinant ' + c.det_fifth_octave + ' (' + Math.abs(c.det_fifth_octave) + ' chains of fifths)']);
+  row(f, ['Nearest regular grid', c.grid_fit.max_residual_cents === null ? 'not defined'
+    : 'x step ' + c.grid_fit.x_step_cents.toFixed(1) + '¢, y step ' + c.grid_fit.y_step_cents.toFixed(1) + '¢, worst tone off by ' + c.grid_fit.max_residual_cents.toFixed(1) + '¢']);
+  row(f, ['Repeats cleanly at every octave', c.periodic_violations === 0 ? 'yes' : 'no, ' + c.periodic_violations + ' conflicts']);
+  if (c.wilson_family !== null && c.wilson_family !== undefined)
+    row(f, ["In Erv's D'Alessandro family", c.wilson_family ? 'yes' : 'no']);
+
+  const tt = $('template');
+  row(tt, ['Harmonic', 'x', 'y'], true);
+  for (const h in c.template) row(tt, [h === '2' ? '2/1' : h, c.template[h][0], c.template[h][1]]);
+
+  const sf = $('subfacts');
+  if (!sub) row(sf, ['Pick a subset to see its keys light up.']);
+  else {
+    const keys = ss.tones.filter(t => on.has(t.label)).map(t => c.positions[t.p]);
+    const kx = keys.map(k => k[0]), ky = keys.map(k => k[1]);
+    row(sf, ['Subset', subsetTitle(sub)]);
+    row(sf, ['Tones', keys.length]);
+    row(sf, ['Box', (Math.max(...kx) - Math.min(...kx) + 1) + ' × ' + (Math.max(...ky) - Math.min(...ky) + 1)]);
+    const n = pieces(keys);
+    row(sf, ['Touching keys', n === 1 ? 'all in one piece' : n + ' separate pieces']);
+  }
+
+  const sm = $('summary');
+  row(sm, ['', 'Count', 'Different shapes', 'In one piece', 'Largest box'], true);
+  for (const kind of ['dekany', 'hexany', 'tetrad']) {
+    const s = c.summary[kind];
+    row(sm, [kind[0].toUpperCase() + kind.slice(1) + 's', s.count, s.distinct_shapes, s.one_piece, s.max_width + ' × ' + s.max_height]);
+  }
+  row(sm, ['Twin hexanies with the same shape', c.summary.hexany_twin_pairs_same_shape + ' of ' + c.summary.hexany_twin_pairs, '', '', '']);
+}
+
+function drawArmA() {
+  const t = $('arma');
+  row(t, ['Template', 'Box', 'Worst tone off the grid', "Erv's family", 'Solver'], true);
+  DATA.arm_a.forEach(r => row(t, [r.name, r.box, r.fit === null ? 'n/a' : r.fit.toFixed(1) + '¢',
+    r.family === null || r.family === undefined ? 'n/a' : r.family ? 'yes' : 'no', r.status]));
+}
+function step(d) {
+  const s = $('subset'), n = s.options.length;
+  s.selectedIndex = (s.selectedIndex + d + n) % n; draw();
+}
+fillSelectors(); draw(); drawArmA();
+$('seedset').addEventListener('change', () => { fillCases(); fillSubsets(); draw(); });
+for (const id of ['case', 'subset', 'ghost']) $(id).addEventListener('change', draw);
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+});
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    receipt = json.loads(k.RESULTS.read_text())
+    data = json.dumps(page_data(receipt), separators=(",", ":"),
+                      ensure_ascii=False).replace("</", "<\\/")
+    PAGE.write_text(HTML.replace("__DATA__", data))
+    print(f"wrote {PAGE} ({PAGE.stat().st_size} bytes)")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

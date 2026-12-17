@@ -6527,3 +6527,33 @@ skew this run does not choose. Three seed sets. "Bosanquet basis" is
 read as 3/2 with 2/1 for all three, which is Erv's practice on the
 canonical set and an assumption on the other two. If a solve stops at
 the time limit it is reported as best found with its bound.
+
+### 2026-12-17 — KBD-002 first run crashed; fix disclosed before the rerun
+
+The registered run solved arm A (5 cases) and arm B for the canonical
+and flagship sets (8 cases), all OPTIMAL, and then stopped with
+`KeyError: (1, 19, 45)` in `subset_table` on Marcus's set. The cause is
+in the labelling code and has nothing to do with the solver. Marcus's
+seeds are registered in his order, 1·45·135·225·19·377, which is not
+ascending. `top_level` keyed each tone by its triple in that order and
+`subsets` keys triples in ascending order, so the lookup failed on the
+first triple that the two spell differently. The dry run used an
+ascending seed set and could not have caught it.
+
+**Fix.** One line: `top_level` stores each triple sorted. The model,
+the constraints, the parameters, the seed sets and the predictions are
+unchanged.
+
+**What I saw before the fix.** Objectives and grid steps for the 13
+finished cases (arm A: 15.171874, 15.171874, 12.131768, 10.123138,
+10.123138; canonical: 9.109308, 9.112734, 11.129566, 9.112734;
+flagship: 9.098626, 9.100256, 12.141348, 9.109528). I had not read the
+templates, the families or the subset tables, so I do not know the
+verdict on any prediction except that P-K7 holds so far. No case for
+Marcus's set was written.
+
+**Rerun.** The whole registered run again from the fixed runner, so the
+receipt comes from one execution. The partial receipt of the crashed run
+is kept as `results/kbd002_run1_partial.json`. Objectives are proved
+optimal and must repeat; where optima tie, the returned template may
+differ between runs, and I will report it if it does.
