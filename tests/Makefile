@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch
 RESEARCH_CLI = research_cli
 
 CORE_SRCS = \
@@ -78,6 +78,15 @@ build/RecurrenceRelation_verbatim.cpp: $(SRC)/RecurrenceRelation.cpp
 test_recurrence: test_recurrence.cpp build/RecurrenceRelation_verbatim.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) -O2 -DNDEBUG $^ -o $@
 
+# Partch.cpp's paint code needs the real JUCE Graphics and WilsonicProcessor,
+# so the data rows are grepped out of it verbatim and compiled into the test.
+build/partch_rows.inc: $(SRC)/Partch.cpp
+	mkdir -p build
+	grep -E '^[[:space:]]*_(partch43|diamondMarimba43_60nn|diamondMarimba|reversum)\.addMicrotone\(pt\(' $< > $@
+
+test_partch: test_partch.cpp build/partch_rows.inc
+	$(CXX) $(CXXFLAGS) test_partch.cpp -o $@
+
 # Headless research tool (built on demand, not part of `run`): emits real
 # scale generation + analyzer counts as JSON for experiments/triads/.
 $(RESEARCH_CLI): research_cli.cpp $(CORE_SRCS)
@@ -89,6 +98,7 @@ run: $(TARGETS)
 	./test_outofband
 	./test_ascl
 	./test_recurrence
+	./test_partch
 
 clean:
 	rm -rf $(TARGETS) $(RESEARCH_CLI) build
