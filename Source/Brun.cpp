@@ -135,7 +135,9 @@ MicrotoneArray Brun::__harmonicLimitCartesian {};
  * @return The harmonic limit Cartesian.
  */
 MicrotoneArray Brun::getHarmonicLimitCartesian(float period) {
-    if ( __harmonicLimitCartesian.count() == 0 ) {
+    static float cachedPeriod = 0.f;
+    if (__harmonicLimitCartesian.count() == 0 || WilsonicMath::floatsAreNotEqual(cachedPeriod, period)) {
+        cachedPeriod = period;
         __harmonicLimitCartesian = MicrotoneArray::microtoneArrayHarmonicLimit(12, period);
     }
 
@@ -153,7 +155,9 @@ MicrotoneArray Brun::__harmonicLimitHorogram {};
  * @return The harmonic limit Horogram.
  */
 MicrotoneArray Brun::getHarmonicLimitHorogram(float period) {
-    if (__harmonicLimitHorogram.count() == 0) {
+    static float cachedPeriod = 0.f;
+    if (__harmonicLimitHorogram.count() == 0 || WilsonicMath::floatsAreNotEqual(cachedPeriod, period)) {
+        cachedPeriod = period;
         __harmonicLimitHorogram = MicrotoneArray::microtoneArrayHarmonicLimit (12, period);
     }
 
@@ -171,7 +175,9 @@ MicrotoneArray Brun::__harmonicLimitHorogramInverse {};
  * @return The harmonic limit Horogram Inverse.
  */
 MicrotoneArray Brun::getHarmonicLimitHorogramInverse(float period) {
-    if (__harmonicLimitHorogramInverse.count() == 0) {
+    static float cachedPeriod = 0.f;
+    if (__harmonicLimitHorogramInverse.count() == 0 || WilsonicMath::floatsAreNotEqual(cachedPeriod, period)) {
+        cachedPeriod = period;
         __harmonicLimitHorogramInverse = MicrotoneArray::microtoneArrayHarmonicLimit (12, period);
     }
 
