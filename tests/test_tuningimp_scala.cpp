@@ -71,6 +71,24 @@ void testTuningImpTuningAsScalaReferenceHasOctaveFactor()
     CHECK(near(sf.kbm.reference_frequency, t.getTuningTableFrequency(mc), 1e-3));
 }
 
+// #132: an empty tuning must export an empty ScalaFile, not index [0].
+// Before the fix this aborted on jassert (or threw out_of_range with NDEBUG).
+void testTuningImpTuningAsScalaEmptyArray()
+{
+    TuningImp t;
+    t.setMicrotoneArray(MicrotoneArray());
+    CHECK(t.getProcessedArrayCount() == 0UL);
+    bool threw = false;
+    ScalaFile sf;
+    try {
+        sf = t.tuningAsScala();
+    } catch (const std::exception&) {
+        threw = true;
+    }
+    CHECK(!threw);
+    CHECK(sf.kbm.mapping.empty());
+}
+
 } // namespace
 
 int main()
@@ -78,6 +96,7 @@ int main()
     testTuningImpDefaultIs12ET();
     testTuningImpTuningAsScalaIsFilledIn();
     testTuningImpTuningAsScalaReferenceHasOctaveFactor();
+    testTuningImpTuningAsScalaEmptyArray();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

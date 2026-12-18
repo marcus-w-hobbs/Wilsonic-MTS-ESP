@@ -373,6 +373,9 @@ ScalaFile TuningImp::tuningAsScala() {
     auto deep_copy = MicrotoneArray(_processedArray);
     auto const pac = deep_copy.count();
     auto scalaFile = ScalaFile();
+    if (pac == 0) {
+        return scalaFile;
+    }
 
     // layout kbm file: note reference frequency is scaled by normalizing factor f0
     auto& kbm = scalaFile.kbm;

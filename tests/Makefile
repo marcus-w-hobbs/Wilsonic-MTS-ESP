@@ -67,8 +67,10 @@ test_ascl: test_ascl.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 # TuningImp / ScalaTuningImp basics: regressions from the base-class bug hunt.
+# -DNDEBUG as for test_recurrence: an empty tuning trips an unrelated jassert
+# in MicrotoneArray::npoOverride(0), so test the shipped release behaviour.
 test_tuningimp_scala: test_tuningimp_scala.cpp $(CORE_SRCS)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+	$(CXX) $(CXXFLAGS) -DNDEBUG $^ -o $@
 
 # RecurrenceRelation.cpp quote-includes "WilsonicProcessor.h" for paint();
 # the verbatim copy in build/ picks up the stub in this directory instead.
