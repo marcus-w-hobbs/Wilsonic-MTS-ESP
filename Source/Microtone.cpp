@@ -639,7 +639,7 @@ Microtone_p Microtone::multiply(Microtone_p multipland) {
     }
 
     // fall back to float value
-    auto result = _microtoneNumber * multipland->getFrequencyValue();
+    auto result = getFrequencyValue() * multipland->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
@@ -664,7 +664,7 @@ Microtone_p Microtone::divide(Microtone_p divisor) {
     }
 
     // fall back to float value
-    auto result = _microtoneNumber / divisor->getFrequencyValue();
+    auto result = getFrequencyValue() / divisor->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
@@ -689,7 +689,7 @@ Microtone_p Microtone::add(Microtone_p rightHand) {
     }
 
     // else fall back to float value
-    auto result = _microtoneNumber + rightHand->getFrequencyValue();
+    auto result = getFrequencyValue() + rightHand->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
@@ -714,7 +714,7 @@ Microtone_p Microtone::subtract(Microtone_p term) {
     }
 
     // else fall back to float value
-    auto result = _microtoneNumber - term->getFrequencyValue();
+    auto result = getFrequencyValue() - term->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();

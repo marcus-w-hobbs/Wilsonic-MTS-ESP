@@ -63,12 +63,37 @@ void testRationalLogPeriodOctaveReduce()
     inRange.octaveReduce();
     CHECK(near(inRange.getPitchValue01(), 1.f / 3.f));
 }
+
+// #115: on the float fallback path the left operand was read from
+// _microtoneNumber, which is 1.0 for a rational and a log value for a
+// LogPeriod float, instead of its frequency value.
+void testMixedOperandArithmetic()
+{
+    auto fifth = std::make_shared<Microtone>(3, 2);
+    auto two = std::make_shared<Microtone>(2.f);
+    CHECK(near(fifth->multiply(two)->getFrequencyValue(), 3.f));
+    CHECK(near(fifth->divide(two)->getFrequencyValue(), 0.75f));
+    CHECK(near(fifth->add(two)->getFrequencyValue(), 3.5f));
+    auto half = std::make_shared<Microtone>(0.5f);
+    CHECK(near(fifth->subtract(half)->getFrequencyValue(), 1.f));
+
+    // LogPeriod float: pitch 0.5 of an octave is sqrt(2) in frequency
+    auto tritone = std::make_shared<Microtone>(0.5f, "", Microtone::Space::LogPeriod, 2.f);
+    CHECK(near(tritone->multiply(two)->getFrequencyValue(), 2.f * std::sqrt(2.f)));
+
+    // the both-rational path is unchanged
+    auto fourth = std::make_shared<Microtone>(4, 3);
+    auto product = fifth->multiply(fourth);
+    CHECK(product->isRational());
+    CHECK(near(product->getFrequencyValue(), 2.f));
+}
 } // namespace
 
 int main()
 {
     testFourArgRationalConstructor();
     testRationalLogPeriodOctaveReduce();
+    testMixedOperandArithmetic();
 
     std::printf("test_microtone: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
