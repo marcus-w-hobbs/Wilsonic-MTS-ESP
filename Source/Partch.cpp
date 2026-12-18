@@ -230,7 +230,7 @@ Partch::Partch() {
     // left side alto
     _reversum.addMicrotone(pt(0, -3.f,   3,  2,    4, -3,   poqr,  false,  true,   true, false,  false, false,  false, false,  false, false,  false, false));
     _reversum.addMicrotone(pt(0, -3.f,   7,  5,    4, -2,   poqr,  false, false,  false, false,  false,  true,   true, false,  false, false,  false, false));
-    _reversum.addMicrotone(pt(0, -3.f,   7,  4,    5, -3,   poqr,   true, false,  false, false,  false, false,   true, false,  false, false,  false, false));
+    _reversum.addMicrotone(pt(0, -3.f,   7,  4,    5, -3,   poqr,  false,  true,  false, false,  false, false,   true, false,  false, false,  false, false));
     _reversum.addMicrotone(pt(0, -3.f,   5,  3,    5, -2,   poqr,  false, false,  false,  true,   true, false,  false, false,  false, false,  false, false));
     _reversum.addMicrotone(pt(0, -2.f,  21, 20,    6, -3,   poqr,  false, false,  false, false,  false, false,  false, false,  false, false,  false, false));
     _reversum.addMicrotone(pt(0, -3.f,  11,  6,    6, -2,   poqr,  false, false,  false,  true,  false, false,  false, false,  false, false,   true, false));
