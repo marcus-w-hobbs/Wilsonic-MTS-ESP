@@ -127,6 +127,36 @@ void testScalaTuningImpDefaultScalaName()
     CHECK(t.defaultScalaName().toStdString() == "hexany.scl");
 }
 
+// #126: the copy constructor keeps the NPO override, the Scala content,
+// file name and ScalaFile, and the post-process block.
+void testScalaTuningImpCopyConstructor()
+{
+    auto st = ScalaTuningImp::createScalaTuningFromSclString(
+        String("! test.scl\n!\nfive\n 5\n!\n 9/8\n 5/4\n 3/2\n 5/3\n 2/1\n"));
+    CHECK(st != nullptr);
+    if (st == nullptr) {
+        return;
+    }
+    st->setCanNPOOverride(true);
+    st->setNPOOverrideEnable(true);
+    st->setNPOOverride(7);
+    int postProcessCalls = 0;
+    st->setPostProcessPreTuningUpdate([&postProcessCalls]() { postProcessCalls++; });
+    CHECK(st->getProcessedArrayNPOCount() == 7UL);
+
+    postProcessCalls = 0;
+    ScalaTuningImp copy(*st);
+    CHECK(copy.getCanNPOOverride());
+    CHECK(copy.getProcessedArrayNPOCount() == 7UL);
+    CHECK(copy.getScalaContent() == st->getScalaContent());
+    CHECK(!copy.getScalaContent().empty());
+    CHECK(copy.getScalaFileName() == st->getScalaFileName());
+    // scalaComments() is not compared: ScalaFileScl's own copy constructor
+    // drops desc, file_name and scala_content (a separate bug).
+    CHECK(copy.tuningAsScala().scl.get_scale_length() == st->tuningAsScala().scl.get_scale_length());
+    CHECK(postProcessCalls == 1); // copy's _update ran the copied block
+}
+
 } // namespace
 
 int main()
@@ -138,6 +168,7 @@ int main()
     testTuningImpScalaCommentsOneLinePerDegree();
     testScalaTuningImpDefaultIs12ET();
     testScalaTuningImpDefaultScalaName();
+    testScalaTuningImpCopyConstructor();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
