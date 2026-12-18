@@ -436,7 +436,7 @@ String TuningImp::scalaComments() {
         auto mt = _processedArray.microtoneAtIndex(i);
         auto mt_f = mt->getFrequencyValue();
         auto mt_desc = mt->getShortDescriptionText();
-        retVal += "! " + String(i) + ": " + String(mt_f) + " # " + String(mt_desc);
+        retVal += "! " + String(i) + ": " + String(mt_f) + " # " + String(mt_desc) + "\n";
     }
     retVal += "! Created with Wilsonic MTS-ESP by Marcus Hobbs\n";
 

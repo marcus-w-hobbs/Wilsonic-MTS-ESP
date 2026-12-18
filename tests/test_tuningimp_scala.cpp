@@ -89,6 +89,23 @@ void testTuningImpTuningAsScalaEmptyArray()
     CHECK(sf.kbm.mapping.empty());
 }
 
+// #133: scalaComments puts each degree on its own "! " line.
+void testTuningImpScalaCommentsOneLinePerDegree()
+{
+    TuningImp t;
+    auto const c = t.scalaComments().toStdString();
+    // "!\n" header + 12 degree lines + credit line
+    size_t lines = 0;
+    for (auto ch : c) {
+        if (ch == '\n') {
+            lines++;
+        }
+    }
+    CHECK(lines == 14UL);
+    CHECK(c.find("\n! 1: ") != std::string::npos);
+    CHECK(c.find("\n! 11: ") != std::string::npos);
+}
+
 } // namespace
 
 int main()
@@ -97,6 +114,7 @@ int main()
     testTuningImpTuningAsScalaIsFilledIn();
     testTuningImpTuningAsScalaReferenceHasOctaveFactor();
     testTuningImpTuningAsScalaEmptyArray();
+    testTuningImpScalaCommentsOneLinePerDegree();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
