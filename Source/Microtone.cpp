@@ -25,6 +25,11 @@ Microtone::Microtone(unsigned long num, unsigned long den)
 
 }
 
+Microtone::Microtone(unsigned long num, unsigned long den, string shortDescriptionText, Space space)
+: Microtone(num, den, shortDescriptionText, space, TuningConstants::defaultPeriod) {
+
+}
+
 Microtone::Microtone(unsigned long num,
                       unsigned long den,
                       string shortDescriptionText,

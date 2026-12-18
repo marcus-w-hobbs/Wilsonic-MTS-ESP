@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_microtone
 RESEARCH_CLI = research_cli
 
 CORE_SRCS = \
@@ -55,6 +55,11 @@ build/BrunGral_verbatim.cpp: $(SRC)/Brun+Gral.cpp
 test_tuning: test_tuning.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
+# Microtone / MicrotoneArray regression tests (bug hunt issues #114,
+# #115, #128, #138).
+test_microtone: test_microtone.cpp $(CORE_SRCS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
 # Out-of-band output stage (JUCE-free Source/TuningOutput.cpp) plus a real
 # TuningImp / Brun pushed through it end to end.
 test_outofband: test_outofband.cpp $(SRC)/TuningOutput.cpp $(CORE_SRCS)
@@ -89,6 +94,7 @@ run: $(TARGETS)
 	./test_outofband
 	./test_ascl
 	./test_recurrence
+	./test_microtone
 
 clean:
 	rm -rf $(TARGETS) $(RESEARCH_CLI) build
