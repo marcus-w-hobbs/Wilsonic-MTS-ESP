@@ -7306,3 +7306,88 @@ that differ by six subsets in one piece.
 Constraints for the canonical set. On the other two sets the winner is
 the keyboard already listed as "Best for the subsets (exact)".
 
+## 2026-12-18 — G-048 (a) decided; KBD-007 pre-registration
+
+Marcus decided G-048 (a) on 2026-12-18: register KBD-007 with the
+Lumatone hexagonal skew. Parts (b) and (c) of G-048 are still his.
+
+**Question.** KBD-006 ranked the complete basis + 13¢ lists on a square
+grid with corners and found that the answer moves when the grid is made
+hexagonal. On the Lumatone's keys, which fixed keyboard lets me play the
+most subsets without jumping, and does that keyboard sit well on the
+instrument itself?
+
+**Which adjacency is the Lumatone's.** I did not want to guess this, so
+I read two public layout generators for the instrument,
+`ZymoXyl/lumatone_isomorphic_mappings` (`ltn_mapping.py`) and
+`JeffreyBenjaminBrown/lumatone-isomorphic` (`app/Layout.hs`,
+`app/Lib.hs`), and they agree. The keys are hexagons in horizontal rows,
+each row half a key along from the one above. A board has 56 keys in
+rows of 2, 5, 6, 6, 6, 6, 6, 6, 6, 5 and 2, and there are five boards.
+I use x for one key to the right and y for one key down and to the
+right, toward the player. In those coordinates a key's neighbours are
+(1,0), (−1,0), (0,1), (0,−1), (1,−1) and (−1,1), which is the adjacency
+KBD-006 called `hex_a`, and each board is the one before it moved by
+(5,2). If y is read up and to the right instead, the adjacency is the
+same and the board step is (7,−2). KBD-006's `hex_b` is what the same
+keys give when x and y are taken 120° apart, so that pitch rises in all
+three directions. I am registering the 60° reading because it is the
+one in which the instrument's own board step is (5,2), and (5,2) is
+where KBD-002 put 2/1 on the canonical set.
+
+**Rule.** KBD-006's rule with the Lumatone's six neighbours: excess
+pieces summed over the 72 subsets, each in its window with the fewest
+pieces, ties broken by KBD-005's objective and then by the template.
+
+**Also measured.** For the top 25 of each ranking and for the keyboards
+of KBD-002, KBD-005 and KBD-006: the number of the 72 subsets in one
+piece under this adjacency; the most complete octaves of the eikosany
+that fit on the 280 keys, with y read either way and the keyboard moved
+anywhere; and whether 2/1 sits on the board step, so that every board
+carries the same layout. For each whole list: how many templates have
+2/1 on the board step, and the best of them.
+
+**Voiding checks.** (C4) each list's SHA-256 equals the one in
+`results/kbd005.json`. (C5) each winner and its excess equal
+`winner_hex_a` in `results/kbd006.json`.
+
+**Runs.** The three seed sets, basis + 13¢, inside the 12-key cap. Pure
+Python, no solver.
+
+**What I have seen.** This ranking is not blind. KBD-006's receipt
+already holds the `hex_a` winner of each list (excess 128, 96 and 126,
+boxes 13 × 6, 9 × 9 and 14 × 6, with 2/1 at (1,2), (−2,7) and (−8,5)),
+and the `hex_a` excess of KBD-002's keyboard (182, 132 and 210) and of
+the square-grid winners (160, 126 and 140). I have not seen how many
+subsets are in one piece under this adjacency, any rank under it, how
+many templates tie, anything about templates on the board step other
+than KBD-002's canonical one, or any fit on the 280 keys. I checked the
+key map against the first tool's coordinates (the same 56 keys, 280 in
+all), the fit on a board placed on itself (5 complete, 280 keys), and
+the scoring on one template of the unregistered seed set 1·3·5·13·17·19
+(excess 330, nothing in one piece, 1 complete octave on the keys).
+
+**Predictions.** These are about what I have not seen.
+
+- P-K34: in every seed set the Lumatone winner has fewer than 20 of the
+  72 subsets in one piece.
+- P-K35: in every seed set KBD-002's keyboard ranks outside the top 25.
+- P-K36: in every seed set the best template with 2/1 on the board step
+  has at least 20 per cent more excess pieces than the winner.
+- P-K37: in every seed set KBD-002's keyboard fits more complete
+  octaves of the eikosany on the 280 keys than the Lumatone winner.
+
+**Output for looking.** The winner of each seed set is added to
+`docs/genus-keyboard-playground.html` under Constraints if it is not
+already there, and the page gets a way to draw the keys as offset
+Lumatone rows.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** The limits of KBD-006's rule carry over.
+A subset's window may still be any octave, and I do not check that the
+chosen windows are on the instrument at once. The fit counts keys only,
+so it knows nothing about reach or hand position. One instrument, three
+seed sets, nothing played. I have not held a Lumatone, and the geometry
+is taken from the two tools named above.
+
