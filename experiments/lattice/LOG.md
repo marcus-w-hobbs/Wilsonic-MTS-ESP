@@ -7560,3 +7560,92 @@ unproved 300 s searches that used the grid) is not rerun, because
 KBD-005 replaced it. The 12-key cap and the three seed sets are as
 before. Nothing played.
 
+## 2026-12-18 — KBD-008 results + verdicts
+
+Run as registered (`kbd008.py` 1.0.0; part 1 on gral `5b77ee5` with
+OR-tools 9.15.6755, part 2 pure Python; no scorer). Receipt
+`results/kbd008.json`.
+
+**Voiding checks.** C6 passed: the gral on the path was `5b77ee5`, clean,
+with the registered diff. C7 passed in all three seed sets: the "as
+enumerated" list has KBD-005's SHA-256.
+
+**Part 1, the eleven solves.** All eleven are OPTIMAL. Ten return the
+objective and the keys KBD-002 reported. One changed.
+
+| solve | KBD-002 (`332cf51`) | KBD-008 (`5b77ee5`) |
+|---|---|---|
+| 1·3·5 tonic, 5¢, 8¢, 20¢, 30¢ | 15.171874, 15.171874, 10.123138, 10.123138 | the same, same keys |
+| 1·3·5 tonic, 13¢ | 12.131768, 8 × 6, Erv's family | 11.133594, 7 × 6, outside Erv's family |
+| canonical, 13¢ and 30¢ | 11.129566 and 9.112734 | the same, same keys |
+| flagship, 13¢ and 30¢ | 12.141348 and 9.109528 | the same, same keys |
+| Marcus, 13¢ and 30¢ | 12.137612 and 12.137612 | the same, same keys |
+
+**The one that changed.** On the 1·3·5 tonic at 13¢ KBD-002 reported
+Erv's template with the axes exchanged: 2/1 (5,2), 3/2 (3,1), 5/4 (2,0),
+7/4 (5,0), 11/8 (4,−2). On the new commit the optimum keeps the first
+four and moves 11/8 to (1,3). That keyboard is one column narrower, its
+worst tone is 11.1¢ off the grid, and its Hermite normal form is not
+Erv's. Its grid steps are 193.36¢ and 118.64¢, which put 2/1 at
+1204.08¢. The old bound did not allow any tone to be fitted above
+1200¢, so the pinned solver could not see this keyboard. I tested it
+with the exact grid test and it fails the old bound and passes the new
+one.
+
+So one sentence of KBD-002 was true of the pinned solver and is not
+true of the constraint as Naren means it. I wrote that box-opt returns
+Erv's template at 13¢ on both tonics. It returns it on the eikosany's
+lowest tone, on both commits. On the 1·3·5 tonic the old upper bound was
+what excluded a smaller keyboard from another family. P-K5 of KBD-002
+was scored KEPT on that solve and I am leaving that verdict as it was
+recorded, with this entry as the correction.
+
+**Part 2, the lists.**
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| templates under the new bound | 6,792 | 20,724 | 2,878 |
+| equal to KBD-005's list | yes | yes | yes |
+| templates under the old bound | 5,830 | 15,912 | 2,498 |
+| in KBD-005's list and not allowed by the old bound | 962 | 4,812 | 380 |
+| winners of KBD-005, KBD-006, KBD-007 allowed by the old bound | all | all | all |
+| best KBD-005 objective among the 962 / 4,812 / 380 | 641.22 | 479.19 | 727.42 |
+| best square-grid excess among them | 122 | 82 | 188 |
+| best Lumatone excess among them | 166 | 102 | 212 |
+
+Widening the step bound to 1213¢ adds no template, because no keyboard
+in the cap has a single step that large. KBD-005's lists are exactly
+the new commit's feasible sets. They were never the pinned commit's:
+`kbd005.py` bounded the steps and left the fitted pitches free, so its
+lists held 16, 30 and 15 per cent more templates than gral `332cf51`
+allowed. KBD-005's log and findings called them complete lists for the
+pinned solver, and that was wrong by those templates. It did not change
+a result. Every winner of KBD-005, KBD-006 and KBD-007 passes the old
+bound, and nothing among the extra templates beats a winner on any of
+the three scores, so each ranking has the same winner on either commit.
+Ranks below the winner in those receipts are ranks in the new commit's
+list.
+
+**Verdicts.**
+
+- P-K38 FALSIFIED. Three of the four 13¢ solves are unchanged and the
+  1·3·5 tonic is not.
+- P-K39 KEPT. The other seven solves are unchanged.
+- P-K40 KEPT. The new list equals KBD-005's in all three seed sets.
+- P-K41 KEPT. The old list is smaller in all three.
+- P-K42 KEPT. All nine winners pass the old bound.
+
+**What I take from it.** From here the pin should move to `5b77ee5`,
+since KBD-005 to KBD-007 already describe that commit's constraint. The
+claim about Erv's template needs its tonic stated: with a basis and a
+13¢ grid box-opt finds it for the eikosany on its lowest tone, and on
+the 1·3·5 tonic it finds something smaller once 2/1 may be fitted 4¢
+sharp.
+
+**Limits.** As registered. KBD-004's arm B was not rerun. I did not
+rerun KBD-001, which used no pitch grid. The 1·3·5-tonic keyboard has
+no list behind it, so I have not ranked it for the subsets.
+
+**Viewer.** The table "Does box-opt find Erv's template" now repeats
+the 13¢ row with the new result and says which commit each row is from.
+

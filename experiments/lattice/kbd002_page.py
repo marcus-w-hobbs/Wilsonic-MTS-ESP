@@ -24,6 +24,7 @@ import kbd004 as k4  # noqa: E402
 import kbd005 as k5  # noqa: E402
 import kbd006 as k6  # noqa: E402
 import kbd007 as k7  # noqa: E402
+import kbd008 as k8  # noqa: E402
 
 PAGE = HERE.parent.parent / "docs" / "genus-keyboard-playground.html"
 
@@ -126,7 +127,8 @@ def page_data(receipt: dict, receipt3: dict | None = None,
               receipt4: dict | None = None,
               receipt5: dict | None = None,
               receipt6: dict | None = None,
-              receipt7: dict | None = None) -> dict:
+              receipt7: dict | None = None,
+              receipt8: dict | None = None) -> dict:
     out = {"seedsets": {}, "arm_a": []}
     if receipt3 is not None:
         out["families"] = family_data(receipt3)
@@ -206,6 +208,21 @@ def page_data(receipt: dict, receipt3: dict | None = None,
             "fit": m["grid_fit"]["max_residual_cents"] if m else None,
             "family": case.get("same_family_as_wilson"),
             "status": case["solver"]["status"]})
+        new = (receipt8 or {}).get("solves", {}).get(f"arm_a/{tol}")
+        if new and not new["same_keys"]:
+            # KBD-008: gral 5b77ee5 widened the pitch-grid bounds and
+            # this solve changed.
+            pts = k.tonic_135_points()
+            hs = k.harmonics_of(pts)
+            m8 = k.measure([tuple(new["template"][str(h)]) for h in hs],
+                           hs, pts)
+            out["arm_a"].append({
+                "name": f"the same on gral 5b77ee5 (KBD-008), {tol}¢",
+                "tol": int(tol),
+                "box": f"{m8['width']} × {m8['height']}",
+                "fit": m8["grid_fit"]["max_residual_cents"],
+                "family": new.get("ervs_family"),
+                "status": new["status"]})
     return out
 
 
@@ -342,7 +359,10 @@ subsets.</p>
 <h2>Does box-opt find Erv's template when asked for his constraints?</h2>
 <p>This is the canonical eikosany on the 1·3·5 tonic, with 3/2 and 2/1 forced
 to form a basis and the pitch-grid tolerance swept. "Erv's family" means the
-template is Erv's D'Alessandro template up to a change of keyboard basis.</p>
+template is Erv's D'Alessandro template up to a change of keyboard basis.
+The first rows are from gral 332cf51, where no tone could be fitted above
+1200¢. Naren has since widened that bound, and I reran every row in KBD-008.
+A row that changed is repeated underneath with its new result.</p>
 <div class="panel tablewrap"><table id="arma"></table></div>
 
 <div id="famsection" hidden>
@@ -663,8 +683,10 @@ def load_data() -> dict:
                 if k6.RESULTS.exists() else None)
     receipt7 = (json.loads(k7.RESULTS.read_text())
                 if k7.RESULTS.exists() else None)
+    receipt8 = (json.loads(k8.RESULTS.read_text())
+                if k8.RESULTS.exists() else None)
     return page_data(receipt, receipt3, receipt4, receipt5, receipt6,
-                     receipt7)
+                     receipt7, receipt8)
 
 
 def main() -> None:
