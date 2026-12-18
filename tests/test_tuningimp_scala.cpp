@@ -43,11 +43,29 @@ void testTuningImpDefaultIs12ET()
     }
 }
 
+// #113: tuningAsScala must fill in the kbm and scl it returns, and the kbm
+// reference frequency must be the frequency the tuning table gives middle C.
+void testTuningImpTuningAsScalaIsFilledIn()
+{
+    TuningImp t;
+    auto sf = t.tuningAsScala();
+    auto const mc = t.getNoteNumberMiddleC();
+    CHECK(sf.kbm.map_size == 12);
+    CHECK(sf.kbm.mapping.size() == 12UL);
+    CHECK(sf.kbm.octave_degree == 12);
+    CHECK(sf.kbm.reference_note == static_cast<int>(mc));
+    CHECK(near(sf.kbm.reference_frequency, t.getTuningTableFrequency(mc), 1e-3));
+    // implicit 1/1, 11 degrees, repeating interval
+    CHECK(sf.scl.get_scale_length() == 13UL);
+    CHECK(!sf.scl.get_description().empty());
+}
+
 } // namespace
 
 int main()
 {
     testTuningImpDefaultIs12ET();
+    testTuningImpTuningAsScalaIsFilledIn();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

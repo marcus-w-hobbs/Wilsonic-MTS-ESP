@@ -375,7 +375,7 @@ ScalaFile TuningImp::tuningAsScala() {
     auto scalaFile = ScalaFile();
 
     // layout kbm file: note reference frequency is scaled by normalizing factor f0
-    auto kbm = scalaFile.kbm;
+    auto& kbm = scalaFile.kbm;
     kbm.reference_frequency = getFrequencyMiddleC();
     kbm.map_size = static_cast<int>(pac);
     kbm.first_note = 0;
@@ -388,7 +388,7 @@ ScalaFile TuningImp::tuningAsScala() {
     }
 
     // layout scl file
-    auto scl = scalaFile.scl;
+    auto& scl = scalaFile.scl;
     scl.add_description(getTuningDescription());
 
     // the scl has a 1/1: normalize each degree by the first of ours
