@@ -7147,3 +7147,72 @@ its subsets are different keyboards.
 **Limits.** Best inside the 12-key cap, for an objective that sums box
 sizes and does not count pieces, under basis + 13¢ only. Three seed
 sets, square-grid adjacency, nothing played.
+
+## 2026-12-18 — G-047 (b) decided; KBD-006 pre-registration
+
+Marcus decided G-047 (b) on 2026-12-17: register KBD-006 re-ranking the
+lists by contiguity. He left the rule to me, so the rule is stated here
+before anything is ranked. Parts (a) and (c) of G-047 are still his.
+
+**Question.** KBD-005 ranked every basis + 13¢ template by the summed
+box sizes of the 72 subsets. A small box can still be in two pieces.
+Which fixed keyboard lets me play the most subsets without jumping, and
+how far from "every subset in one piece" is the best one?
+
+**Rule.** A subset may be played in any one-octave window that starts on
+one of its tones, as in KBD-004. Its pieces are the fewest connected
+groups of keys over those windows. A template's score is its excess
+pieces, the sum over all 72 subsets of (pieces − 1), so zero would mean
+every subset is in one piece. Lower is better. Ties are broken by
+KBD-005's objective and then by the template.
+
+**Adjacency.** The registered ranking uses the adjacency of KBD-002 to
+KBD-005: keys touch by an edge or a corner of a square grid. Every
+limits section so far has said that this stands in for hexagons, so this
+run also computes the excess under the two ways of making the square
+grid hexagonal (six neighbours, dropping one diagonal or the other) and
+reports the winner under each. Those two are secondary.
+
+**Lists.** KBD-005 kept only its top 25 per seed set, so `kbd006.py`
+runs the same enumerator again. (C3) The SHA-256 of each list must equal
+the one in `results/kbd005.json`, or the run is void.
+
+**Runs.** The three seed sets, basis + 13¢, inside the 12-key cap. Pure
+Python, no solver.
+
+**What I have seen.** KBD-005's receipt holds, for its top 25 templates
+by box size and for KBD-002's keyboard, how many subsets of each kind
+are in one piece when the window is chosen by box size: for KBD-002's
+keyboards 8, 10 and 4 of 72, and for KBD-005's best 8, 22 and 10. I
+checked the scoring code on one template of the unregistered seed set
+1·3·5·13·17·19 (excess 158 on the square grid, 222 and 206 on the two
+hexagonal ones, 10 of 72 subsets in one piece). I have not run the
+enumeration with this rule on anything, so there is no dry run of the
+ranking.
+
+**Predictions.**
+
+- P-K29: on the canonical set Erv's template is not the contiguity
+  winner.
+- P-K30: in every seed set the winner's eikosany box has more keys than
+  KBD-002's keyboard (42, 48 and 48).
+- P-K31: in every seed set the winner has fewer than 36 of the 72
+  subsets in one piece.
+- P-K32: on Marcus's set the winner has at least one dekany in one
+  piece.
+- P-K33: in at least two of the three seed sets the square-grid winner
+  is also the winner under at least one of the two hexagonal
+  adjacencies.
+
+**Output for looking.** The winner of each seed set is added to
+`docs/genus-keyboard-playground.html` under Constraints, if it differs
+from the keyboards already there. For that keyboard the "own best
+octave" view uses the window with the fewest pieces.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** Excess pieces weighs a tetrad in two
+pieces the same as a dekany in two pieces, and does not say how far
+apart the pieces are. Inside the 12-key cap, basis + 13¢ only. Which
+hexagonal skew a real instrument uses is not decided here. Three seed
+sets, nothing played.
