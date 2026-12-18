@@ -60,12 +60,24 @@ void testTuningImpTuningAsScalaIsFilledIn()
     CHECK(!sf.scl.get_description().empty());
 }
 
+// #113 (octave factor): with middle C moved up an octave the tuning table
+// doubles every frequency, and the kbm reference must follow it.
+void testTuningImpTuningAsScalaReferenceHasOctaveFactor()
+{
+    TuningImp t;
+    t.setOctaveMiddleC(1);
+    auto sf = t.tuningAsScala();
+    auto const mc = t.getNoteNumberMiddleC();
+    CHECK(near(sf.kbm.reference_frequency, t.getTuningTableFrequency(mc), 1e-3));
+}
+
 } // namespace
 
 int main()
 {
     testTuningImpDefaultIs12ET();
     testTuningImpTuningAsScalaIsFilledIn();
+    testTuningImpTuningAsScalaReferenceHasOctaveFactor();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

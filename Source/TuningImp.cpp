@@ -376,7 +376,7 @@ ScalaFile TuningImp::tuningAsScala() {
 
     // layout kbm file: note reference frequency is scaled by normalizing factor f0
     auto& kbm = scalaFile.kbm;
-    kbm.reference_frequency = getFrequencyMiddleC();
+    kbm.reference_frequency = getFrequencyMiddleC() * powf(_octave, _octaveMiddleC);
     kbm.map_size = static_cast<int>(pac);
     kbm.first_note = 0;
     kbm.last_note = WilsonicProcessorConstants::numMidiNotes - 1;
