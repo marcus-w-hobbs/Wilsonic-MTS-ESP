@@ -157,6 +157,20 @@ void testScalaTuningImpCopyConstructor()
     CHECK(postProcessCalls == 1); // copy's _update ran the copied block
 }
 
+// #127: getNPOOverrideMin is the fixed minimum, not the current override.
+void testNPOOverrideMin()
+{
+    TuningImp t;
+    t.setNPOOverride(7);
+    CHECK(t.getNPOOverrideMin() == Tuning::npoOverrideMin);
+    CHECK(t.getNPOOverrideMax() == Tuning::npoOverrideMax);
+
+    ScalaTuningImp s;
+    s.setNPOOverride(7);
+    CHECK(s.getNPOOverrideMin() == Tuning::npoOverrideMin);
+    CHECK(s.getNPOOverrideMax() == Tuning::npoOverrideMax);
+}
+
 } // namespace
 
 int main()
@@ -169,6 +183,7 @@ int main()
     testScalaTuningImpDefaultIs12ET();
     testScalaTuningImpDefaultScalaName();
     testScalaTuningImpCopyConstructor();
+    testNPOOverrideMin();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

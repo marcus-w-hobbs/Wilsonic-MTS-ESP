@@ -187,7 +187,7 @@ void TuningImp::setNPOOverride(int npoOverride) {
 }
 
 int TuningImp::getNPOOverrideMin() {
-    return _npoOverride;
+    return Tuning::npoOverrideMin;
 }
 
 int TuningImp::getNPOOverrideMax() {

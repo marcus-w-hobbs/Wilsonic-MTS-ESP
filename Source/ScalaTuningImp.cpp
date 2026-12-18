@@ -312,7 +312,7 @@ void ScalaTuningImp::setNPOOverride(int npoOverride) {
 }
 
 int ScalaTuningImp::getNPOOverrideMin() {
-    return _npoOverride;
+    return Tuning::npoOverrideMin;
 }
 
 int ScalaTuningImp::getNPOOverrideMax() {
