@@ -9,6 +9,7 @@
 #pragma once
 #include <cassert>
 #include <cmath>
+#include <fstream>
 #include <limits>
 #include <initializer_list>
 #include <set>
@@ -64,6 +65,7 @@ public:
     bool operator<(const String& other) const { return _s < other._s; }
 
     const std::string& toStdString() const { return _s; }
+    const char* toRawUTF8() const { return _s.c_str(); }
     bool isEmpty() const { return _s.empty(); }
 
 private:
@@ -214,4 +216,32 @@ struct Justification
 {
     enum Flags { centred, topRight };
     Justification(Flags) {}
+};
+
+// No-op drawing surface: lets fallback paint() bodies (ScalaTuningImp)
+// compile. No test exercises painting.
+class Graphics
+{
+public:
+    void fillAll(Colour) {}
+    void setColour(Colour) {}
+    template <typename S, typename R>
+    void drawText(const S&, R, Justification) {}
+};
+
+// Minimal juce::File for ScalaTuningImp's .scl factory: a path, an
+// existence check through std::ifstream, and the name after the last '/'.
+class File
+{
+public:
+    explicit File(const String& path) : _path(path.toStdString()) {}
+    bool existsAsFile() const { return std::ifstream(_path).good(); }
+    String getFileName() const
+    {
+        auto const slash = _path.find_last_of('/');
+        return String(slash == std::string::npos ? _path : _path.substr(slash + 1));
+    }
+
+private:
+    std::string _path;
 };

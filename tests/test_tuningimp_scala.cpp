@@ -10,6 +10,7 @@
 
 #include "../Source/Microtone.h"
 #include "../Source/MicrotoneArray.h"
+#include "../Source/ScalaTuningImp.h"
 #include "../Source/TuningImp.h"
 
 namespace
@@ -106,6 +107,18 @@ void testTuningImpScalaCommentsOneLinePerDegree()
     CHECK(c.find("\n! 11: ") != std::string::npos);
 }
 
+// #112: the default ScalaTuningImp is 12ET, so degree i is 2^(i/12).
+void testScalaTuningImpDefaultIs12ET()
+{
+    ScalaTuningImp t;
+    auto pa = t.getProcessedArray();
+    CHECK(pa.count() == 12UL);
+    for (unsigned long i = 0; i < pa.count(); i++) {
+        auto const expected = std::exp2(static_cast<double>(i) / 12.0);
+        CHECK(near(pa.microtoneAtIndex(i)->getFrequencyValue(), expected));
+    }
+}
+
 } // namespace
 
 int main()
@@ -115,6 +128,7 @@ int main()
     testTuningImpTuningAsScalaReferenceHasOctaveFactor();
     testTuningImpTuningAsScalaEmptyArray();
     testTuningImpScalaCommentsOneLinePerDegree();
+    testScalaTuningImpDefaultIs12ET();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

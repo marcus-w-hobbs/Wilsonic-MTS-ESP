@@ -144,7 +144,7 @@ shared_ptr<ScalaTuningImp> ScalaTuningImp::createScalaTuningFromSclString(String
 ScalaTuningImp::ScalaTuningImp() {
     auto mta = MicrotoneArray(); // default to 12ET
     for(auto i = 0; i < 12; i++) {
-        Microtone_p mt = make_shared<Microtone>(exp2(i/12));
+        Microtone_p mt = make_shared<Microtone>(exp2(i/12.0));
         mta.addMicrotone(mt);
     }
     setMicrotoneArray(mta); // calls update

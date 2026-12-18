@@ -18,6 +18,7 @@ CORE_SRCS = \
 	build/Microtone_verbatim.cpp \
 	build/BrunTuning_verbatim.cpp \
 	build/BrunGral_verbatim.cpp \
+	build/ScalaTuningImp_verbatim.cpp \
 	$(SRC)/Fraction.cpp \
 	$(SRC)/WilsonicMath.cpp \
 	$(SRC)/MicrotoneArray.cpp \
@@ -48,6 +49,13 @@ build/BrunTuning_verbatim.cpp: $(SRC)/Brun+Tuning.cpp
 	cmp $< $@
 
 build/BrunGral_verbatim.cpp: $(SRC)/Brun+Gral.cpp
+	mkdir -p build
+	cp $< $@
+	cmp $< $@
+
+# ScalaTuningImp.cpp quote-includes "WilsonicProcessor.h" for its fallback
+# paint(); the verbatim copy picks up the stub in this directory instead.
+build/ScalaTuningImp_verbatim.cpp: $(SRC)/ScalaTuningImp.cpp
 	mkdir -p build
 	cp $< $@
 	cmp $< $@
