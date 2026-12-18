@@ -119,6 +119,14 @@ void testScalaTuningImpDefaultIs12ET()
     }
 }
 
+// #124: defaultScalaName reports the Scala file name the tuning was given.
+void testScalaTuningImpDefaultScalaName()
+{
+    ScalaTuningImp t;
+    t.setScalaFilename("hexany.scl");
+    CHECK(t.defaultScalaName().toStdString() == "hexany.scl");
+}
+
 } // namespace
 
 int main()
@@ -129,6 +137,7 @@ int main()
     testTuningImpTuningAsScalaEmptyArray();
     testTuningImpScalaCommentsOneLinePerDegree();
     testScalaTuningImpDefaultIs12ET();
+    testScalaTuningImpDefaultScalaName();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

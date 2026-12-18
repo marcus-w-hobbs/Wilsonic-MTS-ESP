@@ -503,7 +503,7 @@ ScalaFile ScalaTuningImp::tuningAsScala() {
 }
 
 String ScalaTuningImp::defaultScalaName() {
-    return String(_scalaFile.fileName);
+    return String(_scalaFileName);
 }
 
 String ScalaTuningImp::scalaComments() {
