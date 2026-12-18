@@ -84,6 +84,14 @@ void testGeneratorCents()
         // the full tritave (1901.955 cents) is the upper clamp
         CHECK_NEAR(b.getGeneratorGivenCents(5000.f), 1.0, 1e-6);
     }
+    // period 1 (the minimum): the period spans 0 cents, so there is no
+    // generator to derive from cents; the current one comes back, not NaN
+    {
+        Brun b(Brun::absoluteMaxLevel, Brun::defaultLevel, 0.5f, 1.f);
+        CHECK_NEAR(b.getOctave(), 1.0, 1e-6);
+        CHECK_NEAR(b.getGeneratorGivenCents(100.f), 0.5, 1e-6);
+        CHECK_NEAR(b.getGeneratorWithCents(), 0.0, 1e-6);
+    }
 }
 
 // #122: changing the max level must not reset the Gral level from the

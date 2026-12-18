@@ -553,6 +553,10 @@ float Brun::getGeneratorWithCents() {
 
 float Brun::getGeneratorGivenCents(float cents) {
     auto const maxG = 1200.f * log2f(getOctave());
+    // at the minimum period of 1 the period spans 0 cents, and c / maxG would be 0 / 0
+    if (!(maxG > 0.f)) {
+        return _generator;
+    }
     auto const c = jlimit(0.f, maxG, cents);
     auto const g = c / maxG;
 
