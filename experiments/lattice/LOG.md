@@ -7484,3 +7484,79 @@ octaves on a Lumatone (post hoc)" for the flagship set and Marcus's
 set. "Key rows" draws each row half a key along, with y up and to the
 right.
 
+## 2026-12-18 — KBD-008 pre-registration
+
+Marcus asked on 2026-12-18 for KBD-008, rerunning the 13¢ cases on
+Naren's new commit. Naren Ratan pushed gral `5b77ee5` on 2026-12-17.
+Everything from KBD-001 to KBD-007 is pinned to `332cf51`.
+
+**What changed in gral.** `git diff 332cf51 5b77ee5 -- src` is nine
+lines of `box_opt.py`, all inside `add_pitch_grid_constraint`. The grid
+steps and the fitted pitches were bounded by 1200¢. They are now bounded
+by the highest pitch in the scale plus the tolerance, which is 1213¢ for
+a scale that contains 2/1 at 13¢. Under the old bound no tone could be
+fitted above 1200¢, so 2/1 could only be fitted flat or exact. The
+solves without a pitch grid ("free" and "basis") do not call this
+function and are not rerun.
+
+**Question.** Does anything I reported from KBD-002 to KBD-007 move on
+the new commit?
+
+**Part 1, the solver.** Every KBD-002 solve that used the pitch grid,
+with `kbd002.solve` and its settings unchanged and gral at `5b77ee5`:
+arm A (tonic 1·3·5, basis, 5, 8, 13, 20 and 30¢) and arm B
+(`basis_grid13` and `basis_grid30` on the three seed sets). That is
+eleven solves. The four 13¢ solves are the primary ones, because
+KBD-004 to KBD-007 rest on them.
+
+**Part 2, the lists.** KBD-005 to KBD-007 rank a complete list, so the
+list has to be checked as well. `kbd008.py lists` enumerates again with
+the step bound widened to the new one and tests each template exactly
+under three versions of the grid constraint: the old one (steps and
+fitted pitches in 0 to 1200¢), the one `kbd005.py` actually enumerated
+(steps in 0 to 1200¢ and no bound on fitted pitches), and the new one
+(steps and fitted pitches in 0 to 1213¢). If the new list differs from
+KBD-005's, the added templates are scored with KBD-005's objective and
+the excess of KBD-006 and KBD-007 and set against the three winners.
+
+**Voiding checks.** (C6) the gral on the path is `5b77ee5` with a clean
+`src` and the diff from `332cf51` has SHA-256 `97ea15d7…c02a`. (C7) the
+"as enumerated" list of part 2 has the SHA-256 in `results/kbd005.json`
+for each seed set.
+
+**What I have seen.** Writing this run I noticed that `kbd005.py` never
+applied the old bound on fitted pitches. It bounded the steps only. So
+KBD-005's lists may be larger than what gral `332cf51` allowed, and
+"complete list of the templates box-opt could return" may have been
+true of the new commit and not of the pinned one. KBD-005's check C1
+(the smallest gral objective in each list equals CP-SAT's proved
+optimum) passed, which is why this did not show. I ran both parts on
+the unregistered seed set 1·3·5·13·17·19: the classifier found 27,084
+templates, all of them pass the new constraint and the enumerated one,
+and 5,182 of them fail the old one; one 13¢ solve on the new commit
+was OPTIMAL in 39 s. I have run nothing on the three registered seed
+sets or on the 1·3·5 tonic.
+
+**Predictions.**
+
+- P-K38: the four 13¢ solves are OPTIMAL with the objective KBD-002
+  reported.
+- P-K39: the other seven grid solves are OPTIMAL with the objective
+  KBD-002 reported.
+- P-K40: in every seed set the list under the new constraint equals
+  KBD-005's list.
+- P-K41: in every seed set the list under the old constraint is smaller
+  than KBD-005's list.
+- P-K42: in every seed set the winners of KBD-005, KBD-006 and KBD-007
+  pass the old constraint, so they were keyboards the pinned solver
+  could have returned.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** A solve with the same objective can
+return a different template of equal cost, and I report that as the
+same result with the keys compared separately. KBD-004's arm B (six
+unproved 300 s searches that used the grid) is not rerun, because
+KBD-005 replaced it. The 12-key cap and the three seed sets are as
+before. Nothing played.
+
