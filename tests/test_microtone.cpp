@@ -87,6 +87,19 @@ void testMixedOperandArithmetic()
     CHECK(product->isRational());
     CHECK(near(product->getFrequencyValue(), 2.f));
 }
+
+// #128: microtoneArrayFromArray is documented as a deep copy but stored
+// the caller's pointers, so edits through one showed up in the other.
+void testMicrotoneArrayFromArrayIsDeepCopy()
+{
+    auto tone = std::make_shared<Microtone>(1.5f);
+    std::vector<Microtone_p> input { tone };
+    auto copy = MicrotoneArray::microtoneArrayFromArray(input);
+    CHECK(copy.count() == 1UL);
+    CHECK(copy.microtoneAtIndex(0) != tone);
+    tone->setFrequencyValue(1.25f);
+    CHECK(near(copy.microtoneAtIndex(0)->getFrequencyValue(), 1.5f));
+}
 } // namespace
 
 int main()
@@ -94,6 +107,7 @@ int main()
     testFourArgRationalConstructor();
     testRationalLogPeriodOctaveReduce();
     testMixedOperandArithmetic();
+    testMicrotoneArrayFromArrayIsDeepCopy();
 
     std::printf("test_microtone: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
