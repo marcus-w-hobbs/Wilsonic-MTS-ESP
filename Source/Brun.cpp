@@ -378,7 +378,7 @@ void Brun::setMaxLevel(unsigned long newMaxLevel) {
     if (ml != _maxLevel) {
         _maxLevel = ml;
         _level = min(_level, _maxLevel);
-        _levelGral = _validLevelGral(_level);
+        _levelGral = _validLevelGral(_levelGral);
         _brunUpdate();
     }
 }
