@@ -7216,3 +7216,93 @@ pieces the same as a dekany in two pieces, and does not say how far
 apart the pieces are. Inside the 12-key cap, basis + 13¢ only. Which
 hexagonal skew a real instrument uses is not decided here. Three seed
 sets, nothing played.
+
+## 2026-12-18 — KBD-006 results + verdicts
+
+Run as registered (`kbd006.py` 1.0.0, pure Python, no solver, no
+scorer). Receipt `results/kbd006.json`. 89 s, 280 s and 41 s.
+
+**Voiding check.** C3 passed in all three seed sets: the enumerated
+list has the same SHA-256 as the one in `results/kbd005.json` (6,792,
+20,724 and 2,878 templates).
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| lowest excess pieces (square grid) | 90 | 72 | 108 |
+| templates tied at the lowest | 2 | 4 | 2 |
+| next excess after the lowest | 112 | 76 | 110 |
+| median excess over the list | 318 | 282 | 288 |
+| winner's subsets in one piece (dekany / hexany / tetrad) | 2 / 8 / 10 | 6 / 8 / 8 | 0 / 4 / 6 |
+| winner's subsets in one piece, of 72 | 20 | 22 | 10 |
+| winner's eikosany box | 9 × 7 | 7 × 9 | 10 × 6 |
+| winner's KBD-005 objective | 526.54 | 427.52 | 528.34 |
+| KBD-002's keyboard: rank | 59 | 261 | 19 |
+| KBD-002's keyboard: excess | 140 | 124 | 134 |
+| KBD-002's keyboard: in one piece, of 72 | 8 | 12 | 4 |
+| KBD-005's best: rank | 59 | 1 | 1 |
+| winner's excess under hex_a / hex_b | 160 / 170 | 126 / 96 | 140 / 126 |
+| lowest excess under hex_a / hex_b | 128 / 128 | 96 / 96 | 126 / 126 |
+
+The excess can be at most 348, which is every tone of every subset on
+its own, and most templates in each list are close to that.
+
+**Canonical.** The winner is 2/1 (-3,5), 3/2 (-2,3), 5/4 (-2,2),
+7/4 (-5,5), 11/8 (-6,4). It has the same Hermite normal form as Erv's
+D'Alessandro template, so it is the same family seen through a
+different basis, with grid steps of about 114.7¢ and 308.4¢ and a worst
+residual of 12.9¢. It is a larger keyboard for the eikosany (9 × 7
+against 7 × 6 in KBD-005's count) and it is 8.8 per cent worse on
+KBD-005's box objective (526.54 against 484.13). Erv's template as
+KBD-002 and KBD-005 found it has excess 140 and 8 of 72 subsets in one
+piece, and it ranks 59th. So on this set the keyboard with the smallest
+boxes and the keyboard with the fewest jumps are different keyboards
+from one family.
+
+**Flagship and Marcus.** The contiguity winner is the template KBD-005
+already ranked first by box size. On the flagship set four templates tie
+at 72, and two of them have 28 of 72 subsets in one piece against the
+winner's 22, with a slightly worse box objective (429.54 and 431.06
+against 427.52). The tie-break I registered is the box objective, so the
+22 stands as the winner, and I am reporting the 28 because excess and
+"number in one piece" order these four differently.
+
+**Hexagons.** Under hex_b the square-grid winner is also the winner on
+the flagship set and on Marcus's set. Under hex_a a different template
+wins in all three, and on the canonical set neither hexagonal winner is
+the square winner. The flagship hex_a winner, 2/1 (-2,7), 3/2 (-1,4),
+5/4 (-3,4), 7/4 (-2,6), 11/8 (-6,7), 29/16 (-3,7), is one of the four
+tied at 72 on the square grid and has 28 of 72 in one piece there, on a
+9 × 9 box. Dropping a diagonal costs every winner between 18 and 80
+excess pieces, so the square grid has been flattering these keyboards.
+
+**Verdicts.**
+
+- P-K29 KEPT. Erv's template is not the canonical contiguity winner.
+  The winner is in Erv's family, which I did not predict either way.
+- P-K30 KEPT. The winners' boxes are 63, 63 and 60 keys against 42, 48
+  and 48.
+- P-K31 KEPT. The winners have 20, 22 and 10 of 72 subsets in one
+  piece. The tied flagship templates with 28 are also under 36.
+- P-K32 FALSIFIED. On Marcus's set the winner has no dekany in one
+  piece.
+- P-K33 KEPT. The square winner is the hex_b winner on two of the three
+  sets.
+
+**What I take from it.** A fixed basis + 13¢ keyboard inside the 12-key
+cap never gets more than 28 of 72 subsets into one piece, and the
+lowest excess is 72, so on average every subset still has one jump.
+Ranking by contiguity changes the answer on the canonical set and
+leaves it alone on the other two. The answer also depends on which way
+the hexagons lean, which is a property of an instrument and has not
+been decided.
+
+**Limits.** As registered: excess weighs a split tetrad and a split
+dekany the same and ignores how far apart the pieces are; basis + 13¢
+inside the 12-key cap only; three seed sets; nothing played. Post hoc:
+the tie-break by box objective chose between tied flagship templates
+that differ by six subsets in one piece.
+
+**Viewer.** "Most contiguous subsets, basis and 13¢ (exact)" is under
+Constraints for the canonical set. On the other two sets the winner is
+the keyboard already listed as "Best for the subsets (exact)".
+

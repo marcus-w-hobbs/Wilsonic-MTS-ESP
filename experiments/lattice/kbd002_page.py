@@ -22,6 +22,7 @@ import kbd002 as k  # noqa: E402
 import kbd003 as k3  # noqa: E402
 import kbd004 as k4  # noqa: E402
 import kbd005 as k5  # noqa: E402
+import kbd006 as k6  # noqa: E402
 
 PAGE = HERE.parent.parent / "docs" / "genus-keyboard-playground.html"
 
@@ -33,6 +34,7 @@ CASE_TITLES = {
     "subsets_free": "Chosen for the subsets (no other constraint)",
     "subsets_basis_grid13": "Chosen for the subsets, basis and 13¢ grid",
     "exact_basis_grid13": "Best for the subsets, basis and 13¢ (exact)",
+    "contig_basis_grid13": "Most contiguous subsets, basis and 13¢ (exact)",
 }
 SEED_TITLES = {
     "canonical": "1·3·5·7·9·11 (canonical)",
@@ -106,7 +108,8 @@ def page_case(cname: str, case: dict, windows: dict | None) -> dict:
 
 def page_data(receipt: dict, receipt3: dict | None = None,
               receipt4: dict | None = None,
-              receipt5: dict | None = None) -> dict:
+              receipt5: dict | None = None,
+              receipt6: dict | None = None) -> dict:
     out = {"seedsets": {}, "arm_a": []}
     if receipt3 is not None:
         out["families"] = family_data(receipt3)
@@ -142,6 +145,13 @@ def page_data(receipt: dict, receipt3: dict | None = None,
                     for c in cases.values()):
                 cases["exact_basis_grid13"] = page_case(
                     "exact_basis_grid13", case, case["windows"])
+        if receipt6:
+            case = receipt6["seedsets"].get(name, {}).get("winner_case")
+            if case and not any(
+                    c.get("positions") == case["measure"]["positions"]
+                    for c in cases.values()):
+                cases["contig_basis_grid13"] = page_case(
+                    "contig_basis_grid13", case, case["windows"])
         out["seedsets"][name] = {
             "title": SEED_TITLES[name], "seeds": list(seeds),
             "origin": entry["origin_triple"], "tones": tones,
@@ -470,7 +480,7 @@ function draw() {
   board.appendChild(svg);
 
   const f = $('facts');
-  row(f, ['Solver', c.solver.wall_seconds === undefined ? 'best of a complete list of templates (KBD-005)'
+  row(f, ['Solver', c.solver.wall_seconds === undefined ? ($('case').value.indexOf('contig') === 0 ? 'fewest pieces in a complete list of templates (KBD-006)' : 'best of a complete list of templates (KBD-005)')
     : c.solver.status + ' in ' + c.solver.wall_seconds + ' s']);
   row(f, ['Box', c.width + ' × ' + c.height + ' = ' + c.area + ' keys']);
   row(f, ['Keys used', '21 of ' + c.area + ' (' + Math.round(c.occupancy * 100) + '%)']);
@@ -609,7 +619,9 @@ def load_data() -> dict:
                 if k4.RESULTS.exists() else None)
     receipt5 = (json.loads(k5.RESULTS.read_text())
                 if k5.RESULTS.exists() else None)
-    return page_data(receipt, receipt3, receipt4, receipt5)
+    receipt6 = (json.loads(k6.RESULTS.read_text())
+                if k6.RESULTS.exists() else None)
+    return page_data(receipt, receipt3, receipt4, receipt5, receipt6)
 
 
 def main() -> None:
