@@ -151,6 +151,20 @@ void testOctaveReduceOfZeroTerminates()
     CHECK(std::isfinite(f));
     CHECK(f >= 1.f && f < 2.f);
 }
+
+void testSetSeedsWritesTheSeeds()
+{
+    // issue #119: setSeeds wrote to the output scale, so the seeds never
+    // changed and the recurrence ignored them
+    beginCase("setSeeds stores all nine seeds");
+    Harness h;
+    h.rr.setSeeds(2, 3, 5, 7, 11, 13, 17, 19, 23);
+    float const expected[9] = {2, 3, 5, 7, 11, 13, 17, 19, 23};
+    for (unsigned long k = 1; k <= 9; k++)
+    {
+        CHECK(h.rr.getSeed(k) == expected[k - 1]);
+    }
+}
 } // namespace
 
 int main()
@@ -162,6 +176,7 @@ int main()
     testHarmonicExtremesOfEveryOtherSetting();
     testRecoversAfterDivergence();
     testOctaveReduceOfZeroTerminates();
+    testSetSeedsWritesTheSeeds();
     alarm(0);
 
     std::printf("test_recurrence: %d checks, %d failures\n", checks, failures);

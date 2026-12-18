@@ -243,15 +243,15 @@ void RecurrenceRelation::setSeeds(float s1, float s2, float s3, float s4, float 
             s8 >= getSeedMin() && s8 <= getSeedMax() &&
             s9 >= getSeedMin() && s9 <= getSeedMax()    );
     const ScopedLock sl(_lock);
-    auto m1 = _microtoneArray.microtoneAtIndex(0); m1->setFrequencyValue(s1); m1->updateShortDescriptionText();
-    auto m2 = _microtoneArray.microtoneAtIndex(1); m2->setFrequencyValue(s2); m2->updateShortDescriptionText();
-    auto m3 = _microtoneArray.microtoneAtIndex(2); m3->setFrequencyValue(s3); m3->updateShortDescriptionText();
-    auto m4 = _microtoneArray.microtoneAtIndex(3); m4->setFrequencyValue(s4); m4->updateShortDescriptionText();
-    auto m5 = _microtoneArray.microtoneAtIndex(4); m5->setFrequencyValue(s5); m5->updateShortDescriptionText();
-    auto m6 = _microtoneArray.microtoneAtIndex(5); m6->setFrequencyValue(s6); m6->updateShortDescriptionText();
-    auto m7 = _microtoneArray.microtoneAtIndex(6); m7->setFrequencyValue(s7); m7->updateShortDescriptionText();
-    auto m8 = _microtoneArray.microtoneAtIndex(7); m8->setFrequencyValue(s8); m8->updateShortDescriptionText();
-    auto m9 = _microtoneArray.microtoneAtIndex(8); m9->setFrequencyValue(s9); m9->updateShortDescriptionText();
+    auto m1 = _seeds.microtoneAtIndex(0); m1->setFrequencyValue(s1); m1->updateShortDescriptionText();
+    auto m2 = _seeds.microtoneAtIndex(1); m2->setFrequencyValue(s2); m2->updateShortDescriptionText();
+    auto m3 = _seeds.microtoneAtIndex(2); m3->setFrequencyValue(s3); m3->updateShortDescriptionText();
+    auto m4 = _seeds.microtoneAtIndex(3); m4->setFrequencyValue(s4); m4->updateShortDescriptionText();
+    auto m5 = _seeds.microtoneAtIndex(4); m5->setFrequencyValue(s5); m5->updateShortDescriptionText();
+    auto m6 = _seeds.microtoneAtIndex(5); m6->setFrequencyValue(s6); m6->updateShortDescriptionText();
+    auto m7 = _seeds.microtoneAtIndex(6); m7->setFrequencyValue(s7); m7->updateShortDescriptionText();
+    auto m8 = _seeds.microtoneAtIndex(7); m8->setFrequencyValue(s8); m8->updateShortDescriptionText();
+    auto m9 = _seeds.microtoneAtIndex(8); m9->setFrequencyValue(s9); m9->updateShortDescriptionText();
     _updateRecurrenceRelation();
 }
 
