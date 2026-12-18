@@ -1,0 +1,54 @@
+// Regression tests for TuningImp and ScalaTuningImp basics, from the
+// automated bug hunt of the Tuning and Microtone base classes. Each test
+// runs the REAL Source code and failed before its fix.
+
+#include <cmath>
+#include <cstdio>
+#include <memory>
+#include <stdexcept>
+#include <string>
+
+#include "../Source/Microtone.h"
+#include "../Source/MicrotoneArray.h"
+#include "../Source/TuningImp.h"
+
+namespace
+{
+int checks = 0;
+int failures = 0;
+
+#define CHECK(cond)                                                        \
+    do {                                                                   \
+        ++checks;                                                          \
+        if (!(cond)) {                                                     \
+            ++failures;                                                    \
+            std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond);    \
+        }                                                                  \
+    } while (0)
+
+bool near(double a, double b, double eps = 1e-5)
+{
+    return std::fabs(a - b) < eps;
+}
+
+// #111: the default TuningImp is 12ET, so degree i is 2^(i/12).
+void testTuningImpDefaultIs12ET()
+{
+    TuningImp t;
+    auto pa = t.getProcessedArray();
+    CHECK(pa.count() == 12UL);
+    for (unsigned long i = 0; i < pa.count(); i++) {
+        auto const expected = std::exp2(static_cast<double>(i) / 12.0);
+        CHECK(near(pa.microtoneAtIndex(i)->getFrequencyValue(), expected));
+    }
+}
+
+} // namespace
+
+int main()
+{
+    testTuningImpDefaultIs12ET();
+
+    std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
+    return failures == 0 ? 0 : 1;
+}

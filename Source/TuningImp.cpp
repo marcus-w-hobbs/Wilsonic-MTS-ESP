@@ -20,7 +20,7 @@ TuningImp::TuningImp() {
     // default to 12ET
     auto mta = MicrotoneArray();
     for(auto i = 0; i < 12; i++) {
-        Microtone_p mt = make_shared<Microtone>(exp2(i/12));
+        Microtone_p mt = make_shared<Microtone>(exp2(i/12.0));
         mta.addMicrotone(mt);
     }
 
