@@ -7391,3 +7391,96 @@ so it knows nothing about reach or hand position. One instrument, three
 seed sets, nothing played. I have not held a Lumatone, and the geometry
 is taken from the two tools named above.
 
+## 2026-12-18 — KBD-007 results + verdicts
+
+Run as registered (`kbd007.py` 1.0.0, pure Python, no solver, no
+scorer). Receipt `results/kbd007.json`. 60 s, 189 s and 28 s.
+
+**Voiding checks.** C4 passed in all three seed sets (the same lists as
+KBD-005 by SHA-256). C5 passed in all three (each winner and its excess
+equal KBD-006's `hex_a` winner).
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| lowest excess pieces on Lumatone keys | 128 | 96 | 126 |
+| templates tied at the lowest | 16 | 4 | 4 |
+| winner's subsets in one piece (dekany / hexany / tetrad) | 0 / 2 / 2 | 4 / 6 / 6 | 0 / 2 / 4 |
+| winner's subsets in one piece, of 72 | 4 | 16 | 6 |
+| winner's eikosany box | 13 × 6 | 9 × 9 | 14 × 6 |
+| winner's 2/1 | (1,2) | (−2,7) | (−8,5) |
+| winner: complete octaves on the 280 keys | 3 | 1 | 2 |
+| best fit among the templates tied with the winner | 3 | 4 | 4 |
+| templates with 2/1 on the board step | 376 | 575 | 128 |
+| best of those: rank, excess | 81st, 182 | 2nd, 96 | 28th, 210 |
+| best of those: complete octaves | 4 | 4 | 4 |
+| KBD-002's keyboard: rank, excess | 81st, 182 | 103rd, 132 | 27th, 210 |
+| KBD-002's keyboard: in one piece, of 72 | 4 | 12 | 2 |
+| KBD-002's keyboard: complete octaves | 4 | 2 | 2 |
+| KBD-006's square-grid winner: rank, excess | 27th, 160 | 73rd, 126 | 5th, 140 |
+| KBD-006's square-grid winner: complete octaves | 1 | 1 | 1 |
+
+**Flagship.** Four templates tie at 96, and they are two keyboards,
+each with its x and y exchanged. The excess cannot tell a keyboard from
+its exchange, because the six neighbours are the same set either way,
+but the instrument can. The registered tie-break is KBD-005's box
+objective and it picked 2/1 at (−2,7), which fits one octave of the
+eikosany on the 280 keys. Its exchange has 2/1 at (7,−2), which is the
+Lumatone's board step when y is read up and to the right, and it fits
+four complete octaves. The other tied keyboard has 2/1 at (5,2), the
+board step when y is read down and to the right, in a 7 × 9 box, and it
+also fits four. So on the flagship set a keyboard with the fewest jumps
+also repeats exactly from board to board, with 16 of 72 subsets in one
+piece. I did not expect that, and P-K36 says so.
+
+**Canonical.** The winner is in Erv's family again (the same Hermite
+normal form) and it is a wide keyboard, 13 × 6 with 2/1 at (1,2) and
+grid steps of about 194¢ and 502¢. It has 4 of 72 subsets in one piece.
+Erv's template as KBD-002 found it, with 2/1 at (5,2) on the board
+step, also has 4 of 72 in one piece. It has more excess (182 against
+128) because its split subsets are in more pieces, and it fits four
+octaves against three. On Lumatone keys nothing in the list gets more
+than a handful of the canonical subsets into one piece.
+
+**Marcus.** The winner has 6 of 72 in one piece, no dekany among them,
+on a 14 × 6 box. Of the four tied templates one fits four complete
+octaves (2/1 at (8,−3), 14 × 10) and it is not on the board step. The
+best template on the board step is 28th with excess 210.
+
+**Square against hexagon.** KBD-006's square-grid winners rank 27th,
+73rd and 5th here, and each fits one octave on the instrument. The
+corner contacts were doing a lot of the work in KBD-006.
+
+**Verdicts.**
+
+- P-K34 KEPT. The winners have 4, 16 and 6 of 72 in one piece.
+- P-K35 KEPT. KBD-002's keyboard ranks 81st, 103rd and 27th.
+- P-K36 FALSIFIED. On the flagship set a template on the board step
+  ties the winner. On the other two sets the best one has 42 and 67 per
+  cent more excess.
+- P-K37 FALSIFIED. KBD-002's keyboard fits 4, 2 and 2 complete octaves
+  against the winner's 3, 1 and 2, so it is a tie on Marcus's set.
+
+**What I take from it.** On real hexagons a fixed keyboard is worse for
+the subsets than the square grid suggested: 4, 16 and 6 of 72 in one
+piece against 20, 22 and 10. The useful result is on the flagship set,
+where the keyboard with the fewest jumps can be laid on the Lumatone so
+that every board is the same. The tie-break by box size is the wrong
+tie-break for an instrument, and fit on the instrument is the obvious
+replacement.
+
+**Post hoc.** "Best fit among the tied templates" is read from the
+receipt's top 25 and was not a registered quantity. The viewer shows it
+as a separate choice and says it is post hoc.
+
+**Limits.** As registered. In addition: the fit moves the keyboard
+anywhere on the instrument but does not exchange x and y, which is why
+the tied templates fit differently; the canonical tie is among 16
+templates and the registered winner is the one with the smallest boxes.
+I have not held a Lumatone.
+
+**Viewer.** "Fewest jumps on Lumatone keys, basis and 13¢ (exact)" is
+under Constraints for all three seed sets, and "Same fewest jumps, most
+octaves on a Lumatone (post hoc)" for the flagship set and Marcus's
+set. "Key rows" draws each row half a key along, with y up and to the
+right.
+

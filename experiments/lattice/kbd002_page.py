@@ -23,6 +23,7 @@ import kbd003 as k3  # noqa: E402
 import kbd004 as k4  # noqa: E402
 import kbd005 as k5  # noqa: E402
 import kbd006 as k6  # noqa: E402
+import kbd007 as k7  # noqa: E402
 
 PAGE = HERE.parent.parent / "docs" / "genus-keyboard-playground.html"
 
@@ -35,6 +36,10 @@ CASE_TITLES = {
     "subsets_basis_grid13": "Chosen for the subsets, basis and 13¢ grid",
     "exact_basis_grid13": "Best for the subsets, basis and 13¢ (exact)",
     "contig_basis_grid13": "Most contiguous subsets, basis and 13¢ (exact)",
+    "lumatone_basis_grid13":
+        "Fewest jumps on Lumatone keys, basis and 13¢ (exact)",
+    "lumatone_fit_basis_grid13":
+        "Same fewest jumps, most octaves on a Lumatone (post hoc)",
 }
 SEED_TITLES = {
     "canonical": "1·3·5·7·9·11 (canonical)",
@@ -106,10 +111,22 @@ def page_case(cname: str, case: dict, windows: dict | None) -> dict:
     return c
 
 
+def best_fitting_tie(entry: dict | None) -> dict | None:
+    """Among the templates tied with KBD-007's winner, the one that fits
+    the most complete octaves (then tones) on the Lumatone's keys."""
+    if not entry:
+        return None
+    low = entry["winner"]["excess"]
+    tied = [r for r in entry["top"] if r["excess"] == low]
+    return max(tied, key=lambda r: (r["lumatone_fit"]["complete_octaves"],
+                                    r["lumatone_fit"]["tones_on_keys"]))
+
+
 def page_data(receipt: dict, receipt3: dict | None = None,
               receipt4: dict | None = None,
               receipt5: dict | None = None,
-              receipt6: dict | None = None) -> dict:
+              receipt6: dict | None = None,
+              receipt7: dict | None = None) -> dict:
     out = {"seedsets": {}, "arm_a": []}
     if receipt3 is not None:
         out["families"] = family_data(receipt3)
@@ -152,6 +169,21 @@ def page_data(receipt: dict, receipt3: dict | None = None,
                     for c in cases.values()):
                 cases["contig_basis_grid13"] = page_case(
                     "contig_basis_grid13", case, case["windows"])
+        if receipt7:
+            case = receipt7["seedsets"].get(name, {}).get("winner_case")
+            if case and not any(
+                    c.get("positions") == case["measure"]["positions"]
+                    for c in cases.values()):
+                cases["lumatone_basis_grid13"] = page_case(
+                    "lumatone_basis_grid13", case, case["windows"])
+            row = best_fitting_tie(receipt7["seedsets"].get(name))
+            if row:
+                case = k7.case_for_page(seeds, row)
+                case = json.loads(json.dumps(case))
+                if not any(c.get("positions") == case["measure"]["positions"]
+                           for c in cases.values()):
+                    cases["lumatone_fit_basis_grid13"] = page_case(
+                        "lumatone_fit_basis_grid13", case, case["windows"])
         out["seedsets"][name] = {
             "title": SEED_TITLES[name], "seeds": list(seeds),
             "origin": entry["origin_triple"], "tones": tones,
@@ -277,6 +309,9 @@ subsets.</p>
   <label>Subset keys <select id="win">
     <option value="0">In the eikosany's octave</option>
     <option value="1">In the subset's own best octave</option></select></label>
+  <label>Key rows <select id="rows">
+    <option value="0">Square grid</option>
+    <option value="1">Lumatone (each row half a key along)</option></select></label>
   <label>Neighboring octaves <select id="ghost">
     <option value="0">Hide</option><option value="1">Show</option></select></label>
   <label>&nbsp;<span><button id="prev" type="button">Previous subset</button>
@@ -449,7 +484,9 @@ function draw() {
   const real = cells.filter(q => !q.ghost);
   const taken = new Set(real.map(q => q.x + ',' + q.y));
   const shown = cells.filter(q => !q.ghost || !taken.has(q.x + ',' + q.y));
-  const xs = shown.map(q => q.x), ys = shown.map(q => q.y);
+  const skew = $('rows').value === '1' ? 0.5 : 0;
+  shown.forEach(q => { q.sx = q.x + skew * q.y; });
+  const xs = shown.map(q => q.sx), ys = shown.map(q => q.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const W = 86, H = 58, pad = 8;
   const svg = el('svg', {width: (x1 - x0 + 1) * W + 2 * pad, height: (y1 - y0 + 1) * H + 2 * pad,
@@ -464,8 +501,8 @@ function draw() {
     else if (on && lit) cls += ' on';
     else if (on) cls += ' dim';
     if (!q.ghost && q.t.cents === 0) cls += ' origin';
-    const g = el('g', {class: cls, transform: 'translate(' + (pad + (q.x - x0) * W) + ',' + (pad + (y1 - q.y) * H) + ')'});
-    g.appendChild(el('rect', {x: 2, y: 2, width: W - 4, height: H - 4, rx: 7}));
+    const g = el('g', {class: cls, transform: 'translate(' + (pad + (q.sx - x0) * W) + ',' + (pad + (y1 - q.y) * H) + ')'});
+    g.appendChild(el('rect', {x: 2, y: 2, width: W - 4, height: H - 4, rx: skew ? 18 : 7}));
     g.appendChild(el('text', {class: 'seed', x: W / 2, y: 21}, isOct ? '2/1' : q.t.label));
     const rt = isOct ? 'octave' : q.t.ratio;
     const ra = {class: 'ratio', x: W / 2, y: 35};
@@ -480,7 +517,7 @@ function draw() {
   board.appendChild(svg);
 
   const f = $('facts');
-  row(f, ['Solver', c.solver.wall_seconds === undefined ? ($('case').value.indexOf('contig') === 0 ? 'fewest pieces in a complete list of templates (KBD-006)' : 'best of a complete list of templates (KBD-005)')
+  row(f, ['Solver', c.solver.wall_seconds === undefined ? ($('case').value.indexOf('lumatone') === 0 ? 'fewest pieces on Lumatone keys in a complete list of templates (KBD-007)' : $('case').value.indexOf('contig') === 0 ? 'fewest pieces in a complete list of templates (KBD-006)' : 'best of a complete list of templates (KBD-005)')
     : c.solver.status + ' in ' + c.solver.wall_seconds + ' s']);
   row(f, ['Box', c.width + ' × ' + c.height + ' = ' + c.area + ' keys']);
   row(f, ['Keys used', '21 of ' + c.area + ' (' + Math.round(c.occupancy * 100) + '%)']);
@@ -597,7 +634,10 @@ $('seedset').value = 'marcus'; fillCases(); fillSubsets();
 $('case').value = 'basis_grid13';
 draw(); drawArmA();
 $('seedset').addEventListener('change', () => { fillCases(); fillSubsets(); draw(); });
-for (const id of ['case', 'subset', 'ghost', 'win']) $(id).addEventListener('change', draw);
+$('case').addEventListener('change', () => {
+  if ($('case').value.indexOf('lumatone') === 0) $('rows').value = '1';
+});
+for (const id of ['case', 'subset', 'ghost', 'win', 'rows']) $(id).addEventListener('change', draw);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 document.addEventListener('keydown', e => {
@@ -621,7 +661,10 @@ def load_data() -> dict:
                 if k5.RESULTS.exists() else None)
     receipt6 = (json.loads(k6.RESULTS.read_text())
                 if k6.RESULTS.exists() else None)
-    return page_data(receipt, receipt3, receipt4, receipt5, receipt6)
+    receipt7 = (json.loads(k7.RESULTS.read_text())
+                if k7.RESULTS.exists() else None)
+    return page_data(receipt, receipt3, receipt4, receipt5, receipt6,
+                     receipt7)
 
 
 def main() -> None:
