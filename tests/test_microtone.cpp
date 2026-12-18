@@ -43,11 +43,32 @@ void testFourArgRationalConstructor()
     m.octaveReduce();
     CHECK(near(m.getFrequencyValue(), 1.5f)); // default period is the octave
 }
+
+// #114: octaveReduce on a rational in LogPeriod space computed the reduced
+// value in a local and never wrote it back.
+void testRationalLogPeriodOctaveReduce()
+{
+    Microtone m(3, 2, "", Microtone::Space::LogPeriod, 2.f);
+    m.octaveReduce();
+    CHECK(m.isRational());
+    CHECK(m.getNumerator() == 1UL);
+    CHECK(m.getDenominator() == 2UL);
+    CHECK(near(m.getPitchValue01(), 0.5f));
+
+    Microtone whole(2, 1, "", Microtone::Space::LogPeriod, 2.f);
+    whole.octaveReduce();
+    CHECK(near(whole.getPitchValue01(), 0.f));
+
+    Microtone inRange(1, 3, "", Microtone::Space::LogPeriod, 2.f);
+    inRange.octaveReduce();
+    CHECK(near(inRange.getPitchValue01(), 1.f / 3.f));
+}
 } // namespace
 
 int main()
 {
     testFourArgRationalConstructor();
+    testRationalLogPeriodOctaveReduce();
 
     std::printf("test_microtone: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;

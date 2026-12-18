@@ -534,12 +534,12 @@ void Microtone::octaveReduce(float period) {
             jassert(_microtoneRational.floatValue() >= 1.f);
             jassert(_microtoneRational.floatValue() < _period);
         } else if(_space == Space::LogPeriod) {
-            while(microtoneValue < 1.f)
-                microtoneValue += 1.f;
-            while(microtoneValue >= 1.f)
-                microtoneValue -= 1.f;
-            jassert(microtoneValue >= 0.f);
-            jassert(microtoneValue < 1.f);
+            while(_microtoneRational.floatValue() < 1.f)
+                _microtoneRational = _microtoneRational + one;
+            while(_microtoneRational.floatValue() >= 1.f)
+                _microtoneRational = _microtoneRational - one;
+            jassert(_microtoneRational.floatValue() >= 0.f);
+            jassert(_microtoneRational.floatValue() < 1.f);
         } else {
             jassertfalse; // error
         }
