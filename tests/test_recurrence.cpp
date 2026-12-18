@@ -15,6 +15,7 @@
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
+#include <string>
 #include <unistd.h>
 
 #include "../Source/Microtone.h"
@@ -165,6 +166,30 @@ void testSetSeedsWritesTheSeeds()
         CHECK(h.rr.getSeed(k) == expected[k - 1]);
     }
 }
+
+float loggedRatio(RecurrenceRelation& rr)
+{
+    auto const log = rr.getLog();
+    auto const key = std::string("Ratio = ");
+    auto const pos = log.find(key);
+    if (pos == std::string::npos)
+    {
+        return -1.f;
+    }
+    return std::strtof(log.c_str() + pos + key.size(), nullptr);
+}
+
+void testLoggedRatioIsPhiInBothSumTypes()
+{
+    // issue #137: in Harmonic mode the terms shrink, so after sorting the
+    // two largest are the two seeds (1 and 1) and the log reported 1.0
+    beginCase("logged convergence ratio");
+    Harness h;
+    auto const phi = 1.618034f;
+    CHECK(std::fabs(loggedRatio(h.rr) - phi) < 0.01f);
+    h.rr.setSumTypeByIndex(1); // Harmonic
+    CHECK(std::fabs(loggedRatio(h.rr) - phi) < 0.01f);
+}
 } // namespace
 
 int main()
@@ -177,6 +202,7 @@ int main()
     testRecoversAfterDivergence();
     testOctaveReduceOfZeroTerminates();
     testSetSeedsWritesTheSeeds();
+    testLoggedRatioIsPhiInBothSumTypes();
     alarm(0);
 
     std::printf("test_recurrence: %d checks, %d failures\n", checks, failures);

@@ -674,7 +674,6 @@ void RecurrenceRelation::_updateRecurrenceRelation()
     {
         if(raw_ma.count() > 1)
         {
-            raw_ma = raw_ma.sort();
             auto const mt1 = raw_ma.microtoneAtIndex(raw_ma.count()-1);
             auto const mt2 = raw_ma.microtoneAtIndex(raw_ma.count()-2);
             auto const f1 = mt1->getFrequencyValue();
