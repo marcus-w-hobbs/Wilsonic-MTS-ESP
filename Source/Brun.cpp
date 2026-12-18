@@ -542,11 +542,11 @@ void Brun::setGeneratorWithFrequency(float frequency) {
 float Brun::getGeneratorWithCents() {
     // _tuning.getOctave is actually the period.
     // cents assumes period of 2
-    return 1200.f * _generator * getOctave() / 2.f;
+    return 1200.f * log2f(getOctave()) * _generator;
 }
 
 float Brun::getGeneratorGivenCents(float cents) {
-    auto const maxG = 1200.f * getOctave() / 2.f;
+    auto const maxG = 1200.f * log2f(getOctave());
     auto const c = jlimit(0.f, maxG, cents);
     auto const g = c / maxG;
 
@@ -559,7 +559,7 @@ void Brun::setGeneratorWithCents(float cents) {
 
     // _tuning.getOctave is actually the period.
     // cents assumes period of 2, so we divide out octave and multiply by period
-    auto const maxG = 1200.f * getOctave() / 2.f;
+    auto const maxG = 1200.f * log2f(getOctave());
     if (cents >= 0.f && cents < maxG) {
         auto p = cents / maxG;
         if(WilsonicMath::floatsAreNotEqual(p, _generator)) {
