@@ -110,11 +110,6 @@ void checkIdentityFlags(const char* name, const Table& t)
             expected[2 * ui + 1] = true; // uD
         }
         for (int i = 0; i < 12; i++) {
-            // KNOWN OPEN FINDING, not fixed here: _partch43 20/11 sets only
-            // u11, but 20/11 is o5 + u11 (as the Diamond Marimba and
-            // Reversum 20/11 rows have it). Waiting on a maintainer decision.
-            if (std::string(name) == "_partch43" && r.num == 20 && r.den == 11 && i == 4)
-                continue;
             CHECK_MSG(r.flags[i] == expected[i], "%s %s (octave %g): %s is %s, expected %s",
                       name, ratio(r).c_str(), static_cast<double>(r.octave), labels[i],
                       r.flags[i] ? "true" : "false", expected[i] ? "true" : "false");

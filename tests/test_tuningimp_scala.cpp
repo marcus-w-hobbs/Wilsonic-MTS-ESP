@@ -10,6 +10,7 @@
 
 #include "../Source/Microtone.h"
 #include "../Source/MicrotoneArray.h"
+#include "../Source/ScalaFileScl.h"
 #include "../Source/ScalaTuningImp.h"
 #include "../Source/TuningImp.h"
 
@@ -151,8 +152,8 @@ void testScalaTuningImpCopyConstructor()
     CHECK(copy.getScalaContent() == st->getScalaContent());
     CHECK(!copy.getScalaContent().empty());
     CHECK(copy.getScalaFileName() == st->getScalaFileName());
-    // scalaComments() is not compared: ScalaFileScl's own copy constructor
-    // drops desc, file_name and scala_content (a separate bug).
+    CHECK(copy.scalaComments() == st->scalaComments());
+    CHECK(!copy.scalaComments().isEmpty());
     CHECK(copy.tuningAsScala().scl.get_scale_length() == st->tuningAsScala().scl.get_scale_length());
     CHECK(postProcessCalls == 1); // copy's _update ran the copied block
 }
@@ -272,6 +273,58 @@ void testScalaTuningImpUnusablePeriodKeepsDefault()
     }
 }
 
+// #144: tuningAsScala writes degrees and the period in cents. A 12ET export
+// has degree i at 100*i cents and a 1200 cent period.
+double centsOf(double ratio)
+{
+    return 1200.0 * std::log2(ratio);
+}
+
+void testTuningImpTuningAsScalaWritesCents()
+{
+    TuningImp t;
+    auto sf = t.tuningAsScala();
+    CHECK(sf.scl.get_scale_length() == 13UL);
+    for (size_t i = 0; i < 12; i++) {
+        CHECK(near(centsOf(sf.scl.get_ratio(i)), 100.0 * static_cast<double>(i), 1e-3));
+    }
+    CHECK(near(centsOf(sf.scl.get_period()), 1200.0, 1e-3));
+}
+
+// #145: when the first degree is not 1/1 the "normalized by" note is stored
+// on degree 0 of the returned file.
+void testTuningImpTuningAsScalaNormalizedDescription()
+{
+    MicrotoneArray ma;
+    ma.addMicrotone(std::make_shared<Microtone>(9UL, 8UL));
+    ma.addMicrotone(std::make_shared<Microtone>(5UL, 4UL));
+    ma.addMicrotone(std::make_shared<Microtone>(3UL, 2UL));
+    TuningImp t;
+    t.setMicrotoneArray(ma);
+    auto sf = t.tuningAsScala();
+    CHECK(sf.scl.get_scale_length() == 4UL);
+    CHECK(sf.scl.get_desc(0).find("normalized by") != std::string::npos);
+    CHECK(near(sf.scl.get_ratio(1), (5.0 / 4.0) / (9.0 / 8.0), 1e-5));
+}
+
+// #146: copying a ScalaFileScl keeps the description, file name and content.
+void testScalaFileSclCopyKeepsEveryMember()
+{
+    ScalaFileScl a(String("! test.scl\n!\nfive\n 5\n!\n 9/8\n 5/4\n 3/2\n 5/3\n 2/1\n"));
+    CHECK(!a.get_description().empty());
+    CHECK(!a.get_scala_content().empty());
+    ScalaFileScl b(a);
+    CHECK(b.get_scale_length() == a.get_scale_length());
+    CHECK(b.get_description() == a.get_description());
+    CHECK(b.get_filename() == a.get_filename());
+    CHECK(b.get_scala_content() == a.get_scala_content());
+    ScalaFileScl c;
+    c = a;
+    CHECK(c.get_description() == a.get_description());
+    CHECK(c.get_filename() == a.get_filename());
+    CHECK(c.get_scala_content() == a.get_scala_content());
+}
+
 } // namespace
 
 int main()
@@ -281,6 +334,9 @@ int main()
     testTuningImpTuningAsScalaReferenceHasOctaveFactor();
     testTuningImpTuningAsScalaEmptyArray();
     testTuningImpScalaCommentsOneLinePerDegree();
+    testTuningImpTuningAsScalaWritesCents();
+    testTuningImpTuningAsScalaNormalizedDescription();
+    testScalaFileSclCopyKeepsEveryMember();
     testScalaTuningImpDefaultIs12ET();
     testScalaTuningImpDefaultScalaName();
     testScalaTuningImpCopyConstructor();
