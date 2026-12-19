@@ -5,4 +5,5 @@ build/
 test_outofband
 test_ascl
 test_recurrence
+test_partch
 test_tritriadic
