@@ -109,14 +109,14 @@ void testAnalyzerHexany1357()
     // sort (no uniquify by default, matching CPS), tuning table fill, and
     // _analyzeProportionalTriads.
     //
-    // CHARACTERIZATION golden (1, 2): the analyzer's search loop finds
-    // (2, 2) — its octave-wrap machinery (jfac/kfac) exists to catch
-    // cross-octave triads — but the post-loop NPO-map filter looks up
-    // UNWRAPPED indices in a map keyed 0..npo-1, so every wrapped triad
-    // is dropped from the reported lists. First run of this test exposed
-    // that behavior (the float32 mirror initially predicted the
-    // loop-level counts); the mirror now models both stages
-    // (experiments/triads/cpp_mirror.py, npo_map_filter).
+    // Golden (2, 2): the analyzer's search loop finds (2, 2), one of them
+    // a triad whose fifth wraps past the octave (jfac/kfac). Until issue
+    // #117 the post-loop NPO-map filter looked up the stored UNWRAPPED
+    // indices in a map keyed 0..npo-1 and silently dropped every wrapped
+    // triad, so this test pinned (1, 2). The filter now maps a wrapped
+    // degree d to map[d % npo] plus whole periods of table slots, so the
+    // reported counts equal the loop-level counts (the mirror's
+    // npo_map_filter=False, experiments/triads/cpp_mirror.py).
     auto ma = MicrotoneArray();
     ma.addMicrotone(cpsTone(1.f, 3.f));
     ma.addMicrotone(cpsTone(1.f, 5.f));
@@ -131,15 +131,16 @@ void testAnalyzerHexany1357()
     // processed array is the octave-reduced, sorted hexany
     CHECK(t.getProcessedArray().microtoneAtIndex(0)->getFrequencyValue() == 35.f / 32.f);
     CHECK(t.getProcessedArray().microtoneAtIndex(5)->getFrequencyValue() == 15.f / 8.f);
-    CHECK_EQ_UL(t.getProportionalTriads().size(), 1UL);
+    CHECK_EQ_UL(t.getProportionalTriads().size(), 2UL);
     CHECK_EQ_UL(t.getSubcontraryTriads().size(), 2UL);
 }
 
 void testAnalyzerHexany1359()
 {
-    // Golden (1, 2) PREDICTED by the corrected float32 mirror on
-    // 2026-07-20, before this test ever ran — prediction-then-execution
-    // is the receipt that the mirror models both analyzer stages.
+    // Golden (2, 2), the mirror's loop-level prediction
+    // (npo_map_filter=False). It was (1, 2) while wrapped triads were
+    // dropped (issue #117); that value was PREDICTED by the float32 mirror
+    // on 2026-07-20 before this test ever ran.
     auto ma = MicrotoneArray();
     ma.addMicrotone(cpsTone(1.f, 3.f));
     ma.addMicrotone(cpsTone(1.f, 5.f));
@@ -151,15 +152,16 @@ void testAnalyzerHexany1359()
     TuningImp t;
     t.setMicrotoneArray(ma);
     CHECK_EQ_UL(t.getProcessedArrayCount(), 6UL);
-    CHECK_EQ_UL(t.getProportionalTriads().size(), 1UL);
+    CHECK_EQ_UL(t.getProportionalTriads().size(), 2UL);
     CHECK_EQ_UL(t.getSubcontraryTriads().size(), 2UL);
 }
 
 void testAnalyzerHarmonicSegment()
 {
     // Harmonic segment 8..15 over 8 (16 dedups to 1/1 and is omitted so
-    // this matches the mirror's canonical 8-tone run). Loop finds (8, 1);
-    // reported after the wrap-drop: (4, 1).
+    // this matches the mirror's canonical 8-tone run). Loop finds (8, 1)
+    // and, since issue #117 stopped dropping wrapped triads, all of them
+    // are reported (it was (4, 1) before).
     auto ma = MicrotoneArray();
     for (int h = 8; h < 16; ++h) {
         ma.addMicrotone(std::make_shared<Microtone>(
@@ -168,13 +170,13 @@ void testAnalyzerHarmonicSegment()
     TuningImp t;
     t.setMicrotoneArray(ma);
     CHECK_EQ_UL(t.getProcessedArrayCount(), 8UL);
-    CHECK_EQ_UL(t.getProportionalTriads().size(), 4UL);
+    CHECK_EQ_UL(t.getProportionalTriads().size(), 8UL);
     CHECK_EQ_UL(t.getSubcontraryTriads().size(), 1UL);
     // Harmonic segments are arithmetic, not geometric: 9-12-16 is the one
     // b^2 = ac chain in 8..16 and its 4/3 lower interval sits exactly on
     // the strict upper edge of the 9/8..4/3 window, so G is 0.
     CHECK_EQ_UL(t.getGeometricTriads().size(), 0UL);
-    CHECK_EQ_UL(t.getAllTriads().size(), 5UL);
+    CHECK_EQ_UL(t.getAllTriads().size(), 9UL);
 }
 
 // Every triad of the given type in `triads`, as (root, third, fifth).
@@ -199,7 +201,8 @@ void testAnalyzerGeometricCPSWindowed()
     // geometric chain is always a stack of one seed ratio (3-9-27 and
     // 5-15-45 in 1-3-5-9 are stacks of 3/2), which the window excludes.
     // PREDICTED by the scratch float32 mirror on 2026-10-17 before this
-    // test ran: hexany 1-3-5-9 reports (P, S, G) = (1, 2, 0).
+    // test ran: hexany 1-3-5-9 reported (P, S, G) = (1, 2, 0); with wrapped
+    // triads kept (issue #117) it reports (2, 2, 0).
     auto ma = MicrotoneArray();
     ma.addMicrotone(cpsTone(1.f, 3.f));
     ma.addMicrotone(cpsTone(1.f, 5.f));
@@ -211,7 +214,7 @@ void testAnalyzerGeometricCPSWindowed()
     TuningImp t;
     t.setMicrotoneArray(ma);
     CHECK_EQ_UL(t.getGeometricTriads().size(), 0UL);
-    CHECK_EQ_UL(t.getAllTriads().size(), 3UL);
+    CHECK_EQ_UL(t.getAllTriads().size(), 4UL);
 }
 
 void testAnalyzerGeometric12ET()
@@ -219,10 +222,13 @@ void testAnalyzerGeometric12ET()
     // 12-ET has no exact arithmetic or harmonic means but is nothing but
     // geometric means: 0-3-6 (ratio 2^(3/12) ~ 1.189) and 0-4-8 (2^(4/12)
     // ~ 1.260) both sit inside the 9/8..4/3 window; 0-5-10 (1.335) does
-    // not. Of the 12 chains the loop finds, the two whose fifth wraps past
-    // the octave (roots 6 and 7 of 0-3-6) are dropped by the NPO-map
-    // filter, as every wrapped triad is. PREDICTED (0, 0, 10) by the
-    // scratch mirror before this test ran.
+    // not. The loop finds 12 chains; two of them (roots 6 and 7 of 0-3-6)
+    // have a fifth that wraps past the octave and are stored unwrapped as
+    // (6, 9, 12) and (7, 10, 13). Before issue #117 the NPO-map filter
+    // dropped both and this test pinned (0, 0, 10), PREDICTED by the
+    // scratch mirror; now all 12 are reported. (4, 8, 12) and (5, 9, 13)
+    // are not extra triads: the loop dedups them against (0, 4, 8) and
+    // (1, 5, 9) by their wrapped index sets.
     auto ma = MicrotoneArray();
     for (int k = 0; k < 12; ++k) {
         ma.addMicrotone(std::make_shared<Microtone>(
@@ -233,14 +239,15 @@ void testAnalyzerGeometric12ET()
     CHECK_EQ_UL(t.getProcessedArrayCount(), 12UL);
     CHECK_EQ_UL(t.getProportionalTriads().size(), 0UL);
     CHECK_EQ_UL(t.getSubcontraryTriads().size(), 0UL);
-    CHECK_EQ_UL(t.getGeometricTriads().size(), 10UL);
-    CHECK_EQ_UL(t.getAllTriads().size(), 10UL);
+    CHECK_EQ_UL(t.getGeometricTriads().size(), 12UL);
+    CHECK_EQ_UL(t.getAllTriads().size(), 12UL);
 
     auto const geo = degreesOf(t.getGeometricTriads(), PythagoreanMeans::Type::Geometric);
-    CHECK_EQ_UL(geo.size(), 10UL);
+    CHECK_EQ_UL(geo.size(), 12UL);
     std::vector<std::array<unsigned long, 3>> const expected = {
         {0, 3, 6}, {0, 4, 8}, {1, 4, 7}, {1, 5, 9}, {2, 5, 8},
-        {2, 6, 10}, {3, 6, 9}, {3, 7, 11}, {4, 7, 10}, {5, 8, 11}};
+        {2, 6, 10}, {3, 6, 9}, {3, 7, 11}, {4, 7, 10}, {5, 8, 11},
+        {6, 9, 12}, {7, 10, 13}};
     for (auto const& e : expected) {
         bool found = false;
         for (auto const& g : geo) {
@@ -250,7 +257,7 @@ void testAnalyzerGeometric12ET()
     }
     // every triad in the geometric list is tagged Geometric, and all of
     // them (and nothing else) appear in the combined list
-    CHECK_EQ_UL(degreesOf(t.getAllTriads(), PythagoreanMeans::Type::Geometric).size(), 10UL);
+    CHECK_EQ_UL(degreesOf(t.getAllTriads(), PythagoreanMeans::Type::Geometric).size(), 12UL);
     CHECK_EQ_UL(degreesOf(t.getAllTriads(), PythagoreanMeans::Type::Proportional).size(), 0UL);
     CHECK_EQ_UL(degreesOf(t.getAllTriads(), PythagoreanMeans::Type::Subcontrary).size(), 0UL);
 }
@@ -262,7 +269,9 @@ void testAnalyzerGeometricJustChain()
     // 25/16-15/8-9/4 wrap or miss. Alongside it the scale carries two
     // arithmetic and one harmonic mean. PREDICTED (2, 1, 1) with the
     // geometric triad at degrees (0, 2, 4) by the scratch mirror before
-    // this test ran.
+    // this test ran. Since issue #117 stopped dropping wrapped triads the
+    // scale reports (3, 1, 2), the mirror's loop-level prediction; the
+    // in-octave geometric triad is still the first one found.
     auto ma = MicrotoneArray();
     for (float f : {1.f, 9.f / 8.f, 5.f / 4.f, 25.f / 16.f, 3.f / 2.f, 15.f / 8.f}) {
         ma.addMicrotone(std::make_shared<Microtone>(f, "", Microtone::Space::Linear, 2.f));
@@ -270,12 +279,12 @@ void testAnalyzerGeometricJustChain()
     TuningImp t;
     t.setMicrotoneArray(ma);
     CHECK_EQ_UL(t.getProcessedArrayCount(), 6UL);
-    CHECK_EQ_UL(t.getProportionalTriads().size(), 2UL);
+    CHECK_EQ_UL(t.getProportionalTriads().size(), 3UL);
     CHECK_EQ_UL(t.getSubcontraryTriads().size(), 1UL);
-    CHECK_EQ_UL(t.getGeometricTriads().size(), 1UL);
-    CHECK_EQ_UL(t.getAllTriads().size(), 4UL);
+    CHECK_EQ_UL(t.getGeometricTriads().size(), 2UL);
+    CHECK_EQ_UL(t.getAllTriads().size(), 6UL);
     auto const geo = degreesOf(t.getGeometricTriads(), PythagoreanMeans::Type::Geometric);
-    CHECK_EQ_UL(geo.size(), 1UL);
+    CHECK_EQ_UL(geo.size(), 2UL);
     if (!geo.empty()) {
         CHECK_EQ_UL(geo[0][0], 0UL);
         CHECK_EQ_UL(geo[0][1], 2UL);
@@ -297,7 +306,7 @@ void testAnalyzerClearsBelowThreeNotes()
     }
     TuningImp t;
     t.setMicrotoneArray(ma);
-    CHECK_EQ_UL(t.getGeometricTriads().size(), 10UL);
+    CHECK_EQ_UL(t.getGeometricTriads().size(), 12UL);
 
     auto two = MicrotoneArray();
     two.addMicrotone(std::make_shared<Microtone>(1.f, "", Microtone::Space::Linear, 2.f));
@@ -313,7 +322,10 @@ void testAnalyzerClearsBelowThreeNotes()
 void testAnalyzerGeometric6ET()
 {
     // Smallest ET with in-window geometric chains: 0-2-4 and 1-3-5 (ratio
-    // 2^(1/3) ~ 1.26); 2-4-6 wraps and is dropped. PREDICTED (0, 0, 2).
+    // 2^(1/3) ~ 1.26). PREDICTED (0, 0, 2). The wrapped chains 2-4-6 and
+    // 3-5-7 are found too, but the loop dedups them against 0-2-4 and
+    // 1-3-5 by their wrapped index sets, so keeping wrapped triads
+    // (issue #117) leaves the count at 2.
     auto ma = MicrotoneArray();
     for (int k = 0; k < 6; ++k) {
         ma.addMicrotone(std::make_shared<Microtone>(
@@ -397,6 +409,126 @@ void testAnalyzerToleranceIsRegisterIndependent()
     }
 }
 
+// The pitch the tuning table sounds at middle C + degree, relative to 1/1
+// at middle C: what the linear keyboard puts a triad dot on.
+float keyPitch(TuningImp& t, unsigned long degree)
+{
+    auto const m = t.microtoneAtNoteNumber(t.getNoteNumberMiddleC() + degree);
+    return m->getFrequencyValue() * std::pow(2.f, static_cast<float>(m->getMidiRegister()));
+}
+
+bool hasTriad(std::vector<PythagoreanMeans> const& triads, std::array<unsigned long, 3> const& e)
+{
+    for (auto t : triads) {
+        if (std::array<unsigned long, 3>{t.getRoot(), t.getThird(), t.getFifth()} == e) return true;
+    }
+    return false;
+}
+
+std::vector<float> justMajor()
+{
+    return {1.f, 9.f / 8.f, 5.f / 4.f, 4.f / 3.f, 3.f / 2.f, 5.f / 3.f, 15.f / 8.f};
+}
+
+void testAnalyzerKeepsWrappedTriads()
+{
+    // Issue #117. In the just major scale 1 9/8 5/4 4/3 3/2 5/3 15/8 the
+    // loop finds 3/2 - 15/8 - 9/4, whose fifth is 9/8 one octave up, and
+    // stores it with unwrapped degrees (4, 6, 8) so the keyboard draws the
+    // fifth one period up. The NPO-map filter used to drop it because
+    // degree 8 is not a key of the 0..6 map. PREDICTED (3, 2, 0) by the
+    // mirror's loop-level count (npo_map_filter=False); it was (2, 2, 0).
+    auto t = tuningFromFrequencies(justMajor());
+    CHECK_EQ_UL(t.getProcessedArrayCount(), 7UL);
+    CHECK_EQ_UL(t.getProportionalTriads().size(), 3UL);
+    CHECK_EQ_UL(t.getSubcontraryTriads().size(), 2UL);
+    CHECK_EQ_UL(t.getGeometricTriads().size(), 0UL);
+    CHECK_EQ_UL(t.getAllTriads().size(), 5UL);
+    CHECK(hasTriad(t.getProportionalTriads(), {4, 6, 8}));
+    // every reported degree, read through the tuning table the way the
+    // keyboard reads it, sounds the triad's pitches: 3/2, 15/8, 9/4
+    CHECK(std::fabs(keyPitch(t, 4) - 1.5f) < 1e-5f);
+    CHECK(std::fabs(keyPitch(t, 6) - 1.875f) < 1e-5f);
+    CHECK(std::fabs(keyPitch(t, 8) - 2.25f) < 1e-5f);
+    // and every reported triad is a true arithmetic or harmonic mean on
+    // the keys it names
+    for (auto tr : t.getAllTriads()) {
+        auto const a = keyPitch(t, tr.getRoot());
+        auto const b = keyPitch(t, tr.getThird());
+        auto const c = keyPitch(t, tr.getFifth());
+        CHECK(tr.getRoot() < tr.getThird() && tr.getThird() < tr.getFifth());
+        auto const mean = (tr.getType() == PythagoreanMeans::Type::Proportional)
+                              ? (a + c) / 2.f
+                              : 2.f * a * c / (a + c);
+        CHECK(std::fabs(1200.f * std::log2(mean / b)) < 0.865f);
+    }
+}
+
+void testAnalyzerWrappedTriadsUnderNPOOverride()
+{
+    // With an NPO override the tuning table period is the override count,
+    // not the scale's, and reported degrees are table slots. A wrapped
+    // degree d maps to map[d % npo] plus (d / npo) table periods.
+    //
+    // Override 14 on the 7-note just major doubles every degree: degree d
+    // sits at slot 2d, and one period up is 14 slots. (4, 6, 8) becomes
+    // (8, 12, 16), and key middle C + 16 sounds 9/8 an octave up.
+    {
+        TuningImp t;
+        t.setCanNPOOverride(true);
+        auto ma = MicrotoneArray();
+        for (float f : justMajor()) {
+            ma.addMicrotone(std::make_shared<Microtone>(f, "", Microtone::Space::Linear, 2.f));
+        }
+        t.setMicrotoneArray(ma);
+        t.setNPOOverride(14);
+        t.setNPOOverrideEnable(true);
+        CHECK_EQ_UL(t.getProcessedArrayNPOCount(), 14UL);
+        CHECK_EQ_UL(t.getProportionalTriads().size(), 3UL);
+        CHECK_EQ_UL(t.getSubcontraryTriads().size(), 2UL);
+        CHECK(hasTriad(t.getProportionalTriads(), {8, 12, 16}));
+        CHECK(std::fabs(keyPitch(t, 16) - 2.25f) < 1e-5f);
+        for (auto tr : t.getAllTriads()) {
+            auto const a = keyPitch(t, tr.getRoot());
+            auto const b = keyPitch(t, tr.getThird());
+            auto const c = keyPitch(t, tr.getFifth());
+            CHECK(tr.getRoot() < tr.getThird() && tr.getThird() < tr.getFifth());
+            auto const mean = (tr.getType() == PythagoreanMeans::Type::Proportional)
+                                  ? (a + c) / 2.f
+                                  : 2.f * a * c / (a + c);
+            CHECK(std::fabs(1200.f * std::log2(mean / b)) < 0.865f);
+        }
+    }
+    // Override 5 keeps degrees 0, 1, 2, 4, 5 at slots 0..4 and drops 3 and
+    // 6, so any triad touching a dropped degree is not on the keyboard and
+    // is still filtered out; (4, 6, 8) goes with degree 6. Every triad that
+    // survives must sound its mean on the keys it names.
+    {
+        TuningImp t;
+        t.setCanNPOOverride(true);
+        auto ma = MicrotoneArray();
+        for (float f : justMajor()) {
+            ma.addMicrotone(std::make_shared<Microtone>(f, "", Microtone::Space::Linear, 2.f));
+        }
+        t.setMicrotoneArray(ma);
+        t.setNPOOverride(5);
+        t.setNPOOverrideEnable(true);
+        CHECK_EQ_UL(t.getProcessedArrayNPOCount(), 5UL);
+        CHECK(!t.getAllTriads().empty());
+        for (auto tr : t.getAllTriads()) {
+            CHECK(tr.getFifth() < 10UL);
+            auto const a = keyPitch(t, tr.getRoot());
+            auto const b = keyPitch(t, tr.getThird());
+            auto const c = keyPitch(t, tr.getFifth());
+            CHECK(tr.getRoot() < tr.getThird() && tr.getThird() < tr.getFifth());
+            auto const mean = (tr.getType() == PythagoreanMeans::Type::Proportional)
+                                  ? (a + c) / 2.f
+                                  : 2.f * a * c / (a + c);
+            CHECK(std::fabs(1200.f * std::log2(mean / b)) < 0.865f);
+        }
+    }
+}
+
 void testBrunZigzag()
 {
     // Level -> cardinality for the fifth-like generator: the scale-tree
@@ -445,6 +577,8 @@ int main()
     testAnalyzerGeometric6ET();
     testAnalyzerClearsBelowThreeNotes();
     testAnalyzerToleranceIsRegisterIndependent();
+    testAnalyzerKeepsWrappedTriads();
+    testAnalyzerWrappedTriadsUnderNPOOverride();
     testBrunZigzag();
     testBrunMosConstruction();
 
