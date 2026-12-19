@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_tritriadic test_tuningimp_scala
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_tritriadic test_brun test_tuningimp_scala
 RESEARCH_CLI = research_cli
 
 CORE_SRCS = \
@@ -61,6 +61,10 @@ build/ScalaTuningImp_verbatim.cpp: $(SRC)/ScalaTuningImp.cpp
 	cmp $< $@
 
 test_tuning: test_tuning.cpp $(CORE_SRCS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+# Brun (MOS) regressions: bug-hunt issues #116, #121, #122, #129.
+test_brun: test_brun.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 # Out-of-band output stage (JUCE-free Source/TuningOutput.cpp) plus a real
@@ -117,6 +121,7 @@ run: $(TARGETS)
 	./test_recurrence
 	./test_partch
 	./test_tritriadic
+	./test_brun
 	./test_tuningimp_scala
 
 clean:
