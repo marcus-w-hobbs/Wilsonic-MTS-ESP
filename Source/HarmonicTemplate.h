@@ -46,6 +46,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 
@@ -100,8 +101,8 @@ struct Choice
 {
     bool found = false;
     Keyboard keyboard;
-    size_t listed = 0;              ///< keyboards that obey the rule
-    size_t fitting = 0;             ///< of those, fitting the surface
+    std::size_t listed = 0;              ///< keyboards that obey the rule
+    std::size_t fitting = 0;             ///< of those, fitting the surface
 };
 
 Ratio reduceOctave (Ratio r);
