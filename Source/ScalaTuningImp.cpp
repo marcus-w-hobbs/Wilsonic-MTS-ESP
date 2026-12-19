@@ -144,7 +144,7 @@ shared_ptr<ScalaTuningImp> ScalaTuningImp::createScalaTuningFromSclString(String
 ScalaTuningImp::ScalaTuningImp() {
     auto mta = MicrotoneArray(); // default to 12ET
     for(auto i = 0; i < 12; i++) {
-        Microtone_p mt = make_shared<Microtone>(exp2(i/12));
+        Microtone_p mt = make_shared<Microtone>(exp2(i/12.0));
         mta.addMicrotone(mt);
     }
     setMicrotoneArray(mta); // calls update
@@ -162,6 +162,7 @@ ScalaTuningImp::ScalaTuningImp(const ScalaTuningImp& t)
 ,_octaveMiddleC(t._octaveMiddleC)
 ,_octaveMiddleCMin(t._octaveMiddleCMin)
 ,_octaveMiddleCMax(t._octaveMiddleCMax)
+,_canNPOOverride(t._canNPOOverride)
 ,_npoOverride(t._npoOverride)
 ,_npoOverrideMin(t._npoOverrideMin)
 ,_npoOverrideMax(t._npoOverrideMax)
@@ -179,11 +180,15 @@ ScalaTuningImp::ScalaTuningImp(const ScalaTuningImp& t)
 ,_tuningName(t._tuningName)
 ,_tuningDescription(t._tuningDescription)
 ,_tuningUserDescription(t._tuningUserDescription)
+,_scalaContent(t._scalaContent)
+,_scalaFileName(t._scalaFileName)
 ,_canFavorite(t._canFavorite)
 ,_canScala(t._canScala)
+,_scalaFile(t._scalaFile)
 ,_microtoneArray(t._microtoneArray)
 ,_processedArray(t._processedArray)
 ,_microtoneNN(t._microtoneNN)
+,_postProcessBlock(t._postProcessBlock)
 ,_completionBlock(t._completionBlock)
 ,_tuningTable(t._tuningTable)
 {
@@ -307,7 +312,7 @@ void ScalaTuningImp::setNPOOverride(int npoOverride) {
 }
 
 int ScalaTuningImp::getNPOOverrideMin() {
-    return _npoOverride;
+    return Tuning::npoOverrideMin;
 }
 
 int ScalaTuningImp::getNPOOverrideMax() {
@@ -357,6 +362,11 @@ float ScalaTuningImp::getRepeatingInterval() {
 
 void ScalaTuningImp::setRepeatingInterval(float ri) {
     _repeatingInterval = ri;
+    // #120: the file's period is the period the table repeats at, so _octave
+    // follows it. A period of 1 or a non-finite or out-of-range value leaves _octave alone.
+    if(std::isfinite(ri) && ri > _octaveMin && ri <= _octaveMax && WilsonicMath::floatsAreNotEqual(_octave, ri)) {
+        setOctave(ri);
+    }
 }
 
 bool ScalaTuningImp::getOctaveReduce() {
@@ -503,7 +513,7 @@ ScalaFile ScalaTuningImp::tuningAsScala() {
 }
 
 String ScalaTuningImp::defaultScalaName() {
-    return String(_scalaFile.fileName);
+    return String(_scalaFileName);
 }
 
 String ScalaTuningImp::scalaComments() {

@@ -20,7 +20,7 @@ TuningImp::TuningImp() {
     // default to 12ET
     auto mta = MicrotoneArray();
     for(auto i = 0; i < 12; i++) {
-        Microtone_p mt = make_shared<Microtone>(exp2(i/12));
+        Microtone_p mt = make_shared<Microtone>(exp2(i/12.0));
         mta.addMicrotone(mt);
     }
 
@@ -187,7 +187,7 @@ void TuningImp::setNPOOverride(int npoOverride) {
 }
 
 int TuningImp::getNPOOverrideMin() {
-    return _npoOverride;
+    return Tuning::npoOverrideMin;
 }
 
 int TuningImp::getNPOOverrideMax() {
@@ -373,10 +373,13 @@ ScalaFile TuningImp::tuningAsScala() {
     auto deep_copy = MicrotoneArray(_processedArray);
     auto const pac = deep_copy.count();
     auto scalaFile = ScalaFile();
+    if (pac == 0) {
+        return scalaFile;
+    }
 
     // layout kbm file: note reference frequency is scaled by normalizing factor f0
-    auto kbm = scalaFile.kbm;
-    kbm.reference_frequency = getFrequencyMiddleC();
+    auto& kbm = scalaFile.kbm;
+    kbm.reference_frequency = getFrequencyMiddleC() * powf(_octave, _octaveMiddleC);
     kbm.map_size = static_cast<int>(pac);
     kbm.first_note = 0;
     kbm.last_note = WilsonicProcessorConstants::numMidiNotes - 1;
@@ -388,7 +391,7 @@ ScalaFile TuningImp::tuningAsScala() {
     }
 
     // layout scl file
-    auto scl = scalaFile.scl;
+    auto& scl = scalaFile.scl;
     scl.add_description(getTuningDescription());
 
     // the scl has a 1/1: normalize each degree by the first of ours
@@ -433,7 +436,7 @@ String TuningImp::scalaComments() {
         auto mt = _processedArray.microtoneAtIndex(i);
         auto mt_f = mt->getFrequencyValue();
         auto mt_desc = mt->getShortDescriptionText();
-        retVal += "! " + String(i) + ": " + String(mt_f) + " # " + String(mt_desc);
+        retVal += "! " + String(i) + ": " + String(mt_f) + " # " + String(mt_desc) + "\n";
     }
     retVal += "! Created with Wilsonic MTS-ESP by Marcus Hobbs\n";
 

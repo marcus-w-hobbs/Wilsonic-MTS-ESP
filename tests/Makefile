@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_tritriadic test_brun test_microtone
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_tritriadic test_brun test_microtone test_tuningimp_scala
 RESEARCH_CLI = research_cli
 # On its own line so that other branches appending to TARGETS do not conflict.
 TARGETS += test_harmonic_template
@@ -20,6 +20,7 @@ CORE_SRCS = \
 	build/Microtone_verbatim.cpp \
 	build/BrunTuning_verbatim.cpp \
 	build/BrunGral_verbatim.cpp \
+	build/ScalaTuningImp_verbatim.cpp \
 	$(SRC)/Fraction.cpp \
 	$(SRC)/WilsonicMath.cpp \
 	$(SRC)/MicrotoneArray.cpp \
@@ -60,6 +61,13 @@ build/BrunGral_verbatim.cpp: $(SRC)/Brun+Gral.cpp
 	cp $< $@
 	cmp $< $@
 
+# ScalaTuningImp.cpp quote-includes "WilsonicProcessor.h" for its fallback
+# paint(); the verbatim copy picks up the stub in this directory instead.
+build/ScalaTuningImp_verbatim.cpp: $(SRC)/ScalaTuningImp.cpp
+	mkdir -p build
+	cp $< $@
+	cmp $< $@
+
 test_tuning: test_tuning.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
@@ -80,6 +88,12 @@ test_outofband: test_outofband.cpp $(SRC)/TuningOutput.cpp $(CORE_SRCS)
 # land on Wilsonic's tuning table for all 128 keys.
 test_ascl: test_ascl.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
+
+# TuningImp / ScalaTuningImp basics: regressions from the base-class bug hunt.
+# -DNDEBUG as for test_recurrence: an empty tuning trips an unrelated jassert
+# in MicrotoneArray::npoOverride(0), so test the shipped release behaviour.
+test_tuningimp_scala: test_tuningimp_scala.cpp $(CORE_SRCS)
+	$(CXX) $(CXXFLAGS) -DNDEBUG $^ -o $@
 
 # RecurrenceRelation.cpp quote-includes "WilsonicProcessor.h" for paint();
 # the verbatim copy in build/ picks up the stub in this directory instead.
@@ -121,6 +135,7 @@ run: $(TARGETS)
 	./test_tritriadic
 	./test_brun
 	./test_microtone
+	./test_tuningimp_scala
 
 clean:
 	rm -rf $(TARGETS) $(RESEARCH_CLI) build
