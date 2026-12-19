@@ -11,6 +11,11 @@ checks, per scale:
 3. the analyzer counts reported by the real C++ equal the mirror's
    plugin-exact counts when fed the C++'s own reported scale.
 
+The mirror's default is the current analyzer: cents tolerance (PR #61)
+and wrapped triads kept (PR #150, issue #117). First run 2026-07-21 with
+0 mismatches against the analyzer of that time (linear tolerance,
+wrap-drop); rerun 2026-12-18.
+
 Any failure exits nonzero. Run from experiments/triads/:
     python3.12 crossval002.py
 """
@@ -21,6 +26,7 @@ import json
 import math
 import struct
 import sys
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -129,8 +135,16 @@ def main() -> None:
                 "max_ulp": max_ulp, "ok": ok,
             })
 
+    summary = {
+        "date": date.today().isoformat(),
+        "cli_source": cpp_bridge.cli_source(),
+        "mirror_analyzer": "cents tolerance (PR #61), wrapped triads kept (PR #150)",
+        "scales": len(hex_rows) + len(mos_rows),
+        "mismatches": failures,
+    }
     out = HERE / "results" / "crossval002.json"
-    out.write_text(json.dumps({"hexanies": hex_rows, "mos": mos_rows}, indent=1),
+    out.write_text(json.dumps({"summary": summary, "hexanies": hex_rows,
+                               "mos": mos_rows}, indent=1),
                    encoding="ascii")
     n_hex = len(hex_rows)
     n_mos = len(mos_rows)
