@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_harmonic_template
 RESEARCH_CLI = research_cli
 
 CORE_SRCS = \
@@ -92,6 +92,12 @@ test_partch: test_partch.cpp build/partch_rows.inc
 $(RESEARCH_CLI): research_cli.cpp $(CORE_SRCS)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
+# Harmonic-template keyboard search (JUCE-free Source/HarmonicTemplate.cpp),
+# checked against the research receipts of KBD-009. -O2 because it lists
+# about 63,000 keyboards across ten scales.
+test_harmonic_template: test_harmonic_template.cpp $(SRC)/HarmonicTemplate.cpp
+	$(CXX) $(CXXFLAGS) -O2 $^ -o $@
+
 run: $(TARGETS)
 	./test_wilsonicmath
 	./test_tuning
@@ -99,6 +105,7 @@ run: $(TARGETS)
 	./test_ascl
 	./test_recurrence
 	./test_partch
+	./test_harmonic_template
 
 clean:
 	rm -rf $(TARGETS) $(RESEARCH_CLI) build
