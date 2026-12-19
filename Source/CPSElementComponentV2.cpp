@@ -202,11 +202,11 @@ bool CPSElementComponentV2::_keyboardIsShowing() {
     return _tuning != nullptr && _tuning->getKeyboardDisplay();
 }
 
-// The renderer paints the keys and stores each one's outline on its note,
-// in the renderer's coordinates.
+// The renderer paints the keys and the tuning remembers each one's outline,
+// in the renderer's coordinates, with the note it plays.
 void CPSElementComponentV2::_keyboardPlay(const MouseEvent& event) {
     auto const pos = event.getEventRelativeTo(_tuningRenderer.get()).position;
-    auto const nn = _tuning->nnForDeviceSpace(pos.toInt());
+    auto const nn = _tuning->keyboardNoteAt(pos.toInt());
     if(nn == _keyboardNoteDown) {
         return;
     }

@@ -51,6 +51,16 @@ EulerGenusComponentV2::EulerGenusComponentV2(WilsonicProcessor& processor)
      EulerGenusModel::getEulerGenus6GenusSpaceParameterID().getParamID(),
      _genusSpaceToggle);
 
+    // harmonic-template keyboard toggle (prototype, issue #108). The page's
+    // master set is drawn as one fixed keyboard and the selected set lights up.
+    _keyboardToggle.setTooltip("Draw this page's master set as a generalized keyboard of hexagons.\nThe selected scale lights up on it. Click a lit key to play it.");
+    _keyboardToggle.setToggleState(egm->uiGetKeyboardDisplay(), dontSendNotification);
+    _keyboardToggle.onClick = [egm, this]() {
+        egm->uiSetKeyboardDisplay(_keyboardToggle.getToggleState());
+        _tuningChangedUpdateUI();
+    };
+    addAndMakeVisible(_keyboardToggle);
+
     // parent and subsets
     _mainElement = make_shared<CPSElementComponentV2>(_processor);
     addAndMakeVisible(*_mainElement);
@@ -149,6 +159,8 @@ void EulerGenusComponentV2::resized()
     auto seedsArea = area.removeFromTop(static_cast<int>(WilsonicAppSkin::seedSliderHeight));
     auto const genusSpaceToggleWidth = 140;
     _genusSpaceToggle.setBounds(seedsArea.removeFromRight(genusSpaceToggleWidth));
+    auto const keyboardToggleWidth = 110;
+    _keyboardToggle.setBounds(seedsArea.removeFromRight(keyboardToggleWidth));
     _seedSliderComponent->setBounds(seedsArea);
 
     // y margin between combo box and seeds
@@ -183,7 +195,6 @@ void EulerGenusComponentV2::_resizedEulerGenus(Rectangle<int> a)
         element->setBounds(offscreen_rect);
         element->setIsSelected(false);
     };
-    move_offscreen(_mainElement);
     for (auto element : _subsets1)
     {
         move_offscreen(element);
@@ -198,6 +209,20 @@ void EulerGenusComponentV2::_resizedEulerGenus(Rectangle<int> a)
     _mainElementBubble.setBounds(bubbleArea);
     _mainElementBubble.setDescription(__eg6BubbleText);
     _subsetsBubble.setBounds(offscreen_rect); // hide this bubble
+
+    // with the keyboard on, the whole genus is one keyboard above its six sets
+    if (egm->uiGetKeyboardDisplay())
+    {
+        auto const keyboardArea = area.removeFromTop(static_cast<int>(0.68f * area.getHeight()));
+        _mainElement->setIsSelected(false);
+        _mainElement->setBounds(keyboardArea);
+        _mainElement->setCustomFontScale(WilsonicAppSkin::defaultPitchWheelFontScale);
+        _mainElement->repaint();
+    }
+    else
+    {
+        move_offscreen(_mainElement);
+    }
     auto const numberOfColumns = float(_subsets0.size());
     auto const num_s0 = parent_tuning->getSubsets0().size();
     auto const columnWidth = area.getWidth() / numberOfColumns;
@@ -362,8 +387,21 @@ void EulerGenusComponentV2::_tuningChangedUpdateUI() {
     auto parent_tuning = vm->parentTuning;
     jassert(parent_tuning != nullptr);
 
+    // harmonic-template keyboard: only the page's master set is drawn as keys.
+    // An Euler genus has no note count of its own, so that label is hidden.
+    auto const keyboard = egm->uiGetKeyboardDisplay();
+    _keyboardToggle.setToggleState(keyboard, dontSendNotification);
+    parent_tuning->setKeyboardDisplay(keyboard);
+    for(auto s0_tuning : parent_tuning->getSubsets0()) {
+        s0_tuning->setKeyboardDisplay(false);
+    }
+    for(auto s1_tuning : parent_tuning->getSubsets1()) {
+        s1_tuning->setKeyboardDisplay(false);
+    }
+
     // main element tuning
     _mainElement->setTuning(parent_tuning);
+    _mainElement->setHideNPOLabel(parent_tuning->isEulerGenusTuningType());
 
     // this doesn't make sense for the EulerGenus level, but it makes sense for all others
     _mainElement->setSingleClickCompletionBlock([this,vm]() {singleClickDAWKey(vm->dawBackKey);} ); // main is back for subsets
