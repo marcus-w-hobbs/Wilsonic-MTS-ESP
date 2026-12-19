@@ -42,6 +42,7 @@ CPSElementComponentV2::CPSElementComponentV2(WilsonicProcessor& processor)
 }
 
 CPSElementComponentV2::~CPSElementComponentV2() {
+    _keyboardRelease();
     _processor.getAppTuningModel()->removeActionListener(this);
 }
 
@@ -121,6 +122,7 @@ void CPSElementComponentV2::setHideLabel(bool shouldHide) {
 #pragma mark - Tuning
 
 void CPSElementComponentV2::setTuning(shared_ptr<CPSTuningBase> inputTuning) {
+    _keyboardRelease(); // note numbers belong to the tuning that was showing
     _tuning = inputTuning;
     if(_tuning == nullptr) {
         return;
@@ -177,7 +179,49 @@ void CPSElementComponentV2::mouseEnter(const MouseEvent& event) {
 }
 
 void CPSElementComponentV2::mouseDown(const MouseEvent& event) {
+    if(_keyboardIsShowing() && ! event.mods.isAnyModifierKeyDown()) {
+        _keyboardPlay(event);
+        return;
+    }
     _mouseHelper(event);
+}
+
+void CPSElementComponentV2::mouseDrag(const MouseEvent& event) {
+    if(_keyboardNoteDown >= 0) {
+        _keyboardPlay(event);
+    }
+}
+
+void CPSElementComponentV2::mouseUp(const MouseEvent&) {
+    _keyboardRelease();
+}
+
+#pragma mark - harmonic-template keyboard
+
+bool CPSElementComponentV2::_keyboardIsShowing() {
+    return _tuning != nullptr && _tuning->getKeyboardDisplay();
+}
+
+// The renderer paints the keys and stores each one's outline on its note,
+// in the renderer's coordinates.
+void CPSElementComponentV2::_keyboardPlay(const MouseEvent& event) {
+    auto const pos = event.getEventRelativeTo(_tuningRenderer.get()).position;
+    auto const nn = _tuning->nnForDeviceSpace(pos.toInt());
+    if(nn == _keyboardNoteDown) {
+        return;
+    }
+    _keyboardRelease();
+    if(nn >= 0) {
+        _processor.getKeyboardState()->noteOn(_keyboardMidiChannel, nn, WilsonicProcessorConstants::defaultVelocity);
+        _keyboardNoteDown = nn;
+    }
+}
+
+void CPSElementComponentV2::_keyboardRelease() {
+    if(_keyboardNoteDown >= 0) {
+        _processor.getKeyboardState()->noteOff(_keyboardMidiChannel, _keyboardNoteDown, 0.f);
+        _keyboardNoteDown = -1;
+    }
 }
 
 void CPSElementComponentV2::mouseDoubleClick(const MouseEvent& event) {

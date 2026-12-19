@@ -526,6 +526,17 @@ float CPSModel::uiGetF() {
     return param.load();
 }
 
+void CPSModel::uiSetKeyboardDisplay(bool shouldDisplay) {
+    _keyboardDisplay = shouldDisplay;
+    if(_cps != nullptr) {
+        _cps->setKeyboardDisplay(shouldDisplay);
+    }
+}
+
+bool CPSModel::uiGetKeyboardDisplay() {
+    return _keyboardDisplay;
+}
+
 shared_ptr<Tuning> CPSModel::getTuning() {
     return _cps;
 }

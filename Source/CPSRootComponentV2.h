@@ -48,6 +48,7 @@ public:
 private:
     CriticalSection _lock;
     unique_ptr<DeltaComboBox> _comboBox {nullptr};
+    ToggleButton _keyboardToggle {"Keyboard"}; // harmonic-template keyboard in place of the lattice figure
     unique_ptr<SeedSliderComponent> _seedSliderComponent;
     unique_ptr<WilsonicPitchWheelComponent> _pitchWheel {nullptr};
     unique_ptr<CPSElementComponentV2> _mainElement {nullptr};

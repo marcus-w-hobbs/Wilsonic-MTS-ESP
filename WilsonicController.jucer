@@ -28,6 +28,10 @@
                 file="Source/TuningOutput.h"/>
           <FILE id="oOb21k" name="TuningOutput.cpp" compile="1" resource="0"
                 file="Source/TuningOutput.cpp"/>
+          <FILE id="hTk7Wh" name="HarmonicTemplate.h" compile="0" resource="0"
+                file="Source/HarmonicTemplate.h"/>
+          <FILE id="hTk7Wc" name="HarmonicTemplate.cpp" compile="1" resource="0"
+                file="Source/HarmonicTemplate.cpp"/>
           <FILE id="Rhhwns" name="Tuning.h" compile="0" resource="0" file="Source/Tuning.h"/>
           <FILE id="Pl2Dyl" name="TuningImp.h" compile="0" resource="0" file="Source/TuningImp.h"/>
           <FILE id="hBCfIR" name="TuningImp.cpp" compile="1" resource="0" file="Source/TuningImp.cpp"/>
@@ -284,6 +288,8 @@
                 file="Source/CPSTuningBase.cpp"/>
           <FILE id="owmAWi" name="CPSTuningBase+paint.cpp" compile="1" resource="0"
                 file="Source/CPSTuningBase+paint.cpp"/>
+          <FILE id="hTk7Wk" name="CPSTuningBase+keyboard.cpp" compile="1" resource="0"
+                file="Source/CPSTuningBase+keyboard.cpp"/>
           <FILE id="jQEaMT" name="Seed1.h" compile="0" resource="0" file="Source/Seed1.h"/>
           <FILE id="LK4HGl" name="Seed1.cpp" compile="1" resource="0" file="Source/Seed1.cpp"/>
           <FILE id="uHZJYd" name="Seed2.h" compile="0" resource="0" file="Source/Seed2.h"/>

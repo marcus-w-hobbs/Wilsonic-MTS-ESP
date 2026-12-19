@@ -91,6 +91,12 @@ public:
     CPS_Class getTuningType();
     virtual bool isEulerGenusTuningType() = 0;
 
+    // Harmonic-template keyboard (prototype, issue #108). When on, paint()
+    // draws the tuning as hexagonal keys in place of its lattice figure, and
+    // nnForDeviceSpace() finds the key under a point. Not an APVTS parameter.
+    void setKeyboardDisplay(bool shouldDisplay);
+    bool getKeyboardDisplay();
+
 protected:
     CPS_Class _tuningType {CPS_Class::UNDEFINED}; ///< The tuning type.
     vector<Microtone_p> _commonTones {}; ///< The common tones.
@@ -130,6 +136,12 @@ protected:
     void paint(WilsonicProcessor& processor, Graphics& g, Rectangle<int> bounds) override;
 
 private:
+    // harmonic-template keyboard: CPSTuningBase+keyboard.cpp
+    struct KeyboardCache;
+    void _paintKeyboard(WilsonicProcessor& processor, Graphics& g, Rectangle<int> bounds);
+    bool _keyboardDisplay {false};
+    shared_ptr<KeyboardCache> _keyboardCache {nullptr};
+
     // private members
     bool _shouldComputeSubsets {false}; // you MUST default to false or no performance gains
     bool _didAllocateSubsets {false};
