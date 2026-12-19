@@ -10,7 +10,7 @@
 CXX = g++
 SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
-TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_microtone
+TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_tritriadic test_microtone
 RESEARCH_CLI = research_cli
 
 CORE_SRCS = \
@@ -92,6 +92,9 @@ build/partch_rows.inc: $(SRC)/Partch.cpp
 test_partch: test_partch.cpp build/partch_rows.inc
 	$(CXX) $(CXXFLAGS) test_partch.cpp -o $@
 
+test_tritriadic: test_tritriadic.cpp $(SRC)/TritriadicTuning.cpp $(CORE_SRCS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
 # Headless research tool (built on demand, not part of `run`): emits real
 # scale generation + analyzer counts as JSON for experiments/triads/.
 $(RESEARCH_CLI): research_cli.cpp $(CORE_SRCS)
@@ -104,6 +107,7 @@ run: $(TARGETS)
 	./test_ascl
 	./test_recurrence
 	./test_partch
+	./test_tritriadic
 	./test_microtone
 
 clean:

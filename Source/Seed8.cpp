@@ -410,7 +410,7 @@ const string Seed8::getTuningCreationCodegen(string parent_key, vector<string> s
     string retVal = "[this](){ return _create_tuning(CPS_Class::" + tuning_class_name + ", ";
 
     // master set
-    retVal += "{_" + a + ",_" + b + ",_" + c + ",_" + d + ",_" + e + ",_" + f + ",_" + g + "," + h + "}, ";
+    retVal += "{_" + a + ",_" + b + ",_" + c + ",_" + d + ",_" + e + ",_" + f + ",_" + g + ",_" + h + "}, ";
 
     // common tones {}
     retVal += ctstr + ", ";
