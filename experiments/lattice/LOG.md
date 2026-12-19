@@ -7696,3 +7696,111 @@ subsets (KBD-004 arm B, the subset rankings of KBD-005 to KBD-007) is
 answered and is not the plugin's rule. KBD-007's fit on a Lumatone's 280
 keys and its board step are not carried forward.
 
+## 2026-12-19 — KBD-009 pre-registration
+
+Marcus asked on 2026-12-19 for KBD-009 with the scope I proposed and the
+measurement for his open decision D4. PR #109 is merged, and this run is
+on a new branch from main.
+
+**Questions.** (1) Does the harmonic-template method give a keyboard
+for scale designs other than the eikosany? (2) Marcus has a LinnStrument
+128, 16 columns by 8 rows, and he tests hexagons in Wilsonic. Do those
+two surfaces want the same keyboard for a scale, or different ones (D4)?
+(3) The plugin cannot run a solver. Can a fast constructive mapper find
+the keyboard the complete list says is best (B3)?
+
+**Scales.** Ten, in the order of designs he gave. CPS: the hexany
+1·3·5·7, the dekany 1·3·5·7·9 (2 of 5), and the three eikosanies of
+KBD-002. Euler Genus: 1·3·5·7·9·11, 32 tones. Diamonds: 1·3·5·7 (13
+tones) and 1·3·5·7·9·11 (29 tones). Partch's 43 tones. Tritriadic with
+mediant 5/4 and dominant 3/2 (7 tones). Each is octave-reduced, put on
+its lowest tone, and given 2/1.
+
+**Rule for a keyboard.** As he decided: 3/2 and 2/1 form a basis and
+every tone is within 13¢ of a pitch grid, and the smallest footprint
+breaks ties. The grid bounds are those of gral `5b77ee5`. The complete
+list is KBD-005's enumerator inside the 12-key cap, with increasing
+pitch, the exact grid test of KBD-008 and no violation over two
+octaves.
+
+**Rectangular surface.** A template fits if its one-octave box,
+counting the 2/1 key, is at most 16 wide and 8 tall. Among those the
+best has the smallest gral objective (width + 1.01 height + 10⁻⁴ times
+the summed key distances). For that keyboard I also count how many
+complete octaves of the scale sit on the 16 × 8 pads.
+
+**Hexagonal surface.** I read `TuningImp::transformGral2Hex` in the
+plugin source. A Gral point (x, y) goes to column x + y, and its row
+moves half a hexagon down for x and half up for y, so the six
+neighbours are (1,0), (0,1), (1,−1) and their opposites. That is the
+adjacency KBD-006 called `hex_a` and KBD-007 used for the Lumatone.
+Wilsonic rotates and shears its Gral view, so a box has no fixed
+meaning there. The hexagonal footprint is the largest hexagon distance
+between two tones of the scale, then the summed hexagon distances. That
+choice is mine and the answer to D4 depends on it.
+
+**D4.** For each scale: are the best rectangular keyboard and the best
+hexagonal keyboard the same template, counting an exchange of x and y
+as the same; does the best rectangular keyboard reach the smallest
+hexagon diameter; where does each rank on the other surface's measure;
+does the best hexagonal keyboard fit 16 × 8.
+
+**Fast mapper.** Choose integer keys for 2/1 and 3/2 with determinant
+±1. That fixes a grid on which the octave and the fifth are pure. Then
+each other harmonic goes on a key whose grid pitch is within 13¢ of it:
+rule `pitch` takes the nearest in pitch, rule `key` the nearest to the
+origin. Rule `float` takes every key within 26¢ and tests every
+combination, so the grid may move. Every template made is tested the
+same way as the list. I compare each rule's best keyboard with the
+list's on both surfaces, and I report its time beside the enumerator's.
+
+**Voiding check.** (C8) for the three eikosanies the list's SHA-256
+equals the one in `results/kbd005.json`.
+
+**What I have seen.** I ran the code on four scales that are not in
+this run: the hexany and the diamond of 1·3·5·13, a tritriadic with
+mediant 7/6, and the eikosany 1·3·5·13·17·19. The enumerator took 5 s,
+3 s, 0.6 s and 64 s. Rules `pitch` and `key` made 38 to 54 templates
+and missed the list's best keyboard on all three small scales. That is
+why I added rule `float` before registering. It also missed on the
+three small scales (its best box was 1.6 to 2.2 times the list's), and
+it found the list's best box on the eikosany in 173 s, which is slower
+than the enumerator. On the three small scales the best rectangular and
+best hexagonal keyboards were different templates, and the rectangular
+one had the smallest hexagon diameter each time. I have seen nothing
+for the ten registered scales under this rule, apart from the eikosany
+lists of KBD-005 and the keyboards in them.
+
+**Predictions.**
+
+- P-K43: every one of the ten scales has at least one keyboard in its
+  list.
+- P-K44: the best rectangular keyboard holds at least two complete
+  octaves on 16 × 8 for every scale with 20 tones or fewer, and at most
+  one for the three scales with 29 tones or more.
+- P-K45: the best rectangular and best hexagonal keyboards are the same
+  keyboard on at most three of the ten scales.
+- P-K46: the best rectangular keyboard has the smallest hexagon
+  diameter on at least seven of the ten.
+- P-K47: rules `pitch` and `key` each match the list's best rectangular
+  keyboard on at most two of the ten scales.
+- P-K48: rule `float` matches the list's best rectangular keyboard on
+  all three eikosanies and on fewer than half of the other seven.
+- P-K49: the enumerator takes under 10 s on every scale with 13 tones
+  or fewer.
+
+**Output for looking.** A page under `docs/` that draws each scale's
+best keyboard on 16 × 8 pads and on hexagons.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** One scale or a few per design, with seeds
+I chose, so "works for a design" means it worked on these. Partch's
+ratios are typed from the standard list and checked for count and
+symmetry, since the plugin source does not hold them as text. The
+12-key cap and 13¢ are fixed. Times are Python on this machine and say
+little about C++. The hexagonal measure is one of several reasonable
+ones. Equal Temperament, Recurrence Relation, Moments of Symmetry,
+CoPrime Grid, Persian 17 and irrational Scala files are outside the
+method and are not run. Nothing played.
+
