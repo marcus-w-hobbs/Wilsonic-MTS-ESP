@@ -2,12 +2,8 @@
  "summary": {
   "date": "2026-12-18",
   "cli_source": {
-   "commit": "3d878899e380f3ddc2df7416bb6ab660837e7fa4",
-   "modified_vs_commit": [
-    "Source/ScalaTuningImp.cpp",
-    "Source/TuningImp.cpp",
-    "tests/test_tuning.cpp"
-   ]
+   "commit": "799abedfee4ed5e2c09cc939ac1e2f42cc62e882",
+   "modified_vs_commit": []
   },
   "mirror_analyzer": "cents tolerance (PR #61), wrapped triads kept (PR #150)",
   "scales": 85,

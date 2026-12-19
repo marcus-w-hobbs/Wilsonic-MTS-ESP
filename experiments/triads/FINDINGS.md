@@ -25,9 +25,9 @@ instead of 91, and the 12-note Pythagorean MOS 7 instead of 6. The tolerance
 change on its own moved one scale in this corpus, the 29-note Pythagorean
 MOS (g = 0.5849625 at level 7), whose P went from 1 to 2, and it moved no
 hexany. The rule that a hexany reports G > 0 only when its seeds have a
-duplicated product still holds. These receipts are provisional until #150
-merges, because the CLI was built from the unmerged branch, and I will
-rerun them on main then. Scorer v1.1.0 is untouched, and the exact scorer
+duplicated product still holds. I first made these receipts from the unmerged
+branch, and after #150 merged (35f756d) I reran them against main and the
+counts came out the same. Scorer v1.1.0 is untouched, and the exact scorer
 never used the mirror's filter. Artifacts: results/crossval001.json,
 results/crossval002.json, results/crossval003.json.
 

@@ -911,13 +911,13 @@ ET scales from G = 142 to 172 (5-ET 4 → 8, 7-ET 3 → 5, 12-ET 10 → 12, 19-E
 3 of 70 hexanies, as before. The duplicated-product rule for hexany G
 still holds, and now both 1-3-5-15 and 3-5-9-15 report G = 2.
 
-**Provisional.** The three results files were made with Source/ and tests/
-checked out from origin/plugin/wrapped-triads (b58ce5e) over main
-(3d87889) without committing them, so their `cli_source` reads 3d87889 with
-Source/ScalaTuningImp.cpp, Source/TuningImp.cpp and tests/test_tuning.cpp
-modified. They should be regenerated on main once #150 merges, so the
-receipts carry the merged commit. Until then this branch's crossval scripts
-fail against main's analyzer, which still drops wrapped triads.
+**Rerun on merged main.** I first made the three results files with
+Source/ and tests/ checked out from origin/plugin/wrapped-triads (b58ce5e)
+over main (3d87889) without committing them. #150 merged the same day as
+35f756d, so I merged main into this branch and ran the three scripts again.
+Every count came out the same, and the only lines that moved were the
+`cli_source` stamps in crossval002.json and crossval003.json, which now
+name a clean commit with no modified files.
 
 **Not changed:** scorer.py and its pin, the melodic scorer, every other
 result file. No gate: this records the plugin's behaviour and emits no
