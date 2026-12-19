@@ -205,6 +205,12 @@ void testScaleBuilding()
     CHECK (makeScale (eulerGenus ({ 1, 3, 5, 7, 9, 11 })).points.size() == 33);
     CHECK (makeScale (tritriadic()).points.size() == 8);
 
+    // ratios whose cross products pass 64 bits still sort exactly
+    const Scale big = makeScale ({ { 3037000507LL, 3037000493LL }, { 3037000493LL, 3037000479LL },
+                                   { 1, 1 } });
+    CHECK (big.valid && big.points.size() == 4);
+    CHECK (big.points[1].num == 3037000507LL && big.points[2].num == 3037000493LL);
+
     CHECK (! makeScale ({}).valid);
     CHECK (! makeScale ({ { 0, 1 } }).valid);
     CHECK (! makeScale ({ { 3, -2 } }).valid);

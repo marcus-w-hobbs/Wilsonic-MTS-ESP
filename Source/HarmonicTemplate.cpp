@@ -39,14 +39,27 @@ Ratio normalised (long long n, long long d)
     return g > 0 ? Ratio { n / g, d / g } : Ratio { n, d };
 }
 
+// a * b as a 128-bit number (high, low), for positive operands. Standard C++
+// has no 128-bit integer, and the comparison of two ratios must be exact.
+std::pair<std::uint64_t, std::uint64_t> wideProduct (long long a, long long b)
+{
+    const std::uint64_t x = static_cast<std::uint64_t> (a), y = static_cast<std::uint64_t> (b);
+    const std::uint64_t xl = x & 0xffffffffULL, xh = x >> 32;
+    const std::uint64_t yl = y & 0xffffffffULL, yh = y >> 32;
+    const std::uint64_t ll = xl * yl, lh = xl * yh, hl = xh * yl, hh = xh * yh;
+    const std::uint64_t mid = (ll >> 32) + (lh & 0xffffffffULL) + (hl & 0xffffffffULL);
+    return { hh + (lh >> 32) + (hl >> 32) + (mid >> 32),
+             (mid << 32) | (ll & 0xffffffffULL) };
+}
+
 bool lessThan (Ratio a, Ratio b)
 {
-    return static_cast<__int128> (a.num) * b.den < static_cast<__int128> (b.num) * a.den;
+    return wideProduct (a.num, b.den) < wideProduct (b.num, a.den);
 }
 
 bool equal (Ratio a, Ratio b)
 {
-    return static_cast<__int128> (a.num) * b.den == static_cast<__int128> (b.num) * a.den;
+    return wideProduct (a.num, b.den) == wideProduct (b.num, a.den);
 }
 
 Ratio times (Ratio a, Ratio b)
