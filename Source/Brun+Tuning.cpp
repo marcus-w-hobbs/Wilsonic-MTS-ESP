@@ -117,7 +117,10 @@ void Brun::_brunUpdate() {
     _murchana = _murchana % microtoneArray.count();
     
     // now calculate brun scale at max level
+    // auto murchana writes _murchana for the max level here; keep the value for _level
+    auto const murchanaAtLevel = _murchana;
     auto microtoneArrayAll = _microtoneArrayBrun(Brun::absoluteMaxLevel, _generator, _murchana); // _murchana mod is <= than at _level
+    _murchana = murchanaAtLevel;
     
     // create empty level arrays
     for (auto l = Brun::absoluteMinLevel; l <= Brun::absoluteMaxLevel; l++) {

@@ -135,7 +135,9 @@ MicrotoneArray Brun::__harmonicLimitCartesian {};
  * @return The harmonic limit Cartesian.
  */
 MicrotoneArray Brun::getHarmonicLimitCartesian(float period) {
-    if ( __harmonicLimitCartesian.count() == 0 ) {
+    static float cachedPeriod = 0.f;
+    if (__harmonicLimitCartesian.count() == 0 || WilsonicMath::floatsAreNotEqual(cachedPeriod, period)) {
+        cachedPeriod = period;
         __harmonicLimitCartesian = MicrotoneArray::microtoneArrayHarmonicLimit(12, period);
     }
 
@@ -153,7 +155,9 @@ MicrotoneArray Brun::__harmonicLimitHorogram {};
  * @return The harmonic limit Horogram.
  */
 MicrotoneArray Brun::getHarmonicLimitHorogram(float period) {
-    if (__harmonicLimitHorogram.count() == 0) {
+    static float cachedPeriod = 0.f;
+    if (__harmonicLimitHorogram.count() == 0 || WilsonicMath::floatsAreNotEqual(cachedPeriod, period)) {
+        cachedPeriod = period;
         __harmonicLimitHorogram = MicrotoneArray::microtoneArrayHarmonicLimit (12, period);
     }
 
@@ -171,7 +175,9 @@ MicrotoneArray Brun::__harmonicLimitHorogramInverse {};
  * @return The harmonic limit Horogram Inverse.
  */
 MicrotoneArray Brun::getHarmonicLimitHorogramInverse(float period) {
-    if (__harmonicLimitHorogramInverse.count() == 0) {
+    static float cachedPeriod = 0.f;
+    if (__harmonicLimitHorogramInverse.count() == 0 || WilsonicMath::floatsAreNotEqual(cachedPeriod, period)) {
+        cachedPeriod = period;
         __harmonicLimitHorogramInverse = MicrotoneArray::microtoneArrayHarmonicLimit (12, period);
     }
 
@@ -378,7 +384,7 @@ void Brun::setMaxLevel(unsigned long newMaxLevel) {
     if (ml != _maxLevel) {
         _maxLevel = ml;
         _level = min(_level, _maxLevel);
-        _levelGral = _validLevelGral(_level);
+        _levelGral = _validLevelGral(_levelGral);
         _brunUpdate();
     }
 }
@@ -542,11 +548,15 @@ void Brun::setGeneratorWithFrequency(float frequency) {
 float Brun::getGeneratorWithCents() {
     // _tuning.getOctave is actually the period.
     // cents assumes period of 2
-    return 1200.f * _generator * getOctave() / 2.f;
+    return 1200.f * log2f(getOctave()) * _generator;
 }
 
 float Brun::getGeneratorGivenCents(float cents) {
-    auto const maxG = 1200.f * getOctave() / 2.f;
+    auto const maxG = 1200.f * log2f(getOctave());
+    // at the minimum period of 1 the period spans 0 cents, and c / maxG would be 0 / 0
+    if (!(maxG > 0.f)) {
+        return _generator;
+    }
     auto const c = jlimit(0.f, maxG, cents);
     auto const g = c / maxG;
 
@@ -559,7 +569,7 @@ void Brun::setGeneratorWithCents(float cents) {
 
     // _tuning.getOctave is actually the period.
     // cents assumes period of 2, so we divide out octave and multiply by period
-    auto const maxG = 1200.f * getOctave() / 2.f;
+    auto const maxG = 1200.f * log2f(getOctave());
     if (cents >= 0.f && cents < maxG) {
         auto p = cents / maxG;
         if(WilsonicMath::floatsAreNotEqual(p, _generator)) {
