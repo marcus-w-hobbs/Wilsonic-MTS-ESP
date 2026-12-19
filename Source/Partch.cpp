@@ -94,7 +94,7 @@ Partch::Partch() {
     _partch43.addMicrotone(pt(34, 0.f,    7,  4,    4,  3, po43,  false,  true,  false, false,  false, false,   true, false,  false, false,  false, false));
     _partch43.addMicrotone(pt(35, 0.f,   16,  9,    2,  4, po43,   true, false,  false, false,  false, false,  false, false,  false,  true,  false, false));
     _partch43.addMicrotone(pt(36, 0.f,    9,  5,    0,  5, po43,  false, false,  false, false,  false,  true,  false, false,   true, false,  false, false));
-    _partch43.addMicrotone(pt(37, 0.f,   20, 11,   -2,  6, po43,  false, false,  false, false,  false, false,  false, false,  false, false,  false,  true));
+    _partch43.addMicrotone(pt(37, 0.f,   20, 11,   -2,  6, po43,  false, false,  false, false,   true, false,  false, false,  false, false,  false,  true));
     _partch43.addMicrotone(pt(38, 0.f,   11,  6,    5,  3, po43,  false, false,  false,  true,  false, false,  false, false,  false, false,   true, false));
     _partch43.addMicrotone(pt(39, 0.f,   15,  8,    3,  4, po43,  false, false,  false, false,  false, false,  false, false,  false, false,  false, false));
     _partch43.addMicrotone(pt(40, 0.f,   40, 21,    1,  5, po43,  false, false,  false, false,  false, false,  false, false,  false, false,  false, false));

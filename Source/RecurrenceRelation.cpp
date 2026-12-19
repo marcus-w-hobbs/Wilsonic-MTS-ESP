@@ -684,7 +684,7 @@ void RecurrenceRelation::_updateRecurrenceRelation()
             _log += to_string(f);
             if (_sumType == SumType::Harmonic)
             {
-                _log += " (1/phi for Fibonacci)";
+                _log += " (phi for Fibonacci)";
             }
             _log += "\n!  Generator = ";
             _log += to_string(p);

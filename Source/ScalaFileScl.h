@@ -20,7 +20,6 @@ public:
     ScalaFileScl();
     ScalaFileScl(std::ifstream& input_file);
     ScalaFileScl(String input);
-    ScalaFileScl(const ScalaFileScl &s2);
     ~ScalaFileScl();
     /*
     ScalaFileScl& operator=(const ScalaFileScl& other); // Copy assignment operator
@@ -45,6 +44,9 @@ public:
 
     // return the degree at index i.  0 = 1.
     ScalaFileDegree get_degree (size_t i);
+
+    // set the description of the degree at index i in place
+    void set_degree_desc (size_t i, string d);
 
     // get the frequency at index i
     double get_ratio (size_t i);
