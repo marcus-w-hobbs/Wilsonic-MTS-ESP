@@ -151,7 +151,7 @@ String TritriadicTuning::defaultScalaName()
 
 String TritriadicTuning::scalaComments()
 {
-    auto retVal = "! Tritriadic by John Chalmers\n! Mediant: " + to_string (_mediant) + "\n! Dominant: " + to_string (_dominant);
+    auto retVal = "! Tritriadic by John Chalmers\n! Mediant: " + to_string (_mediant) + "\n! Dominant: " + to_string (_dominant) + "\n";
 
     for (auto i = 0UL; i < numTerms; i++)
     {

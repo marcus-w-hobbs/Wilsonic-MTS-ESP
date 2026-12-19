@@ -78,8 +78,8 @@ const int CoPrime::getDisplayMode() {
 }
 
 CoPrimeMicrotone_p CoPrime::getMicrotoneAtXY(unsigned long x, unsigned long y) {
-    jassert(x <= getMaxX());
-    jassert(y <= getMaxY());
+    jassert(x < getMaxX());
+    jassert(y < getMaxY());
     auto cpgmt = _cpgArray[x][y];
     
     return cpgmt;

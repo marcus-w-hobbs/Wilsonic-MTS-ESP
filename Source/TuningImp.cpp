@@ -888,10 +888,18 @@ void TuningImp::_analyzeProportionalTriads() {
     }
     
     // filter/transform by npo override
+    //
+    // Triads keep UNWRAPPED degrees: a third or fifth past the octave has
+    // degree >= npo so the keyboard draws it one period up. The map is keyed
+    // by in-octave degrees 0..npo-1 and its values are tuning table slots,
+    // and one period up is tableNPO slots (the period _update lays the
+    // table out with). Issue #117: looking the unwrapped degree up directly
+    // silently dropped every triad that wraps past the octave.
+    auto const tableNPO = static_cast<unsigned long>(_processedArrayNPO.count());
 
     auto isTriadInNPOOverride = [&](auto& triad) -> bool {
         auto isDegreeInMap = [&](auto const degree) -> bool {
-            auto it = _processedArrayNPOMap.find(static_cast<int>(degree));
+            auto it = _processedArrayNPOMap.find(static_cast<int>(degree % npo));
             return it != _processedArrayNPOMap.end();
         };
         
@@ -900,11 +908,16 @@ void TuningImp::_analyzeProportionalTriads() {
                isDegreeInMap(triad.getFifth());
     };
     
+    auto xfmDegree = [&](unsigned long const degree) -> unsigned long {
+        auto const slot = static_cast<unsigned long>(_processedArrayNPOMap[static_cast<int>(degree % npo)]);
+        return slot + (degree / npo) * tableNPO;
+    };
+
     auto xfmTriad = [&](PythagoreanMeans& triad) -> PythagoreanMeans {
-        auto const root = _processedArrayNPOMap[static_cast<int>(triad.getRoot())];
-        auto const third = _processedArrayNPOMap[static_cast<int>(triad.getThird())];
-        auto const fifth = _processedArrayNPOMap[static_cast<int>(triad.getFifth())];
-        auto retTriad = PythagoreanMeans(static_cast<unsigned long>(root), static_cast<unsigned long>(third), static_cast<unsigned long>(fifth), triad.getType());
+        auto const root = xfmDegree(triad.getRoot());
+        auto const third = xfmDegree(triad.getThird());
+        auto const fifth = xfmDegree(triad.getFifth());
+        auto retTriad = PythagoreanMeans(root, third, fifth, triad.getType());
         
         return retTriad;
     };
