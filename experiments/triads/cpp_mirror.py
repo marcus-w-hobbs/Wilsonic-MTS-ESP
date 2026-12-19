@@ -21,28 +21,33 @@ Mirrored code, with sources:
   (CPSTuningBase.h:100-104). Float multiplication is bitwise commutative,
   so order is irrelevant for k=2 (hexany); for k>=3 associativity makes
   order matter and the mirror replicates the string sort.
-- TuningImp::_analyzeProportionalTriads   (Source/TuningImp.cpp:767-912,
-  search loop 805-866, NPO-map filter 869-911; line numbers as of the
-  geometric-triads change, PR #59) with each of its three deviations from
-  the exact scorer individually toggleable so divergence can be
-  attributed. Proportional (arithmetic mean), subcontrary (harmonic mean)
-  and, since PR #59, geometric (sqrtf of the product) triads are all
-  mirrored and all three counts are cross-validated bit-for-bit against
-  the real compiled analyzer by crossval002.py (P, S) and crossval003.py
-  (P, S, G).
+- TuningImp::_analyzeProportionalTriads   (Source/TuningImp.cpp, search
+  loop and NPO-map transform) as the plugin stands after PR #61 (cents
+  tolerance, merged 2026-10-17) and PR #150 (wrapped triads kept, issue
+  #117), with each of its deviations from the exact scorer individually
+  toggleable so divergence can be attributed. Proportional (arithmetic
+  mean), subcontrary (harmonic mean) and, since PR #59, geometric (sqrtf
+  of the product) triads are all mirrored and all three counts are
+  cross-validated against the real compiled analyzer by crossval002.py
+  (P, S) and crossval003.py (P, S, G).
 """
 
 from __future__ import annotations
 
 import ctypes
+import ctypes.util
 import math
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Optional, Sequence
+from typing import Callable, Optional, Sequence
 
-F32_TOLERANCE = 0.0005  # TuningImp.cpp:802 — double, absolute, linear frequency
+# Before PR #61 the analyzer tested |mean - degree| < 0.0005 (a double,
+# absolute, in linear frequency). Kept for regenerating old receipts only.
+LEGACY_LINEAR_TOLERANCE = 0.0005
+F32_TOLERANCE = LEGACY_LINEAR_TOLERANCE  # old name, kept for old scripts
 MAJOR_2ND = None  # set below: float(9.f/8.f)
 FOURTH = None  # set below: float(4.f/3.f)
+TOLERANCE_CENTS = None  # set below: constexpr float toleranceCents = 0.865f
 
 
 def f32(x: float) -> float:
@@ -50,8 +55,50 @@ def f32(x: float) -> float:
     return ctypes.c_float(x).value
 
 
-MAJOR_2ND = f32(9.0 / 8.0)  # TuningImp.cpp:816
-FOURTH = f32(4.0 / 3.0)  # TuningImp.cpp:817
+MAJOR_2ND = f32(9.0 / 8.0)  # TuningImp.cpp, constexpr float major_2nd
+FOURTH = f32(4.0 / 3.0)  # TuningImp.cpp, constexpr float fourth
+TOLERANCE_CENTS = f32(0.865)  # TuningImp.cpp, PR #61
+
+
+def _load_libm_log2f() -> Optional[Callable[[float], float]]:
+    """The platform's own log2f, the function the compiled analyzer calls."""
+    for name in (ctypes.util.find_library("m"), None):
+        try:
+            fn = ctypes.CDLL(name).log2f
+        except (OSError, AttributeError):
+            continue
+        fn.restype = ctypes.c_float
+        fn.argtypes = [ctypes.c_float]
+        return fn
+    return None
+
+
+_LIBM_LOG2F = _load_libm_log2f()
+
+
+def log2f(x: float) -> float:
+    """Mirror of log2f on a float32 argument.
+
+    Uses the platform libm's log2f through ctypes when it can be loaded,
+    which is the same function tests/research_cli calls on this machine.
+    Otherwise it falls back to math.log2 rounded to binary32, which is the
+    correctly rounded result except in cases far rarer than any count here
+    could notice (tests/test_cpp_mirror.py checks the two agree on a dense
+    sweep of ratios near 1)."""
+    x = f32(x)
+    if _LIBM_LOG2F is not None:
+        return _LIBM_LOG2F(x)
+    return f32(math.log2(x))
+
+
+def within_tolerance_cents(mean: float, degree: float) -> bool:
+    """Mirror of the analyzer's isWithinTolerance lambda (PR #61):
+    fabsf(1200.f * log2f(mean / degree)) < toleranceCents, all float32.
+    mean / degree is rounded to binary32 first, as the C++ divides two
+    floats; the product with 1200.f is rounded again before the compare."""
+    ratio = f32(f32(mean) / f32(degree))
+    cents = f32(f32(1200.0) * log2f(ratio))
+    return abs(cents) < TOLERANCE_CENTS
 
 
 def microtone_octave_reduce_float(f: float, period: float = 2.0) -> float:
@@ -126,16 +173,17 @@ class AnalyzerCounts:
 def analyze_proportional_triads(
     frequencies: Sequence[float],
     octave: float = 2.0,
-    tolerance: float = F32_TOLERANCE,
     interval_filter: bool = True,
-    npo_map_filter: bool = True,
+    npo_map_filter: bool = False,
+    linear_tolerance: Optional[float] = None,
 ) -> AnalyzerCounts:
-    """Mirror of TuningImp::_analyzeProportionalTriads (TuningImp.cpp:767-912
-    after PR #59 added geometric triads; validated against the REAL compiled
-    analyzer by tests/test_tuning on 2026-07-20 for P and S, and by
-    crossval003.py on 2026-10-17 for P, S and G).
+    """Mirror of TuningImp::_analyzeProportionalTriads as of PR #61 (cents
+    tolerance) and PR #150 (wrapped triads kept). Validated against the
+    real compiled analyzer by tests/test_tuning (2026-07-20, P and S),
+    crossval003.py (2026-10-17, P, S and G) and crossval002/003 rerun on
+    2026-12-18 against PR #150's analyzer.
 
-    frequencies: the _processedArray — octave-reduced float frequencies,
+    frequencies: the _processedArray, octave-reduced float frequencies
     sorted ascending (the analyzer assumes sorted input).
 
     Plugin semantics mirrored exactly:
@@ -143,35 +191,51 @@ def analyze_proportional_triads(
       degree past the octave with a single octave factor; k (third)
       strictly between.
     - major = (imf + jmf) / 2; minor = 2*(imf*jmf)/(imf+jmf);
-      geometric = sqrtf(imf * jmf) (TuningImp.cpp:813-815), all float32.
-      The product imf*jmf is rounded to float32 first, then square-rooted.
-      Python's math.sqrt is the correctly rounded binary64 sqrt; rounding
-      that to binary32 gives the same bits as sqrtf of the float32 product
-      (binary64 carries 53 >= 2*24 + 2 significand bits, so this double
-      rounding is innocuous for float32 operands).
+      geometric = sqrtf(imf * jmf), all float32. The product imf*jmf is
+      rounded to float32 first, then square-rooted. Python's math.sqrt is
+      the correctly rounded binary64 sqrt; rounding that to binary32 gives
+      the same bits as sqrtf of the float32 product (binary64 carries
+      53 >= 2*24 + 2 significand bits, so this double rounding is
+      innocuous for float32 operands).
     - interval filter: mean/root strictly between 9/8 and 4/3 (float32);
-      the same window gates all three means (TuningImp.cpp:819-821).
-    - |mean - kmf| < 0.0005 (absolute, linear frequency, double compare).
+      the same window gates all three means.
+    - tolerance (PR #61): fabsf(1200.f * log2f(mean / kmf)) < 0.865f, see
+      within_tolerance_cents. 0.865 cents is the old 0.0005 evaluated at
+      frequency 1, so the bottom of the octave behaves as before and the
+      top loosens to match.
     - dedup by unordered WRAPPED index set {i, k%npo, j%npo}, but the
       stored triad keeps the UNWRAPPED (i, k, j) of its FIRST discovery.
       Each type has its own dedup map (pmt, smt, gmt), so one index set
       can be counted once as P, once as S and once as G.
-    - npo-map filter (TuningImp.cpp:869-911 + MicrotoneArray::npoOverride):
-      the final triad lists keep only triads whose stored UNWRAPPED
-      indices are all < npo — i.e. EVERY octave-wrapping triad the loop's
-      wrap machinery finds is silently dropped. Discovered by executing
-      the real analyzer: it reports (1,2) for the 1-3-5-7 hexany where
-      the loop itself finds (2,2).
+    - NPO-map transform (PR #150): each degree d is looked up as d % npo
+      and shifted by d / npo periods, so with no NPO override every triad
+      the loop finds is reported, including those that wrap the octave.
 
-    interval_filter=False disables the 9/8..4/3 gate; npo_map_filter=False
-    reports the loop-level counts before the wrap-drop. Both toggles exist
-    for divergence attribution; defaults are plugin-exact.
+    Toggles, all off by default so the default is the current plugin:
+    - interval_filter=False disables the 9/8..4/3 gate (attribution only).
+    - npo_map_filter=True reproduces the analyzer before PR #150, whose
+      filter kept only triads with every stored UNWRAPPED index < npo and
+      so silently dropped every triad that wraps the octave (the
+      2026-07-20 finding: it reported (1, 2) for the 1-3-5-7 hexany where
+      the loop finds (2, 2)).
+    - linear_tolerance=LEGACY_LINEAR_TOLERANCE reproduces the analyzer
+      before PR #61: |mean - kmf| < 0.0005, absolute in linear frequency,
+      a double compare of the float32 difference.
+    Both historical settings together reproduce the receipts made from
+    July to October 2026.
     """
     npo = len(frequencies)
     if npo < 3:
         return AnalyzerCounts(0, 0, 0)
     freqs = [f32(f) for f in frequencies]
     octave = f32(octave)
+
+    if linear_tolerance is None:
+        lands = within_tolerance_cents
+    else:
+        def lands(mean: float, degree: float) -> bool:
+            return abs(f32(mean - degree)) < linear_tolerance
+
     pmt: dict[frozenset, tuple[int, int]] = {}
     smt: dict[frozenset, tuple[int, int]] = {}
     gmt: dict[frozenset, tuple[int, int]] = {}
@@ -194,15 +258,15 @@ def analyze_proportional_triads(
                 ki = k % npo
                 kfac = octave if ki < k else f32(1.0)
                 kmf = f32(kfac * freqs[ki])
-                if major_in and abs(f32(major - kmf)) < tolerance:
+                if major_in and lands(major, kmf):
                     key = frozenset({i, ki, ji})
                     if key not in pmt:
                         pmt[key] = (k, j)
-                if minor_in and abs(f32(minor - kmf)) < tolerance:
+                if minor_in and lands(minor, kmf):
                     key = frozenset({i, ki, ji})
                     if key not in smt:
                         smt[key] = (k, j)
-                if geo_in and abs(f32(geo - kmf)) < tolerance:
+                if geo_in and lands(geo, kmf):
                     key = frozenset({i, ki, ji})
                     if key not in gmt:
                         gmt[key] = (k, j)
