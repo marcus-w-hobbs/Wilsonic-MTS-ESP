@@ -16,6 +16,12 @@
 // Nothing here touches the tuning itself or APVTS. The keyboard is found and
 // drawn from paint(), on the message thread, and the search for it runs on a
 // background thread because it can take up to about a second.
+//
+// The keys belong to the tuning that is drawn, and the notes they play belong
+// to the processor's tuning, which on the Euler Genus page can be a subset of
+// what is drawn (or, with Genus Space, its master set). So a key is matched to
+// a note of the processor's tuning by pitch and octave, and a key with no such
+// note is drawn dim and makes no sound.
 
 #include "CPSTuningBase.h"
 #include "HarmonicTemplate.h"
@@ -32,29 +38,49 @@ struct CPSTuningBase::KeyboardCache
     HarmonicTemplate::Choice choice;
     std::vector<long long> pendingKey;  // the scale being searched for
     std::future<Found> pending;
+
+    // the keys as last painted, for keyboardNoteAt()
+    struct Hit {
+        Path path;
+        int nn;
+    };
+    std::vector<Hit> hits;
 };
 
 void CPSTuningBase::setKeyboardDisplay(bool shouldDisplay) {
     const ScopedLock sl(_lock);
     _keyboardDisplay = shouldDisplay;
+    if(! shouldDisplay && _keyboardCache != nullptr) {
+        _keyboardCache->hits.clear();
+    }
 }
 
 bool CPSTuningBase::getKeyboardDisplay() {
     return _keyboardDisplay;
 }
 
+int CPSTuningBase::keyboardNoteAt(Point<int> xy) {
+    const ScopedLock sl(_lock);
+    if(! _keyboardDisplay || _keyboardCache == nullptr) {
+        return -1;
+    }
+    for(auto const& hit : _keyboardCache->hits) {
+        if(hit.path.contains(xy.toFloat())) {
+            return hit.nn;
+        }
+    }
+    return -1;
+}
+
 void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Rectangle<int> bounds) {
     auto& skin = processor.getAppSkin();
     g.fillAll(skin.getBgColor());
     const ScopedLock sl(_lock);
-
-    // every note loses its touch point; the notes drawn below get a new one
-    for(unsigned long nn = 0; nn < WilsonicProcessorConstants::numMidiNotes; nn++) {
-        auto const mt = microtoneAtNoteNumber(nn);
-        if(mt != nullptr) {
-            mt->setTouchPointPath(Path());
-        }
+    if(_keyboardCache == nullptr) {
+        _keyboardCache = make_shared<KeyboardCache>();
     }
+    auto& cache = *_keyboardCache;
+    cache.hits.clear(); // the keys painted below are the only ones that play
 
     auto message = [&](const String& text) {
         g.setColour(Colours::white);
@@ -86,47 +112,105 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
         seeds[s->getShortDescriptionText()[0]] = static_cast<long long>(whole);
     }
 
-    // each note's ratio, from its degree name (the letters of its seeds)
-    struct Note {
-        unsigned long nn;
-        Microtone* mt;
+    // The tones of the keyboard, one per pitch class. Each tone's ratio comes
+    // from its degree name (the letters of its seeds).
+    struct Tone {
         HarmonicTemplate::Ratio ratio;
+        float p01;
+        std::string name;
+        bool selected;
     };
-    std::vector<Note> notes;
-    std::vector<HarmonicTemplate::Ratio> tones;
-    for(unsigned long nn = 0; nn < WilsonicProcessorConstants::numMidiNotes; nn++) {
-        auto const mt = microtoneAtNoteNumber(nn).get();
-        if(mt == nullptr) {
-            continue;
-        }
-        auto name = mt->getDegreeName();
-        name = name.substr(0, name.find('|')); // equal products share a degree
-        long long product = 1;
-        bool known = ! name.empty();
-        for(char c : name) {
-            auto const seed = seeds.find(c);
-            if(seed == seeds.end() || product > (1LL << 40)) {
-                known = false;
-                break;
+    auto sameRatio = [](const HarmonicTemplate::Ratio& a, const HarmonicTemplate::Ratio& b) {
+        return a.num == b.num && a.den == b.den;
+    };
+    // adds the tones of one tuning; false when a note has no ratio we can trust
+    auto gather = [&](CPSTuningBase* tuning, bool selected, std::vector<Tone>& out) {
+        for(unsigned long nn = 0; nn < WilsonicProcessorConstants::numMidiNotes; nn++) {
+            auto const mt = tuning->microtoneAtNoteNumber(nn);
+            if(mt == nullptr) {
+                continue;
             }
-            product *= seed->second;
-        }
-        auto const ratio = HarmonicTemplate::reduceOctave({product, 1});
-        if(known) { // the letters must give the pitch the tuning has
+            auto name = mt->getDegreeName();
+            name = name.substr(0, name.find('|')); // equal products share a degree
+            long long product = 1;
+            bool known = ! name.empty();
+            for(char c : name) {
+                auto const seed = seeds.find(c);
+                if(seed == seeds.end() || product > (1LL << 40)) {
+                    known = false;
+                    break;
+                }
+                product *= seed->second;
+            }
+            if(! known) {
+                return false;
+            }
+            auto const ratio = HarmonicTemplate::reduceOctave({product, 1});
             auto const p = std::log2(static_cast<double>(ratio.num) / static_cast<double>(ratio.den));
             auto d = std::fabs(p - static_cast<double>(mt->getPitchValue01()));
             d = jmin(d, 1.0 - d);
-            known = d < 0.001;
+            if(d >= 0.001) { // the letters must give the pitch the tuning has
+                return false;
+            }
+            bool isNew = true;
+            for(auto& t : out) {
+                if(sameRatio(t.ratio, ratio)) {
+                    t.selected = t.selected || selected;
+                    isNew = false;
+                    break;
+                }
+            }
+            if(isNew) {
+                out.push_back({ratio, static_cast<float>(p), name, selected});
+            }
         }
-        if(! known) {
+        return true;
+    };
+
+    // which of this tuning's subsets is selected, if one is
+    CPSTuningBase* selectedSubset = nullptr;
+    if(! _isSelected) {
+        for(auto const& s : _subsets0) {
+            if(s != nullptr && s->getIsSelected()) selectedSubset = s.get();
+        }
+        for(auto const& s : _subsets1) {
+            if(s != nullptr && s->getIsSelected()) selectedSubset = s.get();
+        }
+    }
+
+    std::vector<Tone> toneList;
+    if(isEulerGenusTuningType()) {
+        // an Euler genus has no notes of its own: it is all of its CPS together
+        for(auto const& s : _subsets0) {
+            if(s == nullptr || ! gather(s.get(), s.get() == selectedSubset, toneList)) {
+                message("Can't draw the keyboard for this tuning.");
+                return;
+            }
+        }
+    } else {
+        if(! gather(this, selectedSubset == nullptr, toneList)) {
             message("Can't draw the keyboard for this tuning.");
             return;
         }
-        notes.push_back({nn, mt, ratio});
-        tones.push_back(ratio);
+        std::vector<Tone> subsetTones;
+        if(selectedSubset != nullptr && gather(selectedSubset, true, subsetTones) && ! subsetTones.empty()) {
+            for(auto& t : toneList) {
+                for(auto const& st : subsetTones) {
+                    t.selected = t.selected || sameRatio(t.ratio, st.ratio);
+                }
+            }
+        } else {
+            for(auto& t : toneList) {
+                t.selected = true;
+            }
+        }
     }
-    if(notes.empty()) {
+    if(toneList.empty()) {
         return;
+    }
+    std::vector<HarmonicTemplate::Ratio> tones;
+    for(auto const& t : toneList) {
+        tones.push_back(t.ratio);
     }
 
     // the keyboard for this scale: cached, or being searched for
@@ -140,10 +224,6 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
         key.push_back(s.low.num);
         key.push_back(s.low.den);
     }
-    if(_keyboardCache == nullptr) {
-        _keyboardCache = make_shared<KeyboardCache>();
-    }
-    auto& cache = *_keyboardCache;
     if(cache.pending.valid()
        && cache.pending.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
         auto found = cache.pending.get();
@@ -171,33 +251,39 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
     auto const& scale = cache.scale;
     auto const& keyboard = cache.choice.keyboard;
 
-    // which tones the processor's tuning has (a subset lights up, the rest dim)
+    // the note of the processor's tuning each key plays: same pitch, same octave
+    constexpr int lowRegister = -1, highRegister = 1; // at most three octaves around middle C
+    std::map<std::pair<size_t, int>, int> appNotes;
     auto const appTuning = processor.getAppTuningModel()->getTuning();
-    auto const isAppTuning = appTuning.get() == this;
-    auto ppa = appTuning->getProcessedArray();
-    auto inAppTuning = [&](float p01) {
-        if(isAppTuning) {
-            return true;
-        }
-        for(unsigned long i = 0; i < ppa.count(); i++) {
-            auto d = std::fabs(p01 - ppa.microtoneAtIndex(i)->getPitchValue01());
-            d = jmin(d, 1.f - d);
-            if(d <= 0.001f) {
-                return true;
+    if(appTuning != nullptr) {
+        for(unsigned long nn = 0; nn < WilsonicProcessorConstants::numMidiNotes; nn++) {
+            auto const mt = appTuning->microtoneAtNoteNumber(nn);
+            if(mt == nullptr || mt->getFilterNote()) {
+                continue;
+            }
+            auto const reg = mt->getMidiRegister();
+            if(reg < lowRegister || reg > highRegister) {
+                continue;
+            }
+            auto const p01 = mt->getPitchValue01();
+            for(size_t i = 0; i < toneList.size(); i++) {
+                if(std::fabs(p01 - toneList[i].p01) <= 0.0005f) {
+                    appNotes.emplace(std::make_pair(i, reg), static_cast<int>(nn));
+                    break;
+                }
             }
         }
-        return false;
-    };
+    }
 
-    // three octaves around middle C, each tone on its key. Hexagon centres in
-    // units of the hexagon's radius, with the neighbours TuningImp's Gral view
-    // has: x goes down and right, y goes up and right.
+    // each tone on its key. Hexagon centres in units of the hexagon's radius,
+    // with the neighbours TuningImp's Gral view has: x goes down and right,
+    // y goes up and right.
     struct Hex {
-        Note note;
+        size_t tone;
+        int nn; // in the processor's tuning, or -1
         Point<float> centre;
         bool isLowest;
     };
-    std::vector<Hex> hexes;
     constexpr float root3 = 1.7320508f;
     auto unit = [root3](float x, float y) {
         return Point<float>(1.5f * (x + y), 0.5f * root3 * (x - y));
@@ -205,36 +291,52 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
     auto const octave = unit(static_cast<float>(keyboard.octave.x), static_cast<float>(keyboard.octave.y));
     auto const turn = -std::atan2(octave.y, octave.x); // the octave runs left to right
     auto const rotation = AffineTransform::rotation(turn);
-    for(auto const& n : notes) {
-        auto const reg = n.mt->getMidiRegister();
-        if(reg < -1 || reg > 1) {
-            continue;
-        }
-        // the keyboard is laid out from the scale's lowest tone. Both are
-        // an odd number over a power of two, so the odd parts give the interval.
-        HarmonicTemplate::Key k;
-        auto const fromLowest = HarmonicTemplate::reduceOctave({n.ratio.num, scale.low.num});
-        if(! HarmonicTemplate::keyOf(scale, keyboard, fromLowest, k)) {
-            continue;
-        }
-        auto const c = unit(static_cast<float>(k.x + reg * keyboard.octave.x),
-                            static_cast<float>(k.y + reg * keyboard.octave.y));
-        auto const isLowest = n.ratio.num == scale.low.num && n.ratio.den == scale.low.den;
-        hexes.push_back({n, c.transformedBy(rotation), isLowest});
-    }
-    if(hexes.empty()) {
-        return;
-    }
-    auto minX = hexes[0].centre.x, maxX = minX, minY = hexes[0].centre.y, maxY = minY;
-    for(auto const& h : hexes) {
-        minX = jmin(minX, h.centre.x); maxX = jmax(maxX, h.centre.x);
-        minY = jmin(minY, h.centre.y); maxY = jmax(maxY, h.centre.y);
-    }
     auto const captionHeight = 22;
-    auto const labelHeight = 64; // CPSElementComponentV2 puts the name and the note count top left
+    // CPSElementComponentV2 puts the name top left and, except for an Euler
+    // genus, the note count below it
+    auto const labelHeight = isEulerGenusTuningType() ? 30 : 64;
     auto const area = bounds.reduced(8).withTrimmedTop(labelHeight).withTrimmedBottom(captionHeight).toFloat();
-    auto const radius = jlimit(4.f, 56.f, jmin(area.getWidth() / (maxX - minX + 2.f),
-                                               area.getHeight() / (maxY - minY + 2.f)));
+
+    // Three octaves when the keys stay big enough to read, otherwise two, and
+    // otherwise the octave of middle C alone.
+    std::vector<Hex> hexes;
+    auto minX = 0.f, maxX = 0.f, minY = 0.f, maxY = 0.f, radius = 0.f;
+    constexpr float readableRadius = 13.f;
+    const std::pair<int, int> spans[] = {{lowRegister, highRegister}, {0, highRegister}, {0, 0}};
+    for(auto const& span : spans) {
+        hexes.clear();
+        for(size_t i = 0; i < toneList.size(); i++) {
+            auto const& ratio = toneList[i].ratio;
+            // the keyboard is laid out from the scale's lowest tone. Both are
+            // an odd number over a power of two, so the odd parts give the interval.
+            HarmonicTemplate::Key k;
+            auto const fromLowest = HarmonicTemplate::reduceOctave({ratio.num, scale.low.num});
+            if(! HarmonicTemplate::keyOf(scale, keyboard, fromLowest, k)) {
+                continue;
+            }
+            auto const isLowest = sameRatio(ratio, scale.low);
+            for(int reg = span.first; reg <= span.second; reg++) {
+                auto const c = unit(static_cast<float>(k.x + reg * keyboard.octave.x),
+                                    static_cast<float>(k.y + reg * keyboard.octave.y));
+                auto const note = appNotes.find(std::make_pair(i, reg));
+                hexes.push_back({i, note == appNotes.end() ? -1 : note->second, c.transformedBy(rotation), isLowest});
+            }
+        }
+        if(hexes.empty()) {
+            return;
+        }
+        minX = maxX = hexes[0].centre.x;
+        minY = maxY = hexes[0].centre.y;
+        for(auto const& h : hexes) {
+            minX = jmin(minX, h.centre.x); maxX = jmax(maxX, h.centre.x);
+            minY = jmin(minY, h.centre.y); maxY = jmax(maxY, h.centre.y);
+        }
+        radius = jlimit(4.f, 56.f, jmin(area.getWidth() / (maxX - minX + 2.f),
+                                        area.getHeight() / (maxY - minY + 2.f)));
+        if(radius >= readableRadius) {
+            break;
+        }
+    }
     auto const originX = area.getCentreX() - radius * 0.5f * (minX + maxX);
     auto const originY = area.getCentreY() - radius * 0.5f * (minY + maxY);
 
@@ -246,49 +348,54 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
     }
     hexPath.closeSubPath();
 
-    for(auto const& h : hexes) {
-        auto const nn = h.note.nn;
-        auto const mt = h.note.mt;
-        if(mt->getFilterNote()) {
-            continue;
-        }
+#if JucePlugin_IsSynth
+    auto vs = processor.getVoiceStates();
+    auto const anyVoicePlaying = ! vs.noVoicesPlaying();
+#endif
 
-        // is this note sounding?
+    for(auto const& h : hexes) {
+        auto const& tone = toneList[h.tone];
+
+        // is this key's note sounding?
         bool voice_is_playing = false;
         auto voice_rms = 0.f;
+        if(h.nn >= 0) {
 #if JucePlugin_IsSynth
-        auto vs = processor.getVoiceStates();
-        if(! vs.noVoicesPlaying()) {
-            for(unsigned long vsi = 0; vsi < WilsonicProcessorConstants::numVoices; vsi++) {
-                auto const v = vs.voiceState[vsi];
-                if(v.nn == mt->getMidiNoteNumber()) {
-                    voice_is_playing = true;
-                    voice_rms = v.rms;
-                    break;
+            if(anyVoicePlaying) {
+                for(unsigned long vsi = 0; vsi < WilsonicProcessorConstants::numVoices; vsi++) {
+                    auto const v = vs.voiceState[vsi];
+                    if(static_cast<int>(v.nn) == h.nn) {
+                        voice_is_playing = true;
+                        voice_rms = v.rms;
+                        break;
+                    }
                 }
             }
-        }
 #elif JucePlugin_IsMidiEffect
-        float const rms = processor.getKeyboardRMSForNN(nn);
-        if(rms > 0.f) {
-            voice_is_playing = true;
-            voice_rms = rms;
-        }
+            float const rms = processor.getKeyboardRMSForNN(static_cast<unsigned long>(h.nn));
+            if(rms > 0.f) {
+                voice_is_playing = true;
+                voice_rms = rms;
+            }
 #else
-        jassertfalse;
+            jassertfalse;
 #endif
+        }
 
         auto const cx = originX + radius * h.centre.x;
         auto const cy = originY + radius * h.centre.y;
         auto const transform = AffineTransform::rotation(turn).scaled(0.94f * radius).translated(cx, cy);
         auto touch = hexPath;
         touch.applyTransform(transform);
-        mt->setTouchPointPath(touch); // what makes nnForDeviceSpace work
+        if(h.nn >= 0) {
+            cache.hits.push_back({touch, h.nn}); // what makes keyboardNoteAt work
+        }
 
-        auto const p01 = mt->getPitchValue01();
-        auto const lit = inAppTuning(p01);
-        auto const c_delta = voice_is_playing ? 12.f * voice_rms : (lit ? -2.f : -4.5f);
-        g.setColour(processor.getAppTuningModel()->colorForPitch01(p01, 1.f, c_delta));
+        // the selected set is bright, the rest of what can sound is dimmer,
+        // and a key with no note in the processor's tuning is dimmest
+        auto const c_delta = voice_is_playing ? 12.f * voice_rms
+                           : (tone.selected ? -2.f : (h.nn >= 0 ? -3.5f : -5.f));
+        g.setColour(processor.getAppTuningModel()->colorForPitch01(tone.p01, 1.f, c_delta));
         g.fillPath(touch);
         if(h.isLowest) {
             g.setColour(Colours::white);
@@ -306,10 +413,9 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
             auto const twoLines = radius >= 20.f;
             auto const box = Rectangle<float>(cx - 0.85f * radius, cy - fontHeight * (twoLines ? 1.05f : 0.5f),
                                               1.7f * radius, fontHeight);
-            auto name = mt->getDegreeName();
-            g.drawText(String(name.substr(0, name.find('|'))), box, Justification::centred, false);
+            g.drawText(String(tone.name), box, Justification::centred, false);
             if(twoLines) {
-                auto const ratio = String(h.note.ratio.num) + "/" + String(h.note.ratio.den);
+                auto const ratio = String(tone.ratio.num) + "/" + String(tone.ratio.den);
                 g.drawText(ratio, box.translated(0.f, 1.1f * fontHeight), Justification::centred, false);
             }
         }

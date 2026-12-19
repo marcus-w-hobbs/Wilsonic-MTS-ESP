@@ -23,8 +23,10 @@ AffineTransform CPSTuningBase::_tuningSpaceToDeviceSpaceForBounds(Rectangle<int>
 }
 
 // subclasses override if they can paint
+// A CPS draws its own lattice figure and overrides this. An Euler genus has
+// no figure of its own, so it paints only as a harmonic-template keyboard.
 bool CPSTuningBase::canPaintTuning() {
-    return false;
+    return _keyboardDisplay;
 }
 
 // TODO: optimize paint by only drawing when necessary, including first time, resized

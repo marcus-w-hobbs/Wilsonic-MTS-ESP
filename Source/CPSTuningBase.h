@@ -93,9 +93,12 @@ public:
 
     // Harmonic-template keyboard (prototype, issue #108). When on, paint()
     // draws the tuning as hexagonal keys in place of its lattice figure, and
-    // nnForDeviceSpace() finds the key under a point. Not an APVTS parameter.
+    // keyboardNoteAt() finds the key under a point. Not an APVTS parameter.
     void setKeyboardDisplay(bool shouldDisplay);
     bool getKeyboardDisplay();
+    // The note number, in the processor's tuning, of the key under a point of
+    // the last paint, or -1. The drawn tuning can be a superset of what sounds.
+    int keyboardNoteAt(Point<int> xy);
 
 protected:
     CPS_Class _tuningType {CPS_Class::UNDEFINED}; ///< The tuning type.

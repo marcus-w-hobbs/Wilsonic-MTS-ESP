@@ -109,7 +109,8 @@ and it keeps the layout in which 3/2 and 2/1 form a basis and every tone is
 within 13 cents of an even pitch grid.
 
 - The keyboard shows three octaves around middle C, with the octave running
-  left to right.
+  left to right. When three octaves would make the keys too small to read it
+  shows two, or the octave of middle C alone.
 - Each key shows its seed letters and its ratio. The lowest tone of the
   scale has a white outline.
 - Click a key to play it, and drag to slide across keys.
@@ -179,6 +180,36 @@ While Genus Space is on:
 - The toggle is an automatable parameter, named "Euler Genus 6|Genus Space"
   in your DAW, and it is off by default, so existing sessions behave as they
   did.
+
+### The Euler Genus keyboard (prototype)
+
+The **Keyboard** toggle to the left of Genus Space draws the page's master
+set as the same generalized keyboard of hexagons that the
+[CPS keyboard](#the-cps-keyboard-prototype) uses. It is a prototype too, and
+it will change.
+
+What I wanted from it on this page is one keyboard that stays put while I
+move through the subsets, so that a hexany or a dekany shows up as a shape
+inside the larger set and keeps that shape wherever I go.
+
+- On the main page the whole genus, all six of its sets together, is one
+  keyboard above the six sets. The selected set is bright on it and the
+  other tones are dim.
+- On a subset page the superset on the left becomes the keyboard, and the
+  keys do not move when you select a different subset on the right. The
+  tones of the selected subset are bright and the rest are dim.
+- A key plays only if its pitch is in the tuning that is sounding. With
+  Genus Space off that is the selected set, so the dim keys are silent. With
+  Genus Space on, the set you drilled into is still the tuning, so every key
+  of it plays and the selected subset is a brighter region inside it.
+- Click a key to play it, and drag to slide across keys. Shift, ctrl and
+  command clicks select and navigate as they always have.
+- The keyboard is found for the set that is drawn, so the template in the
+  line under it changes when you drill into a different set and stays the
+  same while you only change the selection.
+- The rules of the CPS keyboard apply here as well: whole-number seeds, a
+  short wait while the keyboard is found, and a toggle that is not a plugin
+  parameter yet.
 
 The Combination Product Sets and Euler Genus 6 designs implement these
 canonical papers:
