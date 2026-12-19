@@ -131,6 +131,11 @@ public:
     // for the keyboard's subset-of-root display; empty when inactive
     const vector<string> getGenusSpaceSubsetDescriptions();
 
+    // Harmonic-template keyboard display (prototype, issue #108). A plain UI
+    // flag: not an APVTS parameter, not saved, not automatable.
+    void uiSetKeyboardDisplay(bool shouldDisplay);
+    bool uiGetKeyboardDisplay();
+
 private:
     void _EGUILeftRightKeyPressedHelper(int x_delta); // i.e., -1 or +1 for left, right
     void _CPSArrowKeyPressedHelper(int x_delta, int y_delta); //(-1,0), (1,0), (0,-1), (0,1)
@@ -176,6 +181,7 @@ private:
 
     // Genus Space state: derived from the automatable params, never persisted directly
     bool _genusSpace {false};
+    bool _keyboardDisplay {false}; // harmonic-template keyboard, UI only
     vector<string> _genusSpaceSubsetDescriptions {};
 
     // stores of automation state of master set...all tunings are updated based on these

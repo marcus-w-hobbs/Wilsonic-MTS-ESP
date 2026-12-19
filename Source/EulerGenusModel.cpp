@@ -375,6 +375,17 @@ const vector<string> EulerGenusModel::getGenusSpaceSubsetDescriptions()
     return _genusSpaceSubsetDescriptions;
 }
 
+// harmonic-template keyboard: the component applies this to the tuning it shows
+void EulerGenusModel::uiSetKeyboardDisplay(bool shouldDisplay)
+{
+    _keyboardDisplay = shouldDisplay;
+}
+
+bool EulerGenusModel::uiGetKeyboardDisplay()
+{
+    return _keyboardDisplay;
+}
+
 // "select"
 void EulerGenusModel::uiLeftArrowKeyPressed()
 {

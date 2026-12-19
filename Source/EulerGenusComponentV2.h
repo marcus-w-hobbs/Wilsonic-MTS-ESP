@@ -52,6 +52,7 @@ private:
     unique_ptr<SeedSliderComponent> _seedSliderComponent;
     ToggleButton _genusSpaceToggle; // keep drill-path root as global tuning/MIDI mapping
     unique_ptr<AudioProcessorValueTreeState::ButtonAttachment> _genusSpaceAttachment;
+    ToggleButton _keyboardToggle {"Keyboard"}; // harmonic-template keyboard of the page's master set
     BubbleDrawable _mainElementBubble;
     shared_ptr<CPSElementComponentV2> _mainElement {nullptr};
     static String const __mainElementBubbleText;
