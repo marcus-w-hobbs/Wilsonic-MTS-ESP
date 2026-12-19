@@ -1,4 +1,5 @@
 test_wilsonicmath
+test_harmonic_template
 test_tuning
 research_cli
 build/
@@ -8,4 +9,4 @@ test_recurrence
 test_partch
 test_tritriadic
 test_brun
-test_harmonic_template
+test_microtone
