@@ -6247,3 +6247,1452 @@ for a single subset the division fill's added harmony won, and for the
 whole genus the smaller common-tone table won on melody and on harmony.
 Records appended to `experiments/ear_bench/judgments/marcus-w-hobbs.jsonl`.
 
+
+## 2026-12-17 — KBD-001 pre-registration (entry before the registered run)
+
+**Why.** Naren Ratan (Discussion #105, 2026-12-16) frames Erv's keyboard
+mapping as an optimization: find the harmonic template that maps a scale
+into the smallest box on the keyboard while pitch rises along every row
+and up every column. His solver `box-opt` (github.com/narenratan/gral,
+MIT) does this with CP-SAT, and he reports that it reproduces Erv's
+D'Alessandro template. Marcus (2026-12-17): "run box-opt on the eikosany
+in a research experiment." Issue #108 proposes a harmonic-template Gral
+keyboard for the CPS designs, and this run is its first data point. It is
+also an independent check on BRIDGE-000 from a different objective:
+BRIDGE-000 swept one row of the template (the modulus row, a val) for
+tie-pairs, and box-opt searches both rows for area.
+
+**Object.** The canonical 1·3·5·7·9·11 eikosany with the 1·3·5 tonic,
+which is the form in the Scala archive (`scl/eikosany.scl`): the 20
+products of three seeds divided by 1·3·5 and octave-reduced, plus 2/1,
+so 21 points with 1/1 at the origin. This is the input `box-opt` gets
+from that `.scl` file on its command line.
+
+**Instrument.** `gral` at commit `332cf5115a92ce17fb80eaebf89de77a55c335ce`,
+OR-tools 9.15.6755, Python 3.12. The model is built with gral's own
+functions (`add_decision_variables`, `add_increasing_pitch_constraint`,
+`add_objective`) and its command-line defaults: objective weights box = 1
+and pairwise distance = 1e-4, no basis constraint, no pitch grid, no
+shared keys. gral's objective is box width plus 1.01 × box height (a
+perimeter-style measure, with the origin always inside the box), with the
+pairwise distance as tie-break, so "smallest box" here means that
+quantity; area is recorded alongside it. The only departure from
+`box-opt` as shipped is the solve call, which this run makes itself so
+that it can record what the shipped one discards: solver status,
+objective, best bound and wall time, with `max_time_in_seconds = 600`,
+`num_workers = 8`, `random_seed = 0`. gral is not vendored and OR-tools
+is not a CI dependency; the receipt is committed and the test suite
+re-derives every reported property from the receipt in pure Python.
+
+**Reference.** Erv's fig-24 D'Alessandro template on the 4/7 keyboard, as
+given in Naren's article (Appendix A) and consistent with
+`BRIDGE000_TRANSCRIPTION.md`: 2/1 → (2, 5), 3/2 → (1, 3), 5/4 → (0, 2),
+7/4 → (0, 5), 11/8 → (−2, 4). The eikosany is a subset of the 32-tone
+genus that template was drawn for, so the template places it.
+
+**Measures (for each template).** Positions of the 21 points; whether
+they are distinct; whether pitch rises strictly along each row and up
+each column; box width, height, width + height and area (bounding box of
+the 21 points including the origin); occupancy (21 / area); the
+determinant of the 3/2 and 2/1 positions; and the Hermite normal form of
+the 2 × 5 template over (2/1, 3/2, 5/4, 7/4, 11/8), which decides whether
+two templates are in the same family in Naren's sense (related by a
+unimodular change of keyboard basis).
+
+**Predictions.**
+- P-K1: Erv's template restricted to the eikosany satisfies box-opt's
+  constraints (21 distinct keys, pitch rising along rows and up columns).
+- P-K2: box-opt's template has a strictly smaller width + height than
+  Erv's on this scale, because Erv's was drawn for 38 tones and a
+  31-degree modulus.
+- P-K3: box-opt's template is not in the same family as Erv's (the
+  Hermite normal forms differ).
+- P-K4: CP-SAT proves optimality within the 600 s limit. If it does not,
+  the result is reported as best found, with the bound, and P-K2 and
+  P-K3 are read as provisional.
+
+**No scorer.** Neither the frozen triad scorer nor `melodic.py` is used;
+this run measures keyboard geometry only. No `.scl` files are emitted, so
+there is no Ear Bench audition.
+
+**Limits stated in advance.** One scale, one tonic: the box depends on
+the tonic because octave reduction changes with it, and the other 19
+tonics are not run. The solver returns one optimum; other templates with
+the same objective may exist, so P-K3 is about the returned one. The
+objective is gral's, not a measure of playability that anyone has
+validated by hand.
+
+## 2026-12-17 — KBD-001 results + verdicts
+
+Run as registered (`kbd001.py` 1.0.0, gral `332cf51`, OR-tools 9.15.6755,
+no scorer). Receipt `results/kbd001.json`; a second run gave the same
+receipt apart from wall time (17.0 s and 19.9 s). CP-SAT returned OPTIMAL
+with objective equal to bound (9.102852), and the objective recomputed
+in pure Python from the returned template is the same number.
+
+| | Erv's fig-24 template | box-opt |
+|---|---|---|
+| 2/1, 3/2, 5/4, 7/4, 11/8 | (2,5) (1,3) (0,2) (0,5) (−2,4) | (6,1) (4,0) (2,0) (4,2) (3,0) |
+| 21 distinct keys, pitch rising | yes | yes |
+| box (width × height) | 6 × 8 | 7 × 4 |
+| width + height | 14 | 11 |
+| area, occupancy | 48 keys, 0.44 | 28 keys, 0.75 |
+| gral objective | 12.151846 | 9.102852 |
+| determinant of 3/2 and 2/1 | −1 | 4 |
+| Hermite normal form | [1 0 −2 −5 −10; 0 1 4 10 18] | [1 0 0 2 0; 0 4 2 −8 3] |
+
+box-opt's layout, top row first:
+
+```
+7/6     77/60   7/5     77/48   7/4     77/40   .
+21/20   .       21/16   231/160 63/40   11/6    2
+1       11/10   .       11/8    3/2     33/20   9/5
+.       33/32   9/8     99/80   .       .       .
+```
+
+**Verdicts.**
+- P-K1 KEPT. Erv's template places the 21 points on 21 distinct keys with
+  pitch rising along every row and up every column, with no violations.
+- P-K2 KEPT. 11 against 14. This was the safe prediction, because box-opt
+  optimizes this quantity and Erv's template was drawn for the 38-tone
+  D'Alessandro on a 31-degree modulus.
+- P-K3 KEPT. The Hermite normal forms differ. Erv's second row reads 4,
+  10, 18 for 5/4, 7/4, 11/8, which are the chain positions BRIDGE-000
+  transcribed, so the family test agrees with the earlier receipt.
+- P-K4 KEPT. Optimal in 17 s.
+
+**What the registered run does not say.** On box-opt's template the fifth
+and the octave have determinant 4, so they do not form a keyboard basis
+and the keyboard splits into four chains of fifths. Erv's template has
+determinant −1 (the 4/7 Bosanquet keyboard). So the two templates differ
+in kind as well as in size, and the comparison in P-K2 is between a
+layout that keeps the Bosanquet property and one that does not.
+
+**Post hoc, exploratory, not registered** (`kbd001.py --posthoc`,
+`results/kbd001_posthoc.json`). Two things were added after seeing the
+result above.
+
+1. The same model with gral's own `--basis` constraint on 3/2 and 2/1,
+   which asks for the smallest box among templates on which the fifth
+   and the octave form a basis. OPTIMAL in 19 s, objective 10.117724:
+   2/1 (2,3), 3/2 (1,2), 5/4 (−1,2), 7/4 (3,1), 11/8 (0,2), which is a
+   3/5 keyboard, 6 × 6 (width + height 12, 36 keys, occupancy 0.58). Its
+   Hermite normal form is [1 0 −4 5 −2; 0 1 7 −7 4], so it puts 5/4 at
+   +7 fifths, 7/4 at −7 and 11/8 at +4, where Erv has +4, +10 and +18.
+   It is not in Erv's family either.
+
+```
+.       .       11/6    2       .       .
+.       11/8    3/2     33/20   9/5     .
+33/32   9/8     99/80   77/48   7/4     77/40
+.       1       11/10   21/16   231/160 63/40
+.       .       .       7/6     77/60   7/5
+.       .       .       .       21/20   .
+```
+
+2. A regularity measure: the least-squares fit of pitch in cents to
+   gx·x + gy·y over the 21 points, and its largest residual.
+
+| template | x step | y step | largest residual |
+|---|---|---|---|
+| Erv's fig-24 | 114.3¢ | 195.0¢ | 12.7¢ |
+| box-opt | 174.4¢ | 131.3¢ | 46.8¢ |
+| box-opt with 3/2, 2/1 basis | 212.7¢ | 253.8¢ | 139.0¢ |
+
+Erv's steps are close to 3 and 5 degrees of 31 (116.1¢ and 193.5¢), so
+his keyboard is nearly a regular pitch grid: equal moves are nearly
+equal intervals, and a 31-tone tuning plays on the same keys. The two
+box-opt templates are compact, but equal moves on them are not close to
+equal intervals. The default box-opt objective does not ask for this
+(gral has a separate `--pitch-grid` option that does, not used here).
+
+**Reading.** On the eikosany, Erv's template is feasible under box-opt's
+constraints and is 27% larger in width + height than the optimum (14
+against 11) and 71% larger in area (48 against 28). What it has that
+the optimum lacks is the Bosanquet basis and a near-regular pitch grid.
+This is one scale, one tonic and one objective, and the two post hoc
+measures were chosen after seeing the result, so the reading is a
+hypothesis for a registered follow-up: with gral's pitch-grid tolerance
+set near 13¢ and the basis constraint on, box-opt should return a
+template in Erv's family, or a smaller one, which would be the finding.
+
+**Gate.** G-042 opened (PENDING).
+
+## 2026-12-17 — G-042 (b) decided; KBD-002 pre-registration (entry before the registered run)
+
+**Decision.** Marcus (2026-12-17): "register KBD-002 with the basis and
+pitch-grid constraints. I want to see how this mapping works with my
+favorite seeds for euler genus." He ties it to the standing design goal:
+map a top-level Euler genus object such as CPS(6,3) to a Gral keyboard,
+then map, label and filter every subset on it, which is what 0.44's Genus
+Space does on the linear keyboard. That settles G-042 (b). Parts (a) and
+(c) of G-042 stay open.
+
+**Why.** KBD-001 found that box-opt's smallest box for the eikosany
+gives up two things Erv's fig-24 template has: the fifth and octave as a
+keyboard basis, and a near-regular pitch grid (12.7¢ against 46.8¢ and
+139.0¢). Both of those findings were post hoc. gral has an option for
+each, so this run turns them on and registers what should follow.
+
+**Instrument.** As KBD-001: gral `332cf51`, OR-tools 9.15.6755, objective
+weights box = 1 and pairwise distance = 1e-4, `random_seed = 0`. Changes:
+`num_workers = 4` (the machine has 4 cores) and a 300 s limit per solve.
+Two gral options are used:
+- **basis**: gral's `add_basis_constraint`, applied to the template
+  columns of 3/2 and 2/1 (determinant +1 or −1), so that it does not need
+  3/2 to be a tone of the scale. All three seed sets contain the prime 3.
+- **pitch grid**: gral's `add_pitch_grid_constraint` with tolerance T:
+  there must be an x step and a y step (in 0.01¢ units) with every tone
+  within T cents of x_step·x + y_step·y. This is a minimax condition;
+  the least-squares fit of KBD-001 is reported next to it.
+
+**Arm A (the G-042 (b) test).** KBD-001's object unchanged: canonical
+1·3·5·7·9·11 eikosany, 1·3·5 tonic, plus 2/1. Basis on, T swept over 5,
+8, 13, 20, 30 cents. Erv's fig-24 template is the reference; "same
+family" is equality of Hermite normal forms, as in KBD-001.
+
+**Arm B (the top-level object and its subsets).** Three seed sets, the
+ones GAPFILL-001 used: canonical 1·3·5·7·9·11, the CS-EIK-001 flagship
+1·7·9·11·15·29, and Marcus's 1·45·135·225·19·377. For each, the top-level
+object is the eikosany as Genus Space holds it: the 20 products of three
+seeds octave-reduced to [1, 2) in pitch order. The keyboard origin is the
+lowest tone and 2/1 above it is added, so the 21 points are tone / lowest
+and 2 (dividing by the lowest tone needs no re-reduction, so the pitch
+order and the octave window are the plugin's). Four configurations each:
+free (KBD-001's), basis, basis + grid 13¢, basis + grid 30¢. Template
+columns are 2/1 and the octave-reduced odd primes present (canonical: 3/2,
+5/4, 7/4, 11/8; flagship adds 29/16; Marcus's set uses 3/2, 5/4, 13/8,
+19/16, 29/16).
+
+Then every subset of the SUBSET-MEL-000 census (12 dekanies, 30 hexanies,
+30 tetrads) is laid out on the keys its tones already have in the
+eikosany. Nothing is re-solved per subset: this is the Genus Space rule
+(the eikosany stays the mapping, a subset only filters it) moved to the
+Gral keyboard, and each key is labelled by its three seeds.
+
+**Measures.** Per case: solver status, objective, bound, wall time;
+template; positions; box width, height, area, occupancy; determinant of
+3/2 and 2/1; Hermite normal form; least-squares grid fit; and **periodic
+violations**, the number of key pairs that collide or break rising pitch
+when the layout is repeated by its octave vector over seven octaves. The
+model only constrains one octave window, so zero periodic violations
+means the template works at every octave and for every tonic. Per
+subset: its keys, box, number of connected pieces (keys touching by an
+edge or a corner), and shape up to translation. Per kind: distinct
+shapes, how many subsets are in one piece, largest box, mean box. For
+hexanies: of the 15 twin pairs (the same four seeds times either of the
+other two), how many have the same shape in the window.
+
+**Stated in advance about twins.** A template is linear, so twin
+hexanies are always translates of each other on the keyboard repeated by
+the octave vector. The window measure asks how often that survives
+cutting the keyboard to one octave.
+
+**Dry run disclosed.** Before this entry the code was run once for timing
+on a seed set that is not registered here, 1·3·5·13·17·19, in all four
+configurations. Each solve was OPTIMAL in 26 to 37 s with zero periodic
+violations, the boxes were 7 × 4, 6 × 5, 8 × 7 (13¢) and 7 × 6 (30¢), and
+2 to 4 of the 15 twin pairs kept their shape. P-K9 and P-K10 are informed
+by that and should be read as weaker evidence than the others.
+
+**Predictions.**
+- P-K5 (arm A): at T = 13 with the basis, box-opt returns a template in
+  Erv's family. Erv's own template is feasible there (its least-squares
+  residual is 12.7¢, and the minimax error can only be smaller), so the
+  objective is at most his 12.151846.
+- P-K6 (arm A): Erv's family is also returned at T = 20 and is not
+  returned at T = 30.
+- P-K7 (arm B): every one of the 12 cases is solved to OPTIMAL within
+  300 s.
+- P-K8 (arm B): under basis + grid 13¢, Marcus's set needs at least 1.5
+  times the box area of the canonical set.
+- P-K9 (arm B): every returned template has zero periodic violations.
+- P-K10 (arm B): in every case, at most 7 of the 15 twin hexany pairs
+  keep the same shape in the window.
+- P-K11 (arm B): under basis + grid 13¢ on the canonical top-level
+  object (lowest-tone window), the template is in Erv's family, so arm
+  A's answer does not depend on the tonic.
+
+**Output for looking.** A page, `docs/genus-keyboard-playground.html`,
+that draws each case's keyboard with every key labelled and lets one
+subset at a time be highlighted. It is a view of the receipt and adds no
+measure.
+
+**No scorer.** Keyboard geometry only; no `.scl`, no Ear Bench audition.
+
+**Limits stated in advance.** gral's objective and constraints, not a
+playability measure anyone has validated by hand. Square-grid adjacency
+(edge or corner) stands in for hexagon adjacency, which depends on a
+skew this run does not choose. Three seed sets. "Bosanquet basis" is
+read as 3/2 with 2/1 for all three, which is Erv's practice on the
+canonical set and an assumption on the other two. If a solve stops at
+the time limit it is reported as best found with its bound.
+
+### 2026-12-17 — KBD-002 first run crashed; fix disclosed before the rerun
+
+The registered run solved arm A (5 cases) and arm B for the canonical
+and flagship sets (8 cases), all OPTIMAL, and then stopped with
+`KeyError: (1, 19, 45)` in `subset_table` on Marcus's set. The cause is
+in the labelling code and has nothing to do with the solver. Marcus's
+seeds are registered in his order, 1·45·135·225·19·377, which is not
+ascending. `top_level` keyed each tone by its triple in that order and
+`subsets` keys triples in ascending order, so the lookup failed on the
+first triple that the two spell differently. The dry run used an
+ascending seed set and could not have caught it.
+
+**Fix.** One line: `top_level` stores each triple sorted. The model,
+the constraints, the parameters, the seed sets and the predictions are
+unchanged.
+
+**What I saw before the fix.** Objectives and grid steps for the 13
+finished cases (arm A: 15.171874, 15.171874, 12.131768, 10.123138,
+10.123138; canonical: 9.109308, 9.112734, 11.129566, 9.112734;
+flagship: 9.098626, 9.100256, 12.141348, 9.109528). I had not read the
+templates, the families or the subset tables, so I do not know the
+verdict on any prediction except that P-K7 holds so far. No case for
+Marcus's set was written.
+
+**Rerun.** The whole registered run again from the fixed runner, so the
+receipt comes from one execution. The partial receipt of the crashed run
+is kept as `results/kbd002_run1_partial.json`. Objectives are proved
+optimal and must repeat; where optima tie, the returned template may
+differ between runs, and I will report it if it does.
+
+## 2026-12-17 — KBD-002 results + verdicts
+
+Run as registered apart from the one-line labelling fix disclosed above
+(`kbd002.py`, gral `332cf51`, OR-tools 9.15.6755, no scorer). Receipt
+`results/kbd002.json`, from the second execution. All 17 solves returned
+OPTIMAL with objective equal to bound, the slowest in 106.5 s. The 13
+cases the crashed run had finished came back with the same objectives
+and the same templates.
+
+**Arm A** (canonical eikosany on the 1·3·5 tonic, 3/2 and 2/1 a basis,
+pitch-grid tolerance T swept). Erv's fig-24 template for reference is
+6 × 8 and within 12.7¢ of a regular grid.
+
+| T | 2/1, 3/2, 5/4, 7/4, 11/8 | box | least-squares worst tone | Erv's family |
+|---|---|---|---|---|
+| 5¢ | (7,5) (4,3) (3,1) (7,3) (1,4) | 10 × 7 | 4.5¢ | no |
+| 8¢ | the same | 10 × 7 | 4.5¢ | no |
+| 13¢ | (5,2) (3,1) (2,0) (5,0) (4,−2) | 8 × 6 | 12.7¢ | yes |
+| 20¢ | (5,2) (3,1) (1,3) (4,2) (2,2) | 6 × 6 | 18.1¢ | no |
+| 30¢ | the same | 6 × 6 | 18.1¢ | no |
+
+The T = 13 template is Erv's own template with the two keyboard axes
+exchanged: his is (2,5) (1,3) (0,2) (0,5) (−2,4). gral's objective
+weights height 1.01 against width 1, so it prefers 8 wide by 6 tall to
+his 6 by 8, and the two are the same keyboard turned. The 5¢ and 8¢
+template has modulus row 1, −8, −14, 23, which puts 5/4 eight fifths
+down and 7/4 fourteen fifths down, so it is a schismatic keyboard.
+
+**Arm B** (top-level eikosany from its lowest tone, every subset on the
+keys it inherits). "One piece" counts subsets whose keys are all joined
+by edges or corners. Twin pairs are the 15 pairs of hexanies that swap
+the in-seed and the out-seed.
+
+| seeds | constraints | box | keys used | grid worst tone | dekanies in one piece (of 12) | hexanies (of 30) | tetrads (of 30) | twin pairs same shape |
+|---|---|---|---|---|---|---|---|---|
+| canonical | free | 6 × 5 | 21 of 30 | 174.2¢ | 4 | 6 | 2 | 0 |
+| canonical | basis | 6 × 5 | 21 of 30 | 22.1¢ | 4 | 6 | 4 | 0 |
+| canonical | basis + 13¢ | 7 × 6 | 21 of 42 | 12.9¢ | 2 | 4 | 1 | 0 |
+| canonical | basis + 30¢ | 6 × 5 | 21 of 30 | 22.1¢ | 4 | 6 | 4 | 0 |
+| flagship | free | 7 × 4 | 21 of 28 | 79.6¢ | 6 | 10 | 12 | 4 |
+| flagship | basis | 7 × 4 | 21 of 28 | 98.6¢ | 5 | 7 | 6 | 3 |
+| flagship | basis + 13¢ | 8 × 6 | 21 of 48 | 13.8¢ | 1 | 2 | 1 | 3 |
+| flagship | basis + 30¢ | 6 × 5 | 21 of 30 | 33.7¢ | 6 | 9 | 6 | 3 |
+| Marcus | free | 6 × 6 | 21 of 36 | 98.5¢ | 6 | 7 | 3 | 3 |
+| Marcus | basis | 7 × 6 | 21 of 42 | 96.4¢ | 4 | 3 | 0 | 2 |
+| Marcus | basis + 13¢ | 8 × 6 | 21 of 48 | 6.1¢ | 0 | 0 | 2 | 2 |
+| Marcus | basis + 30¢ | 8 × 6 | 21 of 48 | 6.1¢ | 0 | 0 | 2 | 2 |
+
+Every template has zero periodic violations. The canonical basis + 13¢
+template is the same turned Erv template that arm A returned at T = 13.
+
+**Verdicts.**
+
+- P-K5 KEPT. At T = 13 box-opt returns Erv's family, and in fact his
+  template turned.
+- P-K6 FALSIFIED. I predicted his family at T = 20 as well. At 20¢ a
+  6 × 6 keyboard outside his family is already allowed. The second half
+  (not his family at 30¢) held. His template is also not what comes back
+  at 5¢ or 8¢, so in this sweep it is the answer only at 13¢.
+- P-K7 KEPT. 12 of 12 OPTIMAL, 5 s to 107 s.
+- P-K8 FALSIFIED. Marcus's set under basis + 13¢ needs 48 keys against
+  42 for the canonical set, 1.14 times and well short of the 1.5 I
+  predicted. Its grid is the tightest of the three (6.1¢).
+- P-K9 KEPT. Zero periodic violations in all 17 templates.
+- P-K10 KEPT. At most 4 of 15 twin pairs share a shape (flagship, free).
+- P-K11 KEPT. The lowest-tone window gives the same family as the 1·3·5
+  tonic.
+
+**Observed, not predicted.**
+
+- Marcus's set under basis + grid has x step 93¢ and y step 202¢ with
+  2/1 at (2,5) and 3/2 at (1,3), which is five whole tones and two
+  limmas to the octave, the classic Bosanquet arrangement. 5/4 is at
+  (2,1), eight fifths down. His seeds are 1, 45, 135, 225, 19 and 377,
+  and four of them are products of 3 and 5, so the scale sits close to a
+  chain of fifths.
+- In his set 13 and 29 only ever appear together, inside 377. The
+  solver placed 29/16 at (0,0) and let 13/8 carry the pair, so the
+  template is really five harmonics wide, and 377 behaves as one
+  generator.
+- Making the keyboard regular costs the subsets their contiguity. Under
+  basis + 13¢ at most 2 of 12 dekanies and 4 of 30 hexanies are in one
+  piece, and on Marcus's set none are.
+- Almost every subset has its own shape. Dekanies and tetrads are all
+  distinct in every case and hexanies have 26 to 30 distinct shapes of
+  30.
+
+**Limits.** Three seed sets and one solver objective. Contiguity is
+measured on a square grid with corner adjacency and a real hexagon
+layout would join fewer keys. Where optima tie the template is one of
+several. Nothing here was played.
+
+## 2026-12-17 — G-043 (b) decided; KBD-003 pre-registration
+
+Marcus decided G-043 (b) on 2026-12-17: register KBD-003 with one
+template per subset family. Parts (a) and (c) of the gate are still his.
+
+**Question.** KBD-002 mapped the eikosany once and let every subset
+inherit its keys, and the subsets came out scattered with almost no two
+sharing a shape. If instead every subset of one family must be played
+with the same hand shape, how large is that shape, and how many tones
+change key when I move from one subset to another?
+
+**Model (slot template).** A family is the CPS(m, k) pattern its members
+share: dekany-in (x times the pairs of the other five seeds, m = 5,
+k = 2), dekany-out (triples of five seeds, m = 5, k = 3), hexany (x
+times the pairs of four seeds, m = 4, k = 2), tetrad-in (x·y times one
+of four seeds, m = 4, k = 1) and tetrad-out (triples of four seeds,
+m = 4, k = 3). A member's m free seeds are octave-reduced to [1, 2) and
+sorted, and the i-th takes slot i. The template is one integer vector
+per slot and one octave vector O, and a tone that uses slots C sits at
+the sum of their vectors, give or take whole octave vectors. The set of
+keys is then the same for every member, which is what I mean by the
+same hand shape. Each member is laid out as KBD-002 laid out the
+eikosany: lowest tone at the origin, the rest in the octave above, the
+octave at O.
+
+**Constraint and objective.** gral's increasing-pitch rule (two keys in
+a row rise left to right, two keys in a column rise bottom to top),
+required of every member over two adjacent octaves. Minimise the widest
+member window plus 1.01 times the tallest, with a 1e-4 tie-break on the
+L1 size of the vectors. Coordinates bounded by ±30. There is no basis
+constraint and no pitch grid, because a slot is not 3/2 and one shape
+carries different pitches in different members.
+
+**Solver.** OR-tools 9.15.6755 CP-SAT, written directly in `kbd003.py`
+because gral's `box_opt` maps prime harmonics and a slot is not a prime.
+The increasing-pitch rule is reimplemented after gral `332cf51`. 300 s
+per family, 60 s per single member, 4 workers, seed 0.
+
+**Runs.** Three seed sets (1·3·5·7·9·11, 1·7·9·11·15·29,
+1·45·135·225·19·377) times five families: 15 family solves. For
+comparison, each of the 72 subsets per seed set is also solved alone
+with the same model (216 small solves), and KBD-002's inherited boxes
+for the same subsets are read from `results/kbd002.json`.
+
+**Measures.** Per family: the slot and octave vectors, the box (widest
+by tallest member window), how many member windows are in one piece
+(edge or corner adjacency, as in KBD-002), periodic violations over
+three octaves each way, and remapping. Remapping is measured over pairs
+of members that share at least two tones: I count the shared tones that
+keep their key, up to octaves, under the best single translation of one
+layout onto the other. Under KBD-002's inherited keys that fraction is 1
+by construction.
+
+**Dry run, disclosed.** I wrote the predictions below, then ran the
+model once on the unregistered seed set 1·3·5·13·17·19 to check the
+mechanics, before registering. Every solve was OPTIMAL in under a
+second. Family boxes were 4 × 4, 6 × 3, 5 × 2, 3 × 2 and 3 × 2, every
+member window was in one piece, there were no periodic violations, the
+kept fractions were 0.73, 0.73 and 0.69, and members solved alone
+needed at most 5 × 3 (dekanies), 4 × 2 (hexanies) and 3 × 2 (tetrads).
+So the predictions are not blind to how the model behaves. I have left
+them as I drafted them, including P-K14, which the dry run already
+contradicts for one dekany family. None of the three registered seed
+sets has been run.
+
+**Predictions.**
+
+- P-K12: all 15 family solves are OPTIMAL within 300 s.
+- P-K13: in every seed set the hexany family box has no more keys than
+  the mean inherited hexany box under basis + 13¢ in KBD-002 (23.8,
+  26.0 and 26.2 keys).
+- P-K14: sharing a shape costs nothing for the six tetrad families
+  (family width + height equals the largest width + height of a member
+  solved alone) and costs something (strictly larger) for all nine
+  hexany and dekany families.
+- P-K15: in every seed set at least 15 of the 30 hexany windows are in
+  one piece. KBD-002 had at most 10.
+- P-K16: in every seed set the hexany kept fraction is below 0.75.
+
+**Output for looking.** The family layouts are added to
+`docs/genus-keyboard-playground.html`.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** The slot assignment (sorted octave-reduced
+seeds) is one choice and I have not searched over others. Without a
+pitch grid nothing stops a template from being a folded linear keyboard,
+and the dry run's hexany template (octave three keys to the right, two
+rows) is close to that, so a small box here says less about playability
+than it did in KBD-002. Remapping is measured within a family only.
+Three seed sets, nothing played.
+
+## 2026-12-17 — KBD-003 results + verdicts
+
+Run as registered (`kbd003.py` 1.0.0, OR-tools 9.15.6755, no scorer).
+Receipt `results/kbd003.json`. All 15 family solves and all 216
+single-member solves returned OPTIMAL, each in under a second. Every
+family template has zero periodic violations over three octaves each
+way, and every member window of every family is in one piece.
+
+"Box" is the widest by the tallest member window with the octave key
+included. "Alone" is the largest width + height any member needs when it
+is solved by itself. "Inherited" is the mean box of the same subsets on
+the eikosany's keys in KBD-002, for the smallest-box eikosany and for
+basis + 13¢. "Kept" is the share of shared tones that keep their key
+between two members under the best translation.
+
+| seeds | family | members | box | width + height, family / alone | inherited mean keys (free / basis + 13¢) | kept |
+|---|---|---|---|---|---|---|
+| canonical | dekany-in | 6 | 6 × 3 | 9 / 8 | 24.3 / 32.8 | 0.73 |
+| canonical | dekany-out | 6 | 6 × 3 | 9 / 8 | 24.7 / 31.5 | 0.73 |
+| canonical | hexany | 30 | 5 × 2 | 7 / 6 | 18.8 / 23.8 | 0.73 |
+| canonical | tetrad-in | 15 | 3 × 2 | 5 / 5 | 12.6 / 17.2 | n/a |
+| canonical | tetrad-out | 15 | 3 × 2 | 5 / 5 | 12.7 / 16.9 | n/a |
+| flagship | dekany-in | 6 | 4 × 3 | 7 / 7 | 21.8 / 37.3 | 0.68 |
+| flagship | dekany-out | 6 | 6 × 3 | 9 / 8 | 21.3 / 35.8 | 0.68 |
+| flagship | hexany | 30 | 5 × 2 | 7 / 6 | 16.5 / 26.0 | 0.73 |
+| flagship | tetrad-in | 15 | 3 × 2 | 5 / 5 | 13.3 / 19.5 | n/a |
+| flagship | tetrad-out | 15 | 3 × 2 | 5 / 5 | 12.1 / 18.4 | n/a |
+| Marcus | dekany-in | 6 | 6 × 3 | 9 / 8 | 27.7 / 35.8 | 0.73 |
+| Marcus | dekany-out | 6 | 6 × 4 | 10 / 8 | 27.8 / 35.2 | 0.68 |
+| Marcus | hexany | 30 | 5 × 2 | 7 / 6 | 20.2 / 26.2 | 0.73 |
+| Marcus | tetrad-in | 15 | 3 × 2 | 5 / 5 | 15.5 / 18.9 | n/a |
+| Marcus | tetrad-out | 15 | 3 × 2 | 5 / 5 | 15.2 / 17.9 | n/a |
+
+Two tetrads never share two tones, so there is no kept fraction for
+them.
+
+The hexany template is the same kind of thing in all three seed sets:
+the octave is three keys to the right, and the six tones fill a block
+three keys wide and two rows tall with no gaps. On Marcus's set the
+slots are (0,0), (−1,1), (0,1), (1,1). The tetrad templates fill a
+2 × 2 block.
+
+**Verdicts.**
+
+- P-K12 KEPT. 15 of 15 OPTIMAL, all under a second.
+- P-K13 KEPT. The hexany family box is 10 keys in every seed set,
+  against 23.8, 26.0 and 26.2 inherited.
+- P-K14 FALSIFIED. Sharing costs nothing for the six tetrad families
+  and costs one or two keys of width + height for eight of the nine
+  hexany and dekany families, but the flagship dekany-in family fits
+  the same 4 × 3 its members need alone.
+- P-K15 KEPT. 30 of 30 hexany windows are in one piece in every seed
+  set.
+- P-K16 KEPT, narrowly. The hexany kept fraction is 0.7333 in all three
+  seed sets, so a little over a quarter of the tones two hexanies share
+  change key when I move between them.
+
+**Post hoc, not registered.** I checked how many member layouts are
+simply the tones in pitch order written row by row, because the limits
+section warned that nothing here stops a folded linear keyboard. For
+hexanies it is 12, 6 and 10 of 30. For tetrad-in it is all 15 (by rows
+or by columns), which follows from the slots being sorted by pitch. For
+dekanies and tetrad-out it is none. So the hexany shape is a filled
+3 × 2 block that is a plain fold of the scale for a third of the
+hexanies or fewer, and for the rest the lattice sums put the tones in
+another order inside the same block.
+
+**What I take from it.** A shared hand shape per family is cheap under
+gral's rule alone: it costs at most two keys of width + height over the
+best a single member can do, every member is contiguous, and the boxes
+are a third to a half of what the same subsets occupy on inherited keys.
+What it gives up is what KBD-002 had: the keys no longer form a regular
+pitch grid, the same key carries a different pitch in each subset, and
+about 27 to 32 per cent of shared tones move between members. The
+kept fraction being 0.7333 for all three hexany families suggests it is
+set by the slot bookkeeping and has little to do with the seeds, which I
+have not proved.
+
+**Limits.** One slot assignment (sorted octave-reduced seeds), not
+searched. No pitch grid and no basis, so these layouts are compact but
+I do not know that they are playable in the sense Erv's are. Remapping
+is within a family only; moving from a hexany to a dekany changes the
+template altogether. Three seed sets, nothing played.
+
+## 2026-12-17 — G-044 (b) decided; KBD-004 pre-registration
+
+Marcus decided G-044 (b) on 2026-12-17: register KBD-004 with the
+translate-only hybrid. Parts (a) and (c) of G-044, and (a) and (c) of
+G-043, are still his.
+
+**Question.** KBD-002 kept one template for the eikosany and the subsets
+came out scattered. KBD-003 gave each family one shape and lost the
+pitch grid, and about 30 per cent of shared tones changed key. Can I
+keep the eikosany's template, so that no tone ever changes key and the
+pitch grid stays, and still get compact subsets by only moving each
+subset on the keyboard?
+
+**What "translate only" can mean.** When I worked it through, moving a
+subset's lowest tone to the origin changes nothing: every subset already
+lies inside the eikosany's one-octave window, so that is KBD-002's
+layout shifted as a block. The only freedom a fixed template has is the
+octave repeat. The keyboard repeats at the octave vector, so a subset
+can be played in any one-octave window that starts on one of its own
+tones, with the tones below the start taken one octave vector up. A
+subset with N tones has N windows. Its window is the one with the
+smallest width + 1.01 × height, then the fewest pieces, then the lowest
+start. Window 0 is KBD-002's inherited layout, so the best window can
+never be worse.
+
+**Arm A (no solver).** The twelve templates in `results/kbd002.json`
+(three seed sets × free, basis, basis + 13¢, basis + 30¢), every one of
+the 72 subsets moved to its best window. Deterministic, pure Python.
+
+**Arm B (gral + OR-tools 9.15.6755).** The eikosany template is chosen
+for the subsets. KBD-002's model with three changes: the objective is
+the sum over all 72 subsets of the best window's (width − 1) + 1.01 ×
+(height − 1), plus 0.01 × the eikosany's own box term; gral's
+increasing-pitch rule is required over two adjacent octaves, because
+subsets now use other octave windows; and the eikosany must lie within
+12 keys of its origin in each direction. Two configurations per seed
+set: no other constraint, and basis + 13¢. Each solve starts from
+KBD-002's answer for the same constraints as a hint. 300 s, 4 workers,
+seed 0.
+
+**Measures.** Per case and per kind of subset: how many are in one piece
+in their best window, how many are in one piece in some window, how many
+moved, the mean box in keys, the number of distinct shapes; for arm B
+also the eikosany's box, periodic violations over three octaves, the
+grid fit, and Erv's family on the canonical set. Compared with KBD-002's
+inherited numbers and KBD-003's family boxes.
+
+**Dry runs, disclosed.** I drafted the predictions below, then worked on
+arm B's model with the unregistered seed set 1·3·5·13·17·19, three
+times. The first version did not converge: after 300 s it held a 13 × 12
+eikosany that was far worse than KBD-002's. I added the 12-key cap and
+the start from KBD-002's answer. The second version returned a template
+with 18 periodic violations in the unconstrained configuration, which
+would make other octave windows invalid, so I added the two-octave
+pitch rule. In the second and third versions the solver stopped at the
+time limit with status FEASIBLE and a lower bound far below the value
+found (about 90 against 407, and 49 against 548), and under basis + 13¢
+it did not improve on its start at all. So arm B is a five-minute search
+from KBD-002's keyboard and I do not expect it to prove anything. P-K20
+was drafted before I knew that and I have left it as drafted; I expect
+it to be falsified. Arm A has not been run on anything.
+
+**Predictions.**
+
+- P-K17 (arm A): under basis + 13¢, more hexanies are in one piece in
+  their best window than on inherited keys, in every seed set (inherited:
+  4, 2 and 0 of 30).
+- P-K18 (arm A): under basis + 13¢, fewer than 15 of 30 hexanies are in
+  one piece in their best window, in every seed set.
+- P-K19 (arm A): under basis + 13¢, the mean hexany box in its best
+  window is at least 15 keys in every seed set, against 10 for KBD-003's
+  family shape.
+- P-K20 (arm B): all six solves are OPTIMAL within 300 s.
+- P-K21 (arm B): under basis + 13¢, in at least two of the three seed
+  sets the template differs from KBD-002's and the eikosany's box has
+  more keys.
+- P-K22 (arm B): under basis + 13¢, the mean hexany box stays at or
+  above 12 keys in every seed set.
+
+**Output for looking.** `docs/genus-keyboard-playground.html` gets a
+"Subset keys" selector (the eikosany's octave, or the subset's own best
+octave) and arm B's templates as two more choices under Constraints.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** A window is one octave starting on a tone
+of the subset; I do not let single tones jump further. The best window
+is chosen by box size, and a different rule (fewest pieces first) would
+choose differently. Arm B is a time-limited search without a useful
+bound, so "no better template found" is weaker than "none exists". The
+12-key cap is my choice. Three seed sets, nothing played.
+
+## 2026-12-17 — KBD-004 results + verdicts
+
+Run as registered (`kbd004.py` 1.0.0, gral `332cf51`, OR-tools
+9.15.6755, no scorer). Receipt `results/kbd004.json`.
+
+**Arm A.** KBD-002's templates, every subset moved to its best octave
+window. Each cell is inherited → best window. "Pieces" is the number of
+subsets in one piece, "box" the mean box in keys.
+
+| seeds | constraints | dekany pieces (of 12) | dekany box | hexany pieces (of 30) | hexany box | hexany shapes | tetrad pieces (of 30) | tetrad box |
+|---|---|---|---|---|---|---|---|---|
+| canonical | free | 4 → 4 | 24.5 → 22.7 | 6 → 8 | 18.8 → 16.3 | 30 → 17 | 2 → 2 | 12.6 → 11.1 |
+| canonical | basis | 4 → 6 | 24.7 → 22.2 | 6 → 10 | 19.9 → 16.0 | 30 → 19 | 4 → 6 | 15.2 → 11.5 |
+| canonical | basis + 13¢ | 2 → 2 | 32.2 → 26.0 | 4 → 4 | 23.8 → 19.5 | 30 → 19 | 1 → 2 | 17.1 → 14.5 |
+| canonical | basis + 30¢ | 4 → 6 | 24.7 → 22.2 | 6 → 10 | 19.9 → 16.0 | 30 → 19 | 4 → 6 | 15.2 → 11.5 |
+| flagship | free | 6 → 6 | 21.6 → 18.3 | 10 → 16 | 16.5 → 13.6 | 26 → 16 | 12 → 18 | 12.7 → 9.9 |
+| flagship | basis | 5 → 6 | 21.3 → 17.7 | 7 → 12 | 15.9 → 12.3 | 27 → 15 | 6 → 8 | 11.8 → 10.0 |
+| flagship | basis + 13¢ | 1 → 2 | 36.6 → 28.2 | 2 → 6 | 26.0 → 20.0 | 27 → 16 | 1 → 2 | 18.9 → 14.5 |
+| flagship | basis + 30¢ | 6 → 6 | 23.6 → 18.8 | 9 → 12 | 17.9 → 13.5 | 27 → 17 | 6 → 8 | 13.7 → 10.3 |
+| Marcus | free | 6 → 8 | 27.8 → 21.5 | 7 → 10 | 20.2 → 14.6 | 27 → 20 | 3 → 6 | 15.3 → 11.7 |
+| Marcus | basis | 4 → 6 | 28.4 → 21.3 | 3 → 6 | 20.1 → 16.4 | 28 → 21 | 0 → 2 | 14.5 → 11.9 |
+| Marcus | basis + 13¢ | 0 → 0 | 35.5 → 30.5 | 0 → 2 | 26.2 → 22.8 | 28 → 21 | 2 → 2 | 18.4 → 16.0 |
+| Marcus | basis + 30¢ | 0 → 0 | 35.5 → 30.5 | 0 → 2 | 26.2 → 22.8 | 28 → 21 | 2 → 2 | 18.4 → 16.0 |
+
+Between half and all of the subsets of each kind move to a different
+window. Boxes shrink by 7 to 28 per cent (13 to 23 under basis + 13¢). The number of distinct hexany
+shapes falls from 26–30 to 15–21, so the octave window was hiding
+shapes that hexanies do share. Under basis + 13¢ the best window leaves
+4, 6 and 2 of 30 hexanies in one piece, and counting a hexany if any of
+its windows is in one piece gives the same 4, 6 and 2.
+
+**Arm B.** All six searches stopped at 300 s with status FEASIBLE, and
+all six ended on the keyboard they started from, which is KBD-002's for
+the same constraints. Lower bounds were 32 to 102 against values of 387
+to 528, so nothing is proved either way. On Marcus's set the returned
+template differs from KBD-002's only in how 13 and 29 share the vector
+of 377, and every key is the same. All six have zero periodic
+violations over three octaves.
+
+**Verdicts.**
+
+- P-K17 FALSIFIED. Under basis + 13¢ the flagship set goes from 2 to 6
+  hexanies in one piece and Marcus's from 0 to 2, but the canonical set
+  stays at 4.
+- P-K18 KEPT. 4, 6 and 2 of 30, all below 15.
+- P-K19 KEPT. Mean hexany boxes of 19.5, 20.0 and 22.8 keys, against 10
+  for KBD-003's family shape.
+- P-K20 FALSIFIED, as I expected after the dry runs. None of the six
+  solves is OPTIMAL.
+- P-K21 FALSIFIED. The search did not leave KBD-002's keyboard in any
+  seed set.
+- P-K22 KEPT, and only because of P-K21: the boxes are arm A's.
+
+**Page.** I registered that arm B's templates would be added to the page
+as two more choices. They are the keyboards already there, so the page
+builder lists an arm B case only when its keys differ from every case
+already listed, and none does. The "Subset keys" selector is added as
+registered.
+
+**What I take from it.** The octave repeat is real but small help. With
+Erv's kind of constraints (a basis and a 13¢ grid) a fixed eikosany
+keyboard leaves most hexanies and dekanies in several pieces whichever
+octave window I use, and their boxes are about twice KBD-003's shared
+shape. So on these three seed sets I have not found a way to keep both
+things: KBD-002 and KBD-004 keep the pitch grid and fixed keys and give
+up compact subsets, and KBD-003 gives compact subsets with one shape per
+family and gives up the pitch grid and fixed keys. Arm B does not show
+that no better template exists, because the search proved nothing.
+
+**Limits.** One-octave windows starting on a tone of the subset. The
+window is chosen by box size. Arm B is a five-minute search from one
+start with no useful bound. Three seed sets, square-grid adjacency,
+nothing played.
+
+## 2026-12-17 — G-046 (b) decided; KBD-005 pre-registration
+
+Marcus decided part (b) of the KBD-004 gate on 2026-12-17: register
+KBD-005 with the exact enumeration. That gate was G-045 when I wrote it
+and is G-046 since the merge with main, where CATALOG-001 holds G-045.
+
+**Question.** KBD-004's arm B looked for an eikosany template chosen for
+the subsets and its six searches ended where they started, with no
+proof. Is KBD-002's keyboard really the best fixed keyboard for the
+subsets under a basis and a 13¢ grid, or was the search just weak?
+
+**Method.** No solver. `kbd005.py` lists every harmonic template that
+keeps every tone of the eikosany's window within 12 keys of the origin
+in each direction (KBD-004's cap), has 3/2 and 2/1 as a basis, satisfies
+gral's 13¢ pitch-grid constraint exactly as gral states it (integer grid
+steps in hundredths of a cent, between 0 and 1200¢, cents rounded to
+hundredths), and obeys gral's increasing-pitch rule in the eikosany's
+window. Each one that also obeys the rule over two adjacent octaves (the
+rule KBD-004's arm B imposed) is scored with KBD-004's objective: every
+subset in its best octave window, summed, plus 0.01 × the eikosany's
+box. The best of a complete list is the optimum.
+
+**Why the list is complete.** Templates are built one harmonic at a
+time, 2/1 then 3/2 then the rest. A partial template is kept only while
+some real-valued grid step still satisfies every condition already
+decidable: for two tones whose difference involves only assigned
+harmonics the keys differ by a known vector d, and then
+|g·d − cents| ≤ 2 × 13.006 and |d| ≤ 24 (13.006 and 12 when one tone is
+the origin). These follow from the constraints, so nothing feasible is
+cut. The 0.006 covers gral's rounding. Every complete template then
+takes the exact integer test. On Marcus's set 13 and 29 only occur
+together, so 29/16 is put at (0,0) and 13/8 carries the pair; only
+their sum reaches any key.
+
+**Checks that would void the run.** (C1) In each seed set the smallest
+gral objective in the list must equal the optimum CP-SAT proved in
+KBD-002 for basis + 13¢ (11.129566, 12.141348, 12.137612). (C2)
+KBD-002's keyboard must be in the list. If either fails the enumeration
+is wrong and I will say so and stop.
+
+**Runs.** The three seed sets, basis + 13¢ only.
+
+**Dry run, disclosed.** I drafted the predictions, then ran the
+enumerator once on the unregistered seed set 1·3·5·13·17·19. It took
+205 s, listed 27,084 feasible templates, reproduced the CP-SAT optimum
+for that set exactly (13.156806, same template), and found a template
+scoring 502.16 where the keyboard KBD-004's search stayed on scores
+548.11, which ranks seventh. So I already know the count in P-K27 is
+wrong by a wide margin on one seed set and that P-K24 held there. I have
+left all five as drafted.
+
+**Predictions.**
+
+- P-K24: in at least two of the three seed sets a template strictly
+  better for the subsets than KBD-002's exists.
+- P-K25: the improvement in the objective is under 10 per cent in every
+  seed set.
+- P-K26: with the best template, fewer than 15 of 30 hexanies are in
+  one piece in their best window and the mean hexany box is at least 15
+  keys, in every seed set.
+- P-K27: fewer than 500 templates are feasible in each seed set.
+- P-K28: on the canonical set the best template for the subsets is in
+  Erv's D'Alessandro family.
+
+**Output for looking.** The best template of each seed set is added to
+`docs/genus-keyboard-playground.html` as one more choice under
+Constraints, if it differs from the keyboards already there.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** "Best" is best inside the 12-key cap and
+for this objective, which sums box sizes and does not count pieces. The
+enumeration covers basis + 13¢ only. Completeness rests on the argument
+above and on C1 and C2, and a brute-force comparison on a five-note
+scale is in the tests. Three seed sets, nothing played.
+
+## 2026-12-17 — KBD-005 results + verdicts
+
+Run as registered (`kbd005.py` 1.0.0, pure Python, no solver, no
+scorer). Receipt `results/kbd005.json`. 56 s, 159 s and 22 s.
+
+**Voiding checks.** C1 passed in all three seed sets: the smallest gral
+objective in each list is CP-SAT's proved optimum from KBD-002
+(11.129566, 12.141348, 12.137612). C2 passed: KBD-002's keyboard is in
+each list.
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| templates passing the real-valued conditions | 6,818 | 20,838 | 4,668 |
+| feasible (exact grid, increasing pitch) | 6,792 | 20,724 | 2,878 |
+| of those, valid over two octaves | all | all | all |
+| of those, clean over three octaves each way | all | all | all |
+| rank of KBD-002's keyboard for the subsets | 1 | 9 | 2 |
+| KBD-002's objective | 484.13 | 488.36 | 528.40 |
+| best objective | 484.13 | 427.52 | 528.34 |
+| best template's eikosany box | 7 × 6 | 7 × 9 | 10 × 6 |
+| hexanies in one piece, KBD-002 → best (of 30) | 4 → 4 | 6 → 8 | 2 → 4 |
+| mean hexany box in keys, KBD-002 → best | 19.5 → 19.5 | 20.0 → 14.7 | 22.8 → 23.6 |
+| dekanies in one piece, KBD-002 → best (of 12) | 2 → 2 | 2 → 6 | 0 → 0 |
+| tetrads in one piece, KBD-002 → best (of 30) | 2 → 2 | 2 → 8 | 2 → 6 |
+
+**Canonical.** Of 6,792 feasible templates, the best for the subsets is
+the one KBD-002 returned, which is Erv's D'Alessandro template with the
+axes exchanged. So on 1·3·5·7·9·11, under a basis and a 13¢ grid and
+inside the cap, Erv's keyboard is the smallest for the eikosany and also
+the best fixed keyboard for the 72 subsets. The next three templates are
+within 0.1 per cent of it.
+
+**Flagship.** KBD-002's keyboard ranks ninth of 20,724. The best is
+2/1 (5,7), 3/2 (3,4), 5/4 (1,4), 7/4 (4,6), 11/8 (1,7), 29/16 (4,7),
+with grid steps 157.2¢ and 57.3¢. Its objective is 12.5 per cent lower.
+The eikosany's own box grows from 8 × 6 to 7 × 9 and its window has a
+gap of three empty rows above the two lowest tones, so it is a worse
+keyboard for the whole eikosany and a better one for the subsets.
+
+**Marcus.** KBD-002's keyboard ranks second of 2,878 and the best beats
+it by 0.06 in 528, which is 0.01 per cent. The top four are within 0.2
+per cent. The best has 4 hexanies and 6 tetrads in one piece against 2
+and 2, a larger mean hexany box and a 10 × 6 eikosany, so I read these
+two as a tie on this objective. No dekany is in one piece on either.
+
+**Verdicts.**
+
+- P-K24 KEPT. A strictly better template exists on the flagship set and
+  on Marcus's set, though on Marcus's set the margin is 0.01 per cent.
+- P-K25 FALSIFIED. The flagship improvement is 12.5 per cent.
+- P-K26 FALSIFIED. Fewer than 15 hexanies are in one piece everywhere
+  (4, 8 and 4), but the flagship's mean hexany box is 14.7 keys, under
+  the 15 I predicted.
+- P-K27 FALSIFIED, as the dry run had already told me. There are
+  thousands of feasible templates in each seed set.
+- P-K28 KEPT. The canonical best is in Erv's family, and is his
+  template.
+
+**About KBD-004's arm B.** Its "nothing better found" was correct for
+the canonical set, off by a tie-break for Marcus's set and wrong for the
+flagship set, where eight better templates exist. That search proved
+nothing and this list does.
+
+**Observed, not predicted.** Every feasible template in every seed set
+is clean over three octaves each way. With a basis and a 13¢ grid,
+gral's rule in one window was enough to make the keyboard valid in every
+octave here.
+
+**What I take from it.** The exact answer does not change the trade.
+Even the best fixed keyboard leaves at most 8 of 30 hexanies and 6 of 12
+dekanies in one piece, and its hexany boxes are 1.5 to 2.4 times
+KBD-003's shared shape. What it adds is that Erv's template is optimal
+twice over on the canonical set, and that on the flagship set the
+keyboard that is best for the eikosany and the keyboard that is best for
+its subsets are different keyboards.
+
+**Limits.** Best inside the 12-key cap, for an objective that sums box
+sizes and does not count pieces, under basis + 13¢ only. Three seed
+sets, square-grid adjacency, nothing played.
+
+## 2026-12-18 — G-047 (b) decided; KBD-006 pre-registration
+
+Marcus decided G-047 (b) on 2026-12-17: register KBD-006 re-ranking the
+lists by contiguity. He left the rule to me, so the rule is stated here
+before anything is ranked. Parts (a) and (c) of G-047 are still his.
+
+**Question.** KBD-005 ranked every basis + 13¢ template by the summed
+box sizes of the 72 subsets. A small box can still be in two pieces.
+Which fixed keyboard lets me play the most subsets without jumping, and
+how far from "every subset in one piece" is the best one?
+
+**Rule.** A subset may be played in any one-octave window that starts on
+one of its tones, as in KBD-004. Its pieces are the fewest connected
+groups of keys over those windows. A template's score is its excess
+pieces, the sum over all 72 subsets of (pieces − 1), so zero would mean
+every subset is in one piece. Lower is better. Ties are broken by
+KBD-005's objective and then by the template.
+
+**Adjacency.** The registered ranking uses the adjacency of KBD-002 to
+KBD-005: keys touch by an edge or a corner of a square grid. Every
+limits section so far has said that this stands in for hexagons, so this
+run also computes the excess under the two ways of making the square
+grid hexagonal (six neighbours, dropping one diagonal or the other) and
+reports the winner under each. Those two are secondary.
+
+**Lists.** KBD-005 kept only its top 25 per seed set, so `kbd006.py`
+runs the same enumerator again. (C3) The SHA-256 of each list must equal
+the one in `results/kbd005.json`, or the run is void.
+
+**Runs.** The three seed sets, basis + 13¢, inside the 12-key cap. Pure
+Python, no solver.
+
+**What I have seen.** KBD-005's receipt holds, for its top 25 templates
+by box size and for KBD-002's keyboard, how many subsets of each kind
+are in one piece when the window is chosen by box size: for KBD-002's
+keyboards 8, 10 and 4 of 72, and for KBD-005's best 8, 22 and 10. I
+checked the scoring code on one template of the unregistered seed set
+1·3·5·13·17·19 (excess 158 on the square grid, 222 and 206 on the two
+hexagonal ones, 10 of 72 subsets in one piece). I have not run the
+enumeration with this rule on anything, so there is no dry run of the
+ranking.
+
+**Predictions.**
+
+- P-K29: on the canonical set Erv's template is not the contiguity
+  winner.
+- P-K30: in every seed set the winner's eikosany box has more keys than
+  KBD-002's keyboard (42, 48 and 48).
+- P-K31: in every seed set the winner has fewer than 36 of the 72
+  subsets in one piece.
+- P-K32: on Marcus's set the winner has at least one dekany in one
+  piece.
+- P-K33: in at least two of the three seed sets the square-grid winner
+  is also the winner under at least one of the two hexagonal
+  adjacencies.
+
+**Output for looking.** The winner of each seed set is added to
+`docs/genus-keyboard-playground.html` under Constraints, if it differs
+from the keyboards already there. For that keyboard the "own best
+octave" view uses the window with the fewest pieces.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** Excess pieces weighs a tetrad in two
+pieces the same as a dekany in two pieces, and does not say how far
+apart the pieces are. Inside the 12-key cap, basis + 13¢ only. Which
+hexagonal skew a real instrument uses is not decided here. Three seed
+sets, nothing played.
+
+## 2026-12-18 — KBD-006 results + verdicts
+
+Run as registered (`kbd006.py` 1.0.0, pure Python, no solver, no
+scorer). Receipt `results/kbd006.json`. 89 s, 280 s and 41 s.
+
+**Voiding check.** C3 passed in all three seed sets: the enumerated
+list has the same SHA-256 as the one in `results/kbd005.json` (6,792,
+20,724 and 2,878 templates).
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| lowest excess pieces (square grid) | 90 | 72 | 108 |
+| templates tied at the lowest | 2 | 4 | 2 |
+| next excess after the lowest | 112 | 76 | 110 |
+| median excess over the list | 318 | 282 | 288 |
+| winner's subsets in one piece (dekany / hexany / tetrad) | 2 / 8 / 10 | 6 / 8 / 8 | 0 / 4 / 6 |
+| winner's subsets in one piece, of 72 | 20 | 22 | 10 |
+| winner's eikosany box | 9 × 7 | 7 × 9 | 10 × 6 |
+| winner's KBD-005 objective | 526.54 | 427.52 | 528.34 |
+| KBD-002's keyboard: rank | 59 | 261 | 19 |
+| KBD-002's keyboard: excess | 140 | 124 | 134 |
+| KBD-002's keyboard: in one piece, of 72 | 8 | 12 | 4 |
+| KBD-005's best: rank | 59 | 1 | 1 |
+| winner's excess under hex_a / hex_b | 160 / 170 | 126 / 96 | 140 / 126 |
+| lowest excess under hex_a / hex_b | 128 / 128 | 96 / 96 | 126 / 126 |
+
+The excess can be at most 348, which is every tone of every subset on
+its own, and most templates in each list are close to that.
+
+**Canonical.** The winner is 2/1 (-3,5), 3/2 (-2,3), 5/4 (-2,2),
+7/4 (-5,5), 11/8 (-6,4). It has the same Hermite normal form as Erv's
+D'Alessandro template, so it is the same family seen through a
+different basis, with grid steps of about 114.7¢ and 308.4¢ and a worst
+residual of 12.9¢. It is a larger keyboard for the eikosany (9 × 7
+against 7 × 6 in KBD-005's count) and it is 8.8 per cent worse on
+KBD-005's box objective (526.54 against 484.13). Erv's template as
+KBD-002 and KBD-005 found it has excess 140 and 8 of 72 subsets in one
+piece, and it ranks 59th. So on this set the keyboard with the smallest
+boxes and the keyboard with the fewest jumps are different keyboards
+from one family.
+
+**Flagship and Marcus.** The contiguity winner is the template KBD-005
+already ranked first by box size. On the flagship set four templates tie
+at 72, and two of them have 28 of 72 subsets in one piece against the
+winner's 22, with a slightly worse box objective (429.54 and 431.06
+against 427.52). The tie-break I registered is the box objective, so the
+22 stands as the winner, and I am reporting the 28 because excess and
+"number in one piece" order these four differently.
+
+**Hexagons.** Under hex_b the square-grid winner is also the winner on
+the flagship set and on Marcus's set. Under hex_a a different template
+wins in all three, and on the canonical set neither hexagonal winner is
+the square winner. The flagship hex_a winner, 2/1 (-2,7), 3/2 (-1,4),
+5/4 (-3,4), 7/4 (-2,6), 11/8 (-6,7), 29/16 (-3,7), is one of the four
+tied at 72 on the square grid and has 28 of 72 in one piece there, on a
+9 × 9 box. Dropping a diagonal costs every winner between 18 and 80
+excess pieces, so the square grid has been flattering these keyboards.
+
+**Verdicts.**
+
+- P-K29 KEPT. Erv's template is not the canonical contiguity winner.
+  The winner is in Erv's family, which I did not predict either way.
+- P-K30 KEPT. The winners' boxes are 63, 63 and 60 keys against 42, 48
+  and 48.
+- P-K31 KEPT. The winners have 20, 22 and 10 of 72 subsets in one
+  piece. The tied flagship templates with 28 are also under 36.
+- P-K32 FALSIFIED. On Marcus's set the winner has no dekany in one
+  piece.
+- P-K33 KEPT. The square winner is the hex_b winner on two of the three
+  sets.
+
+**What I take from it.** A fixed basis + 13¢ keyboard inside the 12-key
+cap never gets more than 28 of 72 subsets into one piece, and the
+lowest excess is 72, so on average every subset still has one jump.
+Ranking by contiguity changes the answer on the canonical set and
+leaves it alone on the other two. The answer also depends on which way
+the hexagons lean, which is a property of an instrument and has not
+been decided.
+
+**Limits.** As registered: excess weighs a split tetrad and a split
+dekany the same and ignores how far apart the pieces are; basis + 13¢
+inside the 12-key cap only; three seed sets; nothing played. Post hoc:
+the tie-break by box objective chose between tied flagship templates
+that differ by six subsets in one piece.
+
+**Viewer.** "Most contiguous subsets, basis and 13¢ (exact)" is under
+Constraints for the canonical set. On the other two sets the winner is
+the keyboard already listed as "Best for the subsets (exact)".
+
+## 2026-12-18 — G-048 (a) decided; KBD-007 pre-registration
+
+Marcus decided G-048 (a) on 2026-12-18: register KBD-007 with the
+Lumatone hexagonal skew. Parts (b) and (c) of G-048 are still his.
+
+**Question.** KBD-006 ranked the complete basis + 13¢ lists on a square
+grid with corners and found that the answer moves when the grid is made
+hexagonal. On the Lumatone's keys, which fixed keyboard lets me play the
+most subsets without jumping, and does that keyboard sit well on the
+instrument itself?
+
+**Which adjacency is the Lumatone's.** I did not want to guess this, so
+I read two public layout generators for the instrument,
+`ZymoXyl/lumatone_isomorphic_mappings` (`ltn_mapping.py`) and
+`JeffreyBenjaminBrown/lumatone-isomorphic` (`app/Layout.hs`,
+`app/Lib.hs`), and they agree. The keys are hexagons in horizontal rows,
+each row half a key along from the one above. A board has 56 keys in
+rows of 2, 5, 6, 6, 6, 6, 6, 6, 6, 5 and 2, and there are five boards.
+I use x for one key to the right and y for one key down and to the
+right, toward the player. In those coordinates a key's neighbours are
+(1,0), (−1,0), (0,1), (0,−1), (1,−1) and (−1,1), which is the adjacency
+KBD-006 called `hex_a`, and each board is the one before it moved by
+(5,2). If y is read up and to the right instead, the adjacency is the
+same and the board step is (7,−2). KBD-006's `hex_b` is what the same
+keys give when x and y are taken 120° apart, so that pitch rises in all
+three directions. I am registering the 60° reading because it is the
+one in which the instrument's own board step is (5,2), and (5,2) is
+where KBD-002 put 2/1 on the canonical set.
+
+**Rule.** KBD-006's rule with the Lumatone's six neighbours: excess
+pieces summed over the 72 subsets, each in its window with the fewest
+pieces, ties broken by KBD-005's objective and then by the template.
+
+**Also measured.** For the top 25 of each ranking and for the keyboards
+of KBD-002, KBD-005 and KBD-006: the number of the 72 subsets in one
+piece under this adjacency; the most complete octaves of the eikosany
+that fit on the 280 keys, with y read either way and the keyboard moved
+anywhere; and whether 2/1 sits on the board step, so that every board
+carries the same layout. For each whole list: how many templates have
+2/1 on the board step, and the best of them.
+
+**Voiding checks.** (C4) each list's SHA-256 equals the one in
+`results/kbd005.json`. (C5) each winner and its excess equal
+`winner_hex_a` in `results/kbd006.json`.
+
+**Runs.** The three seed sets, basis + 13¢, inside the 12-key cap. Pure
+Python, no solver.
+
+**What I have seen.** This ranking is not blind. KBD-006's receipt
+already holds the `hex_a` winner of each list (excess 128, 96 and 126,
+boxes 13 × 6, 9 × 9 and 14 × 6, with 2/1 at (1,2), (−2,7) and (−8,5)),
+and the `hex_a` excess of KBD-002's keyboard (182, 132 and 210) and of
+the square-grid winners (160, 126 and 140). I have not seen how many
+subsets are in one piece under this adjacency, any rank under it, how
+many templates tie, anything about templates on the board step other
+than KBD-002's canonical one, or any fit on the 280 keys. I checked the
+key map against the first tool's coordinates (the same 56 keys, 280 in
+all), the fit on a board placed on itself (5 complete, 280 keys), and
+the scoring on one template of the unregistered seed set 1·3·5·13·17·19
+(excess 330, nothing in one piece, 1 complete octave on the keys).
+
+**Predictions.** These are about what I have not seen.
+
+- P-K34: in every seed set the Lumatone winner has fewer than 20 of the
+  72 subsets in one piece.
+- P-K35: in every seed set KBD-002's keyboard ranks outside the top 25.
+- P-K36: in every seed set the best template with 2/1 on the board step
+  has at least 20 per cent more excess pieces than the winner.
+- P-K37: in every seed set KBD-002's keyboard fits more complete
+  octaves of the eikosany on the 280 keys than the Lumatone winner.
+
+**Output for looking.** The winner of each seed set is added to
+`docs/genus-keyboard-playground.html` under Constraints if it is not
+already there, and the page gets a way to draw the keys as offset
+Lumatone rows.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** The limits of KBD-006's rule carry over.
+A subset's window may still be any octave, and I do not check that the
+chosen windows are on the instrument at once. The fit counts keys only,
+so it knows nothing about reach or hand position. One instrument, three
+seed sets, nothing played. I have not held a Lumatone, and the geometry
+is taken from the two tools named above.
+
+## 2026-12-18 — KBD-007 results + verdicts
+
+Run as registered (`kbd007.py` 1.0.0, pure Python, no solver, no
+scorer). Receipt `results/kbd007.json`. 60 s, 189 s and 28 s.
+
+**Voiding checks.** C4 passed in all three seed sets (the same lists as
+KBD-005 by SHA-256). C5 passed in all three (each winner and its excess
+equal KBD-006's `hex_a` winner).
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| lowest excess pieces on Lumatone keys | 128 | 96 | 126 |
+| templates tied at the lowest | 16 | 4 | 4 |
+| winner's subsets in one piece (dekany / hexany / tetrad) | 0 / 2 / 2 | 4 / 6 / 6 | 0 / 2 / 4 |
+| winner's subsets in one piece, of 72 | 4 | 16 | 6 |
+| winner's eikosany box | 13 × 6 | 9 × 9 | 14 × 6 |
+| winner's 2/1 | (1,2) | (−2,7) | (−8,5) |
+| winner: complete octaves on the 280 keys | 3 | 1 | 2 |
+| best fit among the templates tied with the winner | 3 | 4 | 4 |
+| templates with 2/1 on the board step | 376 | 575 | 128 |
+| best of those: rank, excess | 81st, 182 | 2nd, 96 | 28th, 210 |
+| best of those: complete octaves | 4 | 4 | 4 |
+| KBD-002's keyboard: rank, excess | 81st, 182 | 103rd, 132 | 27th, 210 |
+| KBD-002's keyboard: in one piece, of 72 | 4 | 12 | 2 |
+| KBD-002's keyboard: complete octaves | 4 | 2 | 2 |
+| KBD-006's square-grid winner: rank, excess | 27th, 160 | 73rd, 126 | 5th, 140 |
+| KBD-006's square-grid winner: complete octaves | 1 | 1 | 1 |
+
+**Flagship.** Four templates tie at 96, and they are two keyboards,
+each with its x and y exchanged. The excess cannot tell a keyboard from
+its exchange, because the six neighbours are the same set either way,
+but the instrument can. The registered tie-break is KBD-005's box
+objective and it picked 2/1 at (−2,7), which fits one octave of the
+eikosany on the 280 keys. Its exchange has 2/1 at (7,−2), which is the
+Lumatone's board step when y is read up and to the right, and it fits
+four complete octaves. The other tied keyboard has 2/1 at (5,2), the
+board step when y is read down and to the right, in a 7 × 9 box, and it
+also fits four. So on the flagship set a keyboard with the fewest jumps
+also repeats exactly from board to board, with 16 of 72 subsets in one
+piece. I did not expect that, and P-K36 says so.
+
+**Canonical.** The winner is in Erv's family again (the same Hermite
+normal form) and it is a wide keyboard, 13 × 6 with 2/1 at (1,2) and
+grid steps of about 194¢ and 502¢. It has 4 of 72 subsets in one piece.
+Erv's template as KBD-002 found it, with 2/1 at (5,2) on the board
+step, also has 4 of 72 in one piece. It has more excess (182 against
+128) because its split subsets are in more pieces, and it fits four
+octaves against three. On Lumatone keys nothing in the list gets more
+than a handful of the canonical subsets into one piece.
+
+**Marcus.** The winner has 6 of 72 in one piece, no dekany among them,
+on a 14 × 6 box. Of the four tied templates one fits four complete
+octaves (2/1 at (8,−3), 14 × 10) and it is not on the board step. The
+best template on the board step is 28th with excess 210.
+
+**Square against hexagon.** KBD-006's square-grid winners rank 27th,
+73rd and 5th here, and each fits one octave on the instrument. The
+corner contacts were doing a lot of the work in KBD-006.
+
+**Verdicts.**
+
+- P-K34 KEPT. The winners have 4, 16 and 6 of 72 in one piece.
+- P-K35 KEPT. KBD-002's keyboard ranks 81st, 103rd and 27th.
+- P-K36 FALSIFIED. On the flagship set a template on the board step
+  ties the winner. On the other two sets the best one has 42 and 67 per
+  cent more excess.
+- P-K37 FALSIFIED. KBD-002's keyboard fits 4, 2 and 2 complete octaves
+  against the winner's 3, 1 and 2, so it is a tie on Marcus's set.
+
+**What I take from it.** On real hexagons a fixed keyboard is worse for
+the subsets than the square grid suggested: 4, 16 and 6 of 72 in one
+piece against 20, 22 and 10. The useful result is on the flagship set,
+where the keyboard with the fewest jumps can be laid on the Lumatone so
+that every board is the same. The tie-break by box size is the wrong
+tie-break for an instrument, and fit on the instrument is the obvious
+replacement.
+
+**Post hoc.** "Best fit among the tied templates" is read from the
+receipt's top 25 and was not a registered quantity. The viewer shows it
+as a separate choice and says it is post hoc.
+
+**Limits.** As registered. In addition: the fit moves the keyboard
+anywhere on the instrument but does not exchange x and y, which is why
+the tied templates fit differently; the canonical tie is among 16
+templates and the registered winner is the one with the smallest boxes.
+I have not held a Lumatone.
+
+**Viewer.** "Fewest jumps on Lumatone keys, basis and 13¢ (exact)" is
+under Constraints for all three seed sets, and "Same fewest jumps, most
+octaves on a Lumatone (post hoc)" for the flagship set and Marcus's
+set. "Key rows" draws each row half a key along, with y up and to the
+right.
+
+## 2026-12-18 — KBD-008 pre-registration
+
+Marcus asked on 2026-12-18 for KBD-008, rerunning the 13¢ cases on
+Naren's new commit. Naren Ratan pushed gral `5b77ee5` on 2026-12-17.
+Everything from KBD-001 to KBD-007 is pinned to `332cf51`.
+
+**What changed in gral.** `git diff 332cf51 5b77ee5 -- src` is nine
+lines of `box_opt.py`, all inside `add_pitch_grid_constraint`. The grid
+steps and the fitted pitches were bounded by 1200¢. They are now bounded
+by the highest pitch in the scale plus the tolerance, which is 1213¢ for
+a scale that contains 2/1 at 13¢. Under the old bound no tone could be
+fitted above 1200¢, so 2/1 could only be fitted flat or exact. The
+solves without a pitch grid ("free" and "basis") do not call this
+function and are not rerun.
+
+**Question.** Does anything I reported from KBD-002 to KBD-007 move on
+the new commit?
+
+**Part 1, the solver.** Every KBD-002 solve that used the pitch grid,
+with `kbd002.solve` and its settings unchanged and gral at `5b77ee5`:
+arm A (tonic 1·3·5, basis, 5, 8, 13, 20 and 30¢) and arm B
+(`basis_grid13` and `basis_grid30` on the three seed sets). That is
+eleven solves. The four 13¢ solves are the primary ones, because
+KBD-004 to KBD-007 rest on them.
+
+**Part 2, the lists.** KBD-005 to KBD-007 rank a complete list, so the
+list has to be checked as well. `kbd008.py lists` enumerates again with
+the step bound widened to the new one and tests each template exactly
+under three versions of the grid constraint: the old one (steps and
+fitted pitches in 0 to 1200¢), the one `kbd005.py` actually enumerated
+(steps in 0 to 1200¢ and no bound on fitted pitches), and the new one
+(steps and fitted pitches in 0 to 1213¢). If the new list differs from
+KBD-005's, the added templates are scored with KBD-005's objective and
+the excess of KBD-006 and KBD-007 and set against the three winners.
+
+**Voiding checks.** (C6) the gral on the path is `5b77ee5` with a clean
+`src` and the diff from `332cf51` has SHA-256 `97ea15d7…c02a`. (C7) the
+"as enumerated" list of part 2 has the SHA-256 in `results/kbd005.json`
+for each seed set.
+
+**What I have seen.** Writing this run I noticed that `kbd005.py` never
+applied the old bound on fitted pitches. It bounded the steps only. So
+KBD-005's lists may be larger than what gral `332cf51` allowed, and
+"complete list of the templates box-opt could return" may have been
+true of the new commit and not of the pinned one. KBD-005's check C1
+(the smallest gral objective in each list equals CP-SAT's proved
+optimum) passed, which is why this did not show. I ran both parts on
+the unregistered seed set 1·3·5·13·17·19: the classifier found 27,084
+templates, all of them pass the new constraint and the enumerated one,
+and 5,182 of them fail the old one; one 13¢ solve on the new commit
+was OPTIMAL in 39 s. I have run nothing on the three registered seed
+sets or on the 1·3·5 tonic.
+
+**Predictions.**
+
+- P-K38: the four 13¢ solves are OPTIMAL with the objective KBD-002
+  reported.
+- P-K39: the other seven grid solves are OPTIMAL with the objective
+  KBD-002 reported.
+- P-K40: in every seed set the list under the new constraint equals
+  KBD-005's list.
+- P-K41: in every seed set the list under the old constraint is smaller
+  than KBD-005's list.
+- P-K42: in every seed set the winners of KBD-005, KBD-006 and KBD-007
+  pass the old constraint, so they were keyboards the pinned solver
+  could have returned.
+
+**No scorer.** Keyboard geometry only.
+
+**Limits stated in advance.** A solve with the same objective can
+return a different template of equal cost, and I report that as the
+same result with the keys compared separately. KBD-004's arm B (six
+unproved 300 s searches that used the grid) is not rerun, because
+KBD-005 replaced it. The 12-key cap and the three seed sets are as
+before. Nothing played.
+
+## 2026-12-18 — KBD-008 results + verdicts
+
+Run as registered (`kbd008.py` 1.0.0; part 1 on gral `5b77ee5` with
+OR-tools 9.15.6755, part 2 pure Python; no scorer). Receipt
+`results/kbd008.json`.
+
+**Voiding checks.** C6 passed: the gral on the path was `5b77ee5`, clean,
+with the registered diff. C7 passed in all three seed sets: the "as
+enumerated" list has KBD-005's SHA-256.
+
+**Part 1, the eleven solves.** All eleven are OPTIMAL. Ten return the
+objective and the keys KBD-002 reported. One changed.
+
+| solve | KBD-002 (`332cf51`) | KBD-008 (`5b77ee5`) |
+|---|---|---|
+| 1·3·5 tonic, 5¢, 8¢, 20¢, 30¢ | 15.171874, 15.171874, 10.123138, 10.123138 | the same, same keys |
+| 1·3·5 tonic, 13¢ | 12.131768, 8 × 6, Erv's family | 11.133594, 7 × 6, outside Erv's family |
+| canonical, 13¢ and 30¢ | 11.129566 and 9.112734 | the same, same keys |
+| flagship, 13¢ and 30¢ | 12.141348 and 9.109528 | the same, same keys |
+| Marcus, 13¢ and 30¢ | 12.137612 and 12.137612 | the same, same keys |
+
+**The one that changed.** On the 1·3·5 tonic at 13¢ KBD-002 reported
+Erv's template with the axes exchanged: 2/1 (5,2), 3/2 (3,1), 5/4 (2,0),
+7/4 (5,0), 11/8 (4,−2). On the new commit the optimum keeps the first
+four and moves 11/8 to (1,3). That keyboard is one column narrower, its
+worst tone is 11.1¢ off the grid, and its Hermite normal form is not
+Erv's. Its grid steps are 193.36¢ and 118.64¢, which put 2/1 at
+1204.08¢. The old bound did not allow any tone to be fitted above
+1200¢, so the pinned solver could not see this keyboard. I tested it
+with the exact grid test and it fails the old bound and passes the new
+one.
+
+So one sentence of KBD-002 was true of the pinned solver and is not
+true of the constraint as Naren means it. I wrote that box-opt returns
+Erv's template at 13¢ on both tonics. It returns it on the eikosany's
+lowest tone, on both commits. On the 1·3·5 tonic the old upper bound was
+what excluded a smaller keyboard from another family. P-K5 of KBD-002
+was scored KEPT on that solve and I am leaving that verdict as it was
+recorded, with this entry as the correction.
+
+**Part 2, the lists.**
+
+| | canonical | flagship | Marcus |
+|---|---|---|---|
+| templates under the new bound | 6,792 | 20,724 | 2,878 |
+| equal to KBD-005's list | yes | yes | yes |
+| templates under the old bound | 5,830 | 15,912 | 2,498 |
+| in KBD-005's list and not allowed by the old bound | 962 | 4,812 | 380 |
+| winners of KBD-005, KBD-006, KBD-007 allowed by the old bound | all | all | all |
+| best KBD-005 objective among the 962 / 4,812 / 380 | 641.22 | 479.19 | 727.42 |
+| best square-grid excess among them | 122 | 82 | 188 |
+| best Lumatone excess among them | 166 | 102 | 212 |
+
+Widening the step bound to 1213¢ adds no template, because no keyboard
+in the cap has a single step that large. KBD-005's lists are exactly
+the new commit's feasible sets. They were never the pinned commit's:
+`kbd005.py` bounded the steps and left the fitted pitches free, so its
+lists held 16, 30 and 15 per cent more templates than gral `332cf51`
+allowed. KBD-005's log and findings called them complete lists for the
+pinned solver, and that was wrong by those templates. It did not change
+a result. Every winner of KBD-005, KBD-006 and KBD-007 passes the old
+bound, and nothing among the extra templates beats a winner on any of
+the three scores, so each ranking has the same winner on either commit.
+Ranks below the winner in those receipts are ranks in the new commit's
+list.
+
+**Verdicts.**
+
+- P-K38 FALSIFIED. Three of the four 13¢ solves are unchanged and the
+  1·3·5 tonic is not.
+- P-K39 KEPT. The other seven solves are unchanged.
+- P-K40 KEPT. The new list equals KBD-005's in all three seed sets.
+- P-K41 KEPT. The old list is smaller in all three.
+- P-K42 KEPT. All nine winners pass the old bound.
+
+**What I take from it.** From here the pin should move to `5b77ee5`,
+since KBD-005 to KBD-007 already describe that commit's constraint. The
+claim about Erv's template needs its tonic stated: with a basis and a
+13¢ grid box-opt finds it for the eikosany on its lowest tone, and on
+the 1·3·5 tonic it finds something smaller once 2/1 may be fitted 4¢
+sharp.
+
+**Limits.** As registered. KBD-004's arm B was not rerun. I did not
+rerun KBD-001, which used no pitch grid. The 1·3·5-tonic keyboard has
+no list behind it, so I have not ranked it for the subsets.
+
+**Viewer.** The table "Does box-opt find Erv's template" now repeats
+the 13¢ row with the new result and says which commit each row is from.
+
+## 2026-12-19 — Decisions from Marcus on KBD-001 to KBD-008
+
+I gave Marcus the open questions of G-042 to G-050 as seventeen cards,
+regrouped by what they decide for the feature, and he exported his
+answers on 2026-12-19. The gate rows carry the answers as DECIDED
+annotations. Every status is still PENDING and is his to change.
+
+**The goal he stated.** These experiments should lead to a Wilsonic
+MTS-ESP feature that gives a generalized keyboard to any scale design
+except Morph, hexagonal and rectangular. He has a LinnStrument, no
+Lumatone and no Launchpad, and he tests hexagonal layouts in Wilsonic.
+
+**His answers.**
+
+- A1 scope: one harmonic-template engine for every rational design,
+  with MOS keeping Gral.
+- A2 order of designs: CPS and Euler Genus first, then Diamonds, then
+  Partch and Tritriadic.
+- B1 priorities: basis and pitch grid are required, smallest box breaks
+  ties.
+- B2 tolerance: 13¢ by default, exposed as a plugin parameter.
+- B3 computing a template in the plugin: test the fast constructive
+  method against the exact lists before choosing.
+- C1 subsets: fixed keys. Map the top-level scale once and let subsets
+  light up, with "own best octave" as a view.
+- C2: always choose the keyboard for the scale being shown.
+- D1: LinnStrument 128, 16 × 8.
+- D2: diagonals count as neighbours on the rectangular grid.
+- D3: Wilsonic's own Gral hexagons are the reference. The
+  Lumatone-specific work is dropped.
+- D4 one template per scale or one per surface: open. He would like to
+  offer one per surface and wants to understand the cost first, and he
+  falls back to one per scale if it gets complex.
+- E1 next step: breadth first (KBD-009), then the plugin prototype.
+- E2: mark PR #109 ready and merge it as one PR.
+- F1: pin gral `5b77ee5` from KBD-009 on.
+- F2: use the corrected wording about Erv's template and change nothing
+  outside the research log.
+- F3: send the reply to Naren as drafted.
+- F4: annotate answered gate parts as DECIDED and leave each status
+  PENDING for him.
+
+**What this retires.** The search for a fixed keyboard chosen for the
+subsets (KBD-004 arm B, the subset rankings of KBD-005 to KBD-007) is
+answered and is not the plugin's rule. KBD-007's fit on a Lumatone's 280
+keys and its board step are not carried forward.
+
