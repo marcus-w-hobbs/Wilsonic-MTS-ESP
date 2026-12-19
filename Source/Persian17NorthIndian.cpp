@@ -425,8 +425,8 @@ String Persian17NorthIndian::defaultScalaName() {
     if(_scale != Scale::Master) {
         n += sn;
     }
-    sn += ".scl";
-    auto snn = sn.toStdString();
+    n += ".scl";
+    auto snn = n.toStdString();
     WilsonicAppSkin::replaceAll(snn, " ", "_");
     WilsonicAppSkin::replaceAll(snn, "(", "_");
     WilsonicAppSkin::replaceAll(snn, ")", "_");

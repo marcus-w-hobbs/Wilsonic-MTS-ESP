@@ -1,5 +1,36 @@
 # Findings — dated, one paragraph each, linked to artifacts
 
+**2026-12-18 — The plugin now counts the triads that wrap past the octave,
+and the mirror follows the plugin again.** In July I found that the
+analyzer's search loop finds triads that cross the octave and that a filter
+after the loop throws every one of them away (2026-07-21, below), and I
+deferred the fix then because I did not want UI changes. Issue #117 from the
+December bug hunt found the same thing, and PR #150 fixes it in the filter
+alone: a degree d is looked up as d mod npo and moved up by whole periods,
+so the unwrapped triad the loop stored survives and the keyboard draws it
+where it sounds. The Python mirror had gone stale in a second way as well,
+because PR #61 in October moved the plugin's tolerance from 0.0005 in linear
+frequency to 0.865 cents and the mirror never followed. I brought the mirror
+up to date on both counts, kept the old behaviour behind explicit arguments
+so the July and October receipts can still be made, and reran the
+cross-validation against tests/research_cli built from PR #150. CROSSVAL-003
+now has 0 count mismatches on its 91 scales, where the stale mirror had 49,
+and CROSSVAL-002 has 0 on its 85, where it had 34. 49 of the 91 scales
+changed and none went down. Across the 70 hexanies the totals went from
+P = 29, S = 34, G = 2 to P = 41, S = 60, G = 4, so 1-3-5-7 reads (2, 2)
+instead of (1, 2), 1-3-5-15 gains the two geometric triads its wrapped
+3:15:75 chain always had, and 3-5-9-15 gains two subcontrary triads. ET and
+MOS scales gain the most: 12-ET reports G = 12 instead of 10, 31-ET 105
+instead of 91, and the 12-note Pythagorean MOS 7 instead of 6. The tolerance
+change on its own moved one scale in this corpus, the 29-note Pythagorean
+MOS (g = 0.5849625 at level 7), whose P went from 1 to 2, and it moved no
+hexany. The rule that a hexany reports G > 0 only when its seeds have a
+duplicated product still holds. I first made these receipts from the unmerged
+branch, and after #150 merged (35f756d) I reran them against main and the
+counts came out the same. Scorer v1.1.0 is untouched, and the exact scorer
+never used the mirror's filter. Artifacts: results/crossval001.json,
+results/crossval002.json, results/crossval003.json.
+
 **2026-12-16 — CATALOG-001: the list of just triads is finite, I now have
 all of it through the 13-limit, and an eikosany holds less than half of the
 11-limit part.** This started with the AI proofs of the abc conjecture,
@@ -42,6 +73,8 @@ search loop finds 2 — a third instance of the wrap-drop recorded on
 For ET the counts are large (12-ET 10, 19-ET 32, 31-ET 91) because every
 equal-step triad is geometric and the window keeps the step sizes between
 9/8 and 4/3; the Pythagorean 12-note MOS reports 6. Scorer v1.1.0 untouched.
+[Wrap-drop fixed in PR #150 (issue #117): 1-3-5-15 now reports G = 2,
+12-ET 12, 31-ET 105, the Pythagorean MOS 7. See 2026-12-18.]
 
 **2026-07-21 — The P = S diagonal is structural for every
 single-generator scale, and for CPS(n, k) with k = n/2.** All 29
@@ -128,6 +161,8 @@ whenever this is revisited, the change is contained to the filter
 rendering code. The 46 characterization checks in tests/test_tuning stay
 as the regression baseline, and they now pin the buggy behavior
 deliberately rather than incidentally.
+[Fixed 2026-12-18 in PR #150 (issue #117), in the filter only as described
+here. See 2026-12-18.]
 
 **2026-07-20 — Every hexany sits exactly on the P = S diagonal (anchored
 convention).** All 68 six-note hexanies from odd seeds ≤ 15 score P = S
@@ -158,6 +193,9 @@ octave as the bottom, which nothing in the music theory motivates. None
 of this affects the plugin's sound; it affects which triads get drawn.
 If the C++ ever gets revised toward the exact scorer's semantics, the
 receipt chain here is the regression baseline.
+[The tolerance became 0.865¢ at every register in PR #61 (issue #12), and
+the wrap-drop was fixed in PR #150; the mirror follows both since
+2026-12-18.]
 
 **2026-07-20 — 9-bearing seed sets outrank 1-3-5-7, via geometric
 freebies.** The hexany sweep's top scorers are 1-3-5-9 and 1-3-9-15
