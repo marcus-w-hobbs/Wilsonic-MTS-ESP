@@ -7936,3 +7936,22 @@ while the exact grid test of gral `5b77ee5` holds. Times are Python on
 this machine. Nothing played, and I have no LinnStrument here.
 
 Page: `docs/keyboard-surfaces-playground.html`. Gate G-051.
+
+## 2026-12-19 — Decisions from Marcus on KBD-009
+
+Marcus answered three of G-051's five questions in the session: "one
+template per scale, port the enumerator, start the plugin prototype."
+
+- (a) D4 is closed. One template per scale, chosen on the hexagonal
+  measure and oriented for the pads.
+- (b) B3 is closed. The plugin ports the complete enumerator and there
+  is no further fast-mapper experiment for now.
+- (e) The plugin prototype for issue #108 starts, with CPS and Euler
+  Genus first as he decided earlier. It is plugin-lane work on its own
+  branch and PR, and this research branch does not touch `Source/`.
+
+He did not answer (c), the hexagon measure, or (d), the 12-key cap. The
+prototype keeps both as KBD-009 had them, and `results/kbd009.json` and
+`results/kbd009_posthoc.json` are the reference the C++ port has to
+reproduce. I annotated G-051 and left its status PENDING, as he asked
+for earlier gates.
