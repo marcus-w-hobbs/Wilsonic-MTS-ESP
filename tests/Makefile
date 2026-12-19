@@ -12,6 +12,8 @@ SRC = ../Source
 CXXFLAGS = -std=c++17 -I. -I$(SRC) -DJucePlugin_IsSynth=1 -Wall -Wextra
 TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence test_partch test_tritriadic test_brun test_microtone test_tuningimp_scala
 RESEARCH_CLI = research_cli
+# On its own line so that other branches appending to TARGETS do not conflict.
+TARGETS += test_harmonic_template
 
 CORE_SRCS = \
 	paint_stubs.cpp \
@@ -37,6 +39,12 @@ all: $(TARGETS)
 
 test_wilsonicmath: test_wilsonicmath.cpp $(SRC)/WilsonicMath.cpp
 	$(CXX) $(CXXFLAGS) $^ -o $@
+
+# Harmonic-template keyboard search (JUCE-free Source/HarmonicTemplate.cpp),
+# checked against the research receipts of KBD-009. -O2 because it lists
+# about 63,000 keyboards across ten scales.
+test_harmonic_template: test_harmonic_template.cpp $(SRC)/HarmonicTemplate.cpp
+	$(CXX) $(CXXFLAGS) -O2 $^ -o $@
 
 build/Microtone_verbatim.cpp: $(SRC)/Microtone.cpp
 	mkdir -p build
@@ -118,6 +126,7 @@ $(RESEARCH_CLI): research_cli.cpp $(CORE_SRCS)
 
 run: $(TARGETS)
 	./test_wilsonicmath
+	./test_harmonic_template
 	./test_tuning
 	./test_outofband
 	./test_ascl
