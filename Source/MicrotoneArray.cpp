@@ -196,7 +196,7 @@ MicrotoneArray MicrotoneArray::microtoneArrayHarmonicLimit(int limit, float peri
 MicrotoneArray MicrotoneArray::microtoneArrayFromArray(vector<Microtone_p> inputArray) {
     MicrotoneArray retVal = MicrotoneArray();
     for(auto tone : inputArray) {
-        retVal.addMicrotone(tone);
+        retVal.addMicrotone(tone->clone());
     }
     
     return retVal;

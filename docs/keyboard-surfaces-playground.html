@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Surfaces Playground</title>
+<style>
+:root { --bg: #f3f2ed; --panel: #fcfcfa; --ink: #1f2a30; --dim: #5f6d74; --line: #d8dbd4;
+  --key: #ffffff; --o0: #dcefeb; --o1: #f3e6cf; --o2: #e6dff0; --o3: #dfe9f5; --om: #f4dcdc;
+  --edge: #8aa; --accent: #1f6f6b; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161b1e; --panel: #1e2529; --ink: #e6ebec; --dim: #9aa8ae; --line: #343e44;
+    --key: #262d32; --o0: #1f403c; --o1: #45381f; --o2: #352c47; --o3: #24364d; --om: #4a2a2a;
+    --edge: #567; --accent: #6cc5bf; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 26px 18px 80px; }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 18px; margin: 26px 0 8px; }
+p { max-width: 760px; }
+.dim { color: var(--dim); }
+.controls { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+label { font-size: 13px; color: var(--dim); display: grid; gap: 4px; }
+select { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px; margin: 12px 0; overflow-x: auto; }
+svg text { font: 10px ui-monospace, Menlo, monospace; fill: var(--ink); text-anchor: middle; }
+svg text.c { fill: var(--dim); font-size: 9px; }
+.pad { fill: var(--key); stroke: var(--line); }
+.hexk { stroke: var(--edge); }
+table { border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); }
+.legend span { display: inline-block; margin-right: 14px; font-size: 13px; color: var(--dim); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px;
+  margin-right: 4px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+<h1>Keyboard Surfaces Playground</h1>
+<p>This page shows the result of experiment KBD-009. For ten scales from five of Wilsonic's scale
+designs I listed every harmonic-template keyboard in which 3/2 and 2/1 form a basis and every tone
+is within 13¢ of a pitch grid, and then picked the best one for each of two surfaces: the 16 × 8 pads
+of a LinnStrument 128, and the hexagons of Wilsonic's Gral view.</p>
+<p>The run compared the two by template, and by that test they were different on all ten scales.
+When I looked at the pairs I saw that on five scales the two are the same hexagonal layout turned by
+a sixth of a circle or mirrored, so after the run I measured a third keyboard: the best hexagonal
+layout, in whichever of its turned forms has the smallest box on the pads. That one is the third
+choice in the menu below, and the table at the bottom says what it costs.</p>
+<p class="dim">Choose a scale, and choose which of its keyboards to draw. The same keyboard is
+drawn on both surfaces, so you can see what each one costs on the surface it was not chosen for.
+Each key shows its ratio and its cents above the lowest tone. Colour marks the octave.</p>
+
+<div class="controls">
+  <label>Scale <select id="scale"></select></label>
+  <label>Keyboard <select id="which">
+    <option value="rect">Best for the 16 × 8 pads</option>
+    <option value="hex">Best for hexagons</option>
+    <option value="one">Best for hexagons, turned to suit the pads</option></select></label>
+</div>
+
+<div class="panel"><table id="facts"></table></div>
+
+<h2>On 16 × 8 pads</h2>
+<div class="panel" id="pads"></div>
+<h2>On Wilsonic's hexagons</h2>
+<div class="panel" id="hexes"></div>
+<p class="legend"><span><i class="sw" style="background:var(--o0)"></i>the first octave</span><span><i class="sw" style="background:var(--o1)"></i>one octave up</span>
+<span><i class="sw" style="background:var(--om)"></i>one octave down</span>
+<span><i class="sw" style="background:var(--o2)"></i>two up</span>
+<span>On the pads the octaves and the cents are counted from the lowest pad that sounds.</span></p>
+
+<h2>All ten scales</h2>
+<div class="panel"><table id="all"></table></div>
+</main>
+<script>
+const DATA = {"surface":[16,8],"scales":{"hexany_1_3_5_7":{"title":"Hexany 1\u00b73\u00b75\u00b77","design":"Combination Product Sets","tones":6,"harmonics":["2","3/2","5/4","7/4"],"feasible":14662,"fit":1588,"same":false,"rect_best_diameter":true,"ratio":{"1":"35/32","8/7":"5/4","6/5":"21/16","48/35":"3/2","8/5":"7/4","12/7":"15/8","2":"2/1"},"cents":{"1":0.0,"8/7":231.2,"6/5":315.6,"48/35":546.8,"8/5":813.7,"12/7":933.1,"2":1200.0},"rect":{"positions":{"1":[0,0],"8/7":[1,0],"6/5":[-1,2],"48/35":[0,2],"8/5":[0,3],"12/7":[3,1],"2":[3,2]},"octave":[3,2],"template":[[3,2],[2,1],[3,-1],[2,2]],"width":5,"height":4,"fits":true,"hex_diameter":5,"hex_sum":56,"gral_objective":7.036628,"residual":10.114,"pads":{"complete":3,"tones":23,"shift":[-12,-10]}},"hex":{"positions":{"1":[0,0],"8/7":[-1,1],"6/5":[1,1],"48/35":[0,2],"8/5":[0,3],"12/7":[-3,4],"2":[-3,5]},"octave":[-3,5],"template":[[-3,5],[-2,3],[-3,2],[-2,4]],"width":5,"height":6,"fits":true,"hex_diameter":5,"hex_sum":56,"gral_objective":9.058446,"residual":10.114,"pads":{"complete":1,"tones":10,"shift":[-20,40]}},"one":{"positions":{"1":[0,0],"8/7":[1,0],"6/5":[-1,2],"48/35":[0,2],"8/5":[0,3],"12/7":[3,1],"2":[3,2]},"octave":[3,2],"template":[[3,2],[2,1],[3,-1],[2,2]],"width":5,"height":4,"fits":true,"hex_diameter":5,"hex_sum":56,"gral_objective":7.036628,"residual":10.114,"pads":{"complete":3,"tones":23,"shift":[-12,-10]}},"one_over":1.0,"turned":true,"fast":{"pitch":{"feasible":46,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":46,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":782,"seconds":0.3,"rect":false,"hex":false}},"exact_seconds":5.3},"dekany_1_3_5_7_9":{"title":"Dekany 1\u00b73\u00b75\u00b77\u00b79 (2 of 5)","design":"Combination Product Sets","tones":10,"harmonics":["2","3/2","5/4","7/4"],"feasible":6364,"fit":449,"same":false,"rect_best_diameter":true,"ratio":{"1":"35/32","36/35":"9/8","8/7":"5/4","6/5":"21/16","9/7":"45/32","48/35":"3/2","54/35":"27/16","8/5":"7/4","12/7":"15/8","9/5":"63/32","2":"2/1"},"cents":{"1":0.0,"36/35":48.8,"8/7":231.2,"6/5":315.6,"9/7":435.1,"48/35":546.8,"54/35":750.7,"8/5":813.7,"12/7":933.1,"9/5":1017.6,"2":1200.0},"rect":{"positions":{"1":[0,0],"36/35":[-1,1],"8/7":[1,0],"6/5":[-1,2],"9/7":[2,0],"48/35":[0,2],"54/35":[1,2],"8/5":[0,3],"12/7":[3,1],"9/5":[1,3],"2":[3,2]},"octave":[3,2],"template":[[3,2],[2,1],[3,-1],[2,2]],"width":5,"height":4,"fits":true,"hex_diameter":5,"hex_sum":136,"gral_objective":7.046272,"residual":10.911,"pads":{"complete":3,"tones":39,"shift":[-12,-10]}},"hex":{"positions":{"1":[0,0],"36/35":[1,0],"8/7":[-1,1],"6/5":[1,1],"9/7":[-2,2],"48/35":[0,2],"54/35":[-1,3],"8/5":[0,3],"12/7":[-3,4],"9/5":[-1,4],"2":[-3,5]},"octave":[-3,5],"template":[[-3,5],[-2,3],[-3,2],[-2,4]],"width":5,"height":6,"fits":true,"hex_diameter":5,"hex_sum":136,"gral_objective":9.07011,"residual":10.911,"pads":{"complete":1,"tones":16,"shift":[-19,40]}},"one":{"positions":{"1":[0,0],"36/35":[-1,1],"8/7":[1,0],"6/5":[-1,2],"9/7":[2,0],"48/35":[0,2],"54/35":[1,2],"8/5":[0,3],"12/7":[3,1],"9/5":[1,3],"2":[3,2]},"octave":[3,2],"template":[[3,2],[2,1],[3,-1],[2,2]],"width":5,"height":4,"fits":true,"hex_diameter":5,"hex_sum":136,"gral_objective":7.046272,"residual":10.911,"pads":{"complete":3,"tones":39,"shift":[-12,-10]}},"one_over":1.0,"turned":true,"fast":{"pitch":{"feasible":46,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":46,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":722,"seconds":0.5,"rect":false,"hex":false}},"exact_seconds":4.3},"eikosany_canonical":{"title":"Eikosany 1\u00b73\u00b75\u00b77\u00b79\u00b711","design":"Combination Product Sets","tones":20,"harmonics":["2","3/2","5/4","7/4","11/8"],"feasible":6792,"fit":87,"same":false,"rect_best_diameter":true,"ratio":{"1":"33/32","45/44":"135/128","35/33":"35/32","9/8":"297/256","7/6":"77/64","105/88":"315/256","5/4":"165/128","14/11":"21/16","21/16":"693/512","15/11":"45/32","63/44":"189/128","35/24":"385/256","3/2":"99/64","35/22":"105/64","18/11":"27/16","5/3":"55/32","7/4":"231/128","20/11":"15/8","15/8":"495/256","21/11":"63/32","2":"2/1"},"cents":{"1":0.0,"45/44":38.9,"35/33":101.9,"9/8":203.9,"7/6":266.9,"105/88":305.8,"5/4":386.3,"14/11":417.5,"21/16":470.8,"15/11":537.0,"63/44":621.4,"35/24":653.2,"3/2":702.0,"35/22":803.8,"18/11":852.6,"5/3":884.4,"7/4":968.8,"20/11":1035.0,"15/8":1088.3,"21/11":1119.5,"2":1200.0},"rect":{"positions":{"1":[0,0],"45/44":[-1,2],"35/33":[0,1],"9/8":[1,0],"7/6":[2,-1],"105/88":[1,1],"5/4":[2,0],"14/11":[1,2],"21/16":[3,-1],"15/11":[1,3],"63/44":[2,2],"35/24":[4,-1],"3/2":[3,1],"35/22":[3,2],"18/11":[2,4],"5/3":[4,1],"7/4":[5,0],"20/11":[3,4],"15/8":[5,1],"21/11":[4,3],"2":[5,2]},"octave":[5,2],"template":[[5,2],[3,1],[2,0],[5,0],[4,-2]],"width":7,"height":6,"fits":true,"hex_diameter":7,"hex_sum":672,"gral_objective":11.129566,"residual":12.854,"pads":{"complete":2,"tones":58,"shift":[-28,-11]}},"hex":{"positions":{"1":[0,0],"45/44":[-2,1],"35/33":[-1,1],"9/8":[0,1],"7/6":[1,1],"105/88":[-1,2],"5/4":[0,2],"14/11":[-2,3],"21/16":[1,2],"15/11":[-3,4],"63/44":[-2,4],"35/24":[1,3],"3/2":[-1,4],"35/22":[-2,5],"18/11":[-4,6],"5/3":[-1,5],"7/4":[0,5],"20/11":[-4,7],"15/8":[-1,6],"21/11":[-3,7],"2":[-2,7]},"octave":[-2,7],"template":[[-2,7],[-1,4],[0,2],[0,5],[2,2]],"width":6,"height":8,"fits":true,"hex_diameter":7,"hex_sum":672,"gral_objective":12.162352,"residual":12.854,"pads":{"complete":1,"tones":23,"shift":[-10,49]}},"one":{"positions":{"1":[0,0],"45/44":[-1,2],"35/33":[0,1],"9/8":[1,0],"7/6":[2,-1],"105/88":[1,1],"5/4":[2,0],"14/11":[1,2],"21/16":[3,-1],"15/11":[1,3],"63/44":[2,2],"35/24":[4,-1],"3/2":[3,1],"35/22":[3,2],"18/11":[2,4],"5/3":[4,1],"7/4":[5,0],"20/11":[3,4],"15/8":[5,1],"21/11":[4,3],"2":[5,2]},"octave":[5,2],"template":[[5,2],[3,1],[2,0],[5,0],[4,-2]],"width":7,"height":6,"fits":true,"hex_diameter":7,"hex_sum":672,"gral_objective":11.129566,"residual":12.854,"pads":{"complete":2,"tones":58,"shift":[-28,-11]}},"one_over":1.0,"turned":true,"fast":{"pitch":{"feasible":34,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":34,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":3460,"seconds":11.7,"rect":false,"hex":false}},"exact_seconds":12.4},"eikosany_flagship":{"title":"Eikosany 1\u00b77\u00b79\u00b711\u00b715\u00b729","design":"Combination Product Sets","tones":20,"harmonics":["2","3/2","5/4","7/4","11/8","29/16"],"feasible":20724,"fit":184,"same":false,"rect_best_diameter":false,"ratio":{"1":"261/256","30/29":"135/128","77/72":"2233/2048","385/348":"1155/1024","55/48":"4785/4096","308/261":"77/64","11/9":"319/256","110/87":"165/128","77/58":"693/512","11/8":"2871/2048","165/116":"1485/1024","35/24":"3045/2048","44/29":"99/64","14/9":"203/128","140/87":"105/64","5/3":"435/256","7/4":"1827/1024","105/58":"945/512","15/8":"3915/2048","56/29":"63/32","2":"2/1"},"cents":{"1":0.0,"30/29":58.7,"77/72":116.2,"385/348":174.9,"55/48":235.7,"308/261":286.7,"11/9":347.4,"110/87":406.1,"77/58":490.6,"11/8":551.3,"165/116":610.0,"35/24":653.2,"44/29":721.7,"14/9":764.9,"140/87":823.6,"5/3":884.4,"7/4":968.8,"105/58":1027.5,"15/8":1088.3,"56/29":1139.2,"2":1200.0},"rect":{"positions":{"1":[0,0],"30/29":[-3,1],"77/72":[-2,1],"385/348":[-5,2],"55/48":[-4,2],"308/261":[-3,2],"11/9":[-2,2],"110/87":[-5,3],"77/58":[-3,3],"11/8":[-2,3],"165/116":[-5,4],"35/24":[0,3],"44/29":[-3,4],"14/9":[2,3],"140/87":[-1,4],"5/3":[0,4],"7/4":[2,4],"105/58":[-1,5],"15/8":[0,5],"56/29":[1,5],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[-1,2],[2,4],[-2,3],[3,4]],"width":8,"height":6,"fits":true,"hex_diameter":10,"hex_sum":837,"gral_objective":12.141348,"residual":13.832,"pads":{"complete":1,"tones":34,"shift":[-7,-33]}},"hex":{"positions":{"1":[0,0],"30/29":[-2,1],"77/72":[-1,1],"385/348":[-3,2],"55/48":[-2,2],"308/261":[-4,3],"11/9":[-3,3],"110/87":[-5,4],"77/58":[-4,4],"11/8":[-3,4],"165/116":[-5,5],"35/24":[1,3],"44/29":[-6,6],"14/9":[0,4],"140/87":[-2,5],"5/3":[-1,5],"7/4":[0,5],"105/58":[-2,6],"15/8":[-1,6],"56/29":[-3,7],"2":[-2,7]},"octave":[-2,7],"template":[[-2,7],[-1,4],[0,2],[0,5],[-3,4],[1,5]],"width":8,"height":8,"fits":true,"hex_diameter":7,"hex_sum":742,"gral_objective":14.163684,"residual":14.815,"pads":{"complete":1,"tones":22,"shift":[-8,49]}},"one":{"positions":{"1":[0,0],"30/29":[2,-1],"77/72":[1,0],"385/348":[3,-1],"55/48":[2,0],"308/261":[4,-1],"11/9":[3,0],"110/87":[5,-1],"77/58":[4,0],"11/8":[3,1],"165/116":[5,0],"35/24":[-1,4],"44/29":[6,0],"14/9":[0,4],"140/87":[2,3],"5/3":[1,4],"7/4":[0,5],"105/58":[2,4],"15/8":[1,5],"56/29":[3,4],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[0,2],[0,5],[3,1],[-1,6]],"width":8,"height":7,"fits":true,"hex_diameter":7,"hex_sum":742,"gral_objective":13.160552,"residual":14.815,"pads":{"complete":1,"tones":39,"shift":[-11,-34]}},"one_over":1.0839,"turned":false,"fast":{"pitch":{"feasible":30,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":22,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":11414,"seconds":89.8,"rect":false,"hex":false}},"exact_seconds":41.8},"eikosany_marcus":{"title":"Eikosany 1\u00b745\u00b7135\u00b7225\u00b719\u00b7377","design":"Combination Product Sets","tones":20,"harmonics":["2","3/2","5/4","13/8","19/16","29/16"],"feasible":2878,"fit":27,"same":false,"rect_best_diameter":true,"ratio":{"1":"16965/16384","380/377":"4275/4096","135/128":"2290275/2097152","12825/12064":"577125/524288","19/16":"322335/262144","450/377":"10125/8192","456/377":"2565/2048","5/4":"84825/65536","30375/24128":"1366875/1048576","675/512":"11451375/8388608","4275/3016":"192375/131072","540/377":"6075/4096","95/64":"1611675/1048576","3/2":"50895/32768","608/377":"855/512","76/45":"7163/4096","2565/1508":"115425/65536","225/128":"3817125/2097152","57/32":"967005/524288","675/377":"30375/16384","2":"2/1"},"cents":{"1":0.0,"380/377":13.7,"135/128":92.2,"12825/12064":105.9,"19/16":297.5,"450/377":306.4,"456/377":329.4,"5/4":386.3,"30375/24128":398.6,"675/512":478.5,"4275/3016":603.9,"540/377":622.1,"95/64":683.8,"3/2":702.0,"608/377":827.4,"76/45":907.3,"2565/1508":919.6,"225/128":976.5,"57/32":999.5,"675/377":1008.4,"2":1200.0},"rect":{"positions":{"1":[0,0],"380/377":[-2,1],"135/128":[1,0],"12825/12064":[-1,1],"19/16":[1,1],"450/377":[-1,2],"456/377":[-3,3],"5/4":[2,1],"30375/24128":[0,2],"675/512":[3,1],"4275/3016":[0,3],"540/377":[-2,4],"95/64":[3,2],"3/2":[1,3],"608/377":[-2,5],"76/45":[1,4],"2565/1508":[-1,5],"225/128":[4,3],"57/32":[2,4],"675/377":[0,5],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[2,1],[7,6],[1,1],[0,0]],"width":8,"height":6,"fits":true,"hex_diameter":8,"hex_sum":724,"gral_objective":12.137612,"residual":6.067,"pads":{"complete":1,"tones":33,"shift":[-10,-35]}},"hex":{"positions":{"1":[0,0],"380/377":[2,-1],"135/128":[-1,1],"12825/12064":[1,0],"19/16":[-1,2],"450/377":[1,1],"456/377":[3,0],"5/4":[-2,3],"30375/24128":[0,2],"675/512":[-3,4],"4275/3016":[0,3],"540/377":[2,2],"95/64":[-3,5],"3/2":[-1,4],"608/377":[2,3],"76/45":[-1,5],"2565/1508":[1,4],"225/128":[-4,7],"57/32":[-2,6],"675/377":[0,5],"2":[-2,7]},"octave":[-2,7],"template":[[-2,7],[-1,4],[-2,3],[-7,13],[-1,2],[0,0]],"width":8,"height":9,"fits":false,"hex_diameter":8,"hex_sum":724,"gral_objective":15.184176,"residual":6.067,"pads":{"complete":0,"tones":24,"shift":[-10,49]}},"one":{"positions":{"1":[0,0],"380/377":[-2,1],"135/128":[1,0],"12825/12064":[-1,1],"19/16":[1,1],"450/377":[-1,2],"456/377":[-3,3],"5/4":[2,1],"30375/24128":[0,2],"675/512":[3,1],"4275/3016":[0,3],"540/377":[-2,4],"95/64":[3,2],"3/2":[1,3],"608/377":[-2,5],"76/45":[1,4],"2565/1508":[-1,5],"225/128":[4,3],"57/32":[2,4],"675/377":[0,5],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[2,1],[7,6],[1,1],[0,0]],"width":8,"height":6,"fits":true,"hex_diameter":8,"hex_sum":724,"gral_objective":12.137612,"residual":6.067,"pads":{"complete":1,"tones":33,"shift":[-10,-35]}},"one_over":1.0,"turned":true,"fast":{"pitch":{"feasible":0,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":0,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":0,"seconds":14.6,"rect":false,"hex":false}},"exact_seconds":7.4},"euler_genus_1_3_5_7_9_11":{"title":"Euler genus 1\u00b73\u00b75\u00b77\u00b79\u00b711","design":"Euler Genus 6","tones":32,"harmonics":["2","3/2","5/4","7/4","11/8"],"feasible":2100,"fit":14,"same":false,"rect_best_diameter":true,"ratio":{"1":"1","2079/2048":"2079/2048","33/32":"33/32","135/128":"135/128","35/32":"35/32","9/8":"9/8","1155/1024":"1155/1024","297/256":"297/256","77/64":"77/64","315/256":"315/256","5/4":"5/4","10395/8192":"10395/8192","165/128":"165/128","21/16":"21/16","693/512":"693/512","11/8":"11/8","45/32":"45/32","1485/1024":"1485/1024","189/128":"189/128","3/2":"3/2","385/256":"385/256","99/64":"99/64","105/64":"105/64","27/16":"27/16","3465/2048":"3465/2048","55/32":"55/32","7/4":"7/4","231/128":"231/128","945/512":"945/512","15/8":"15/8","495/256":"495/256","63/32":"63/32","2":"2/1"},"cents":{"1":0.0,"2079/2048":26.0,"33/32":53.3,"135/128":92.2,"35/32":155.1,"9/8":203.9,"1155/1024":208.4,"297/256":257.2,"77/64":320.1,"315/256":359.0,"5/4":386.3,"10395/8192":412.3,"165/128":439.6,"21/16":470.8,"693/512":524.1,"11/8":551.3,"45/32":590.2,"1485/1024":643.5,"189/128":674.7,"3/2":702.0,"385/256":706.5,"99/64":755.2,"105/64":857.1,"27/16":905.9,"3465/2048":910.4,"55/32":937.6,"7/4":968.8,"231/128":1022.1,"945/512":1061.0,"15/8":1088.3,"495/256":1141.5,"63/32":1172.7,"2":1200.0},"rect":{"positions":{"1":[0,0],"2079/2048":[-5,3],"33/32":[-3,2],"135/128":[-1,1],"35/32":[-2,2],"9/8":[0,1],"1155/1024":[-5,4],"297/256":[-3,3],"77/64":[-4,4],"315/256":[-2,3],"5/4":[0,2],"10395/8192":[-5,5],"165/128":[-3,4],"21/16":[-1,3],"693/512":[-4,5],"11/8":[-2,4],"45/32":[0,3],"1485/1024":[-3,5],"189/128":[-1,4],"3/2":[1,3],"385/256":[-4,6],"99/64":[-2,5],"105/64":[-1,5],"27/16":[1,4],"3465/2048":[-4,7],"55/32":[-2,6],"7/4":[0,5],"231/128":[-3,7],"945/512":[-1,6],"15/8":[1,5],"495/256":[-2,7],"63/32":[0,6],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[0,2],[0,5],[-2,4]],"width":8,"height":8,"fits":true,"hex_diameter":9,"hex_sum":1832,"gral_objective":14.296078,"residual":11.921,"pads":{"complete":1,"tones":52,"shift":[-7,-35]}},"hex":{"positions":{"1":[0,0],"2079/2048":[5,-2],"33/32":[3,-1],"135/128":[1,0],"35/32":[2,0],"9/8":[0,1],"1155/1024":[5,-1],"297/256":[3,0],"77/64":[4,0],"315/256":[2,1],"5/4":[0,2],"10395/8192":[5,0],"165/128":[3,1],"21/16":[1,2],"693/512":[4,1],"11/8":[2,2],"45/32":[0,3],"1485/1024":[3,2],"189/128":[1,3],"3/2":[-1,4],"385/256":[4,2],"99/64":[2,3],"105/64":[1,4],"27/16":[-1,5],"3465/2048":[4,3],"55/32":[2,4],"7/4":[0,5],"231/128":[3,4],"945/512":[1,5],"15/8":[-1,6],"495/256":[2,5],"63/32":[0,6],"2":[-2,7]},"octave":[-2,7],"template":[[-2,7],[-1,4],[0,2],[0,5],[2,2]],"width":8,"height":10,"fits":false,"hex_diameter":9,"hex_sum":1832,"gral_objective":16.350014,"residual":11.921,"pads":{"complete":0,"tones":38,"shift":[-14,56]}},"one":{"positions":{"1":[0,0],"2079/2048":[-5,3],"33/32":[-3,2],"135/128":[-1,1],"35/32":[-2,2],"9/8":[0,1],"1155/1024":[-5,4],"297/256":[-3,3],"77/64":[-4,4],"315/256":[-2,3],"5/4":[0,2],"10395/8192":[-5,5],"165/128":[-3,4],"21/16":[-1,3],"693/512":[-4,5],"11/8":[-2,4],"45/32":[0,3],"1485/1024":[-3,5],"189/128":[-1,4],"3/2":[1,3],"385/256":[-4,6],"99/64":[-2,5],"105/64":[-1,5],"27/16":[1,4],"3465/2048":[-4,7],"55/32":[-2,6],"7/4":[0,5],"231/128":[-3,7],"945/512":[-1,6],"15/8":[1,5],"495/256":[-2,7],"63/32":[0,6],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[0,2],[0,5],[-2,4]],"width":8,"height":8,"fits":true,"hex_diameter":9,"hex_sum":1832,"gral_objective":14.296078,"residual":11.921,"pads":{"complete":1,"tones":52,"shift":[-7,-35]}},"one_over":1.0,"turned":true,"fast":{"pitch":{"feasible":26,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":28,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":2788,"seconds":26.2,"rect":false,"hex":false}},"exact_seconds":9.3},"diamond_1_3_5_7":{"title":"Tetradic diamond 1\u00b73\u00b75\u00b77","design":"Diamonds","tones":13,"harmonics":["2","3/2","5/4","7/4"],"feasible":3700,"fit":325,"same":false,"rect_best_diameter":false,"ratio":{"1":"1","8/7":"8/7","7/6":"7/6","6/5":"6/5","5/4":"5/4","4/3":"4/3","7/5":"7/5","10/7":"10/7","3/2":"3/2","8/5":"8/5","5/3":"5/3","12/7":"12/7","7/4":"7/4","2":"2/1"},"cents":{"1":0.0,"8/7":231.2,"7/6":266.9,"6/5":315.6,"5/4":386.3,"4/3":498.0,"7/5":582.5,"10/7":617.5,"3/2":702.0,"8/5":813.7,"5/3":884.4,"12/7":933.1,"7/4":968.8,"2":1200.0},"rect":{"positions":{"1":[0,0],"8/7":[0,2],"7/6":[2,-1],"6/5":[1,1],"5/4":[2,0],"4/3":[2,1],"7/5":[3,0],"10/7":[2,2],"3/2":[3,1],"8/5":[3,2],"5/3":[4,1],"12/7":[3,3],"7/4":[5,0],"2":[5,2]},"octave":[5,2],"template":[[5,2],[3,1],[2,0],[5,0]],"width":6,"height":5,"fits":true,"hex_diameter":7,"hex_sum":246,"gral_objective":9.068016,"residual":5.785,"pads":{"complete":2,"tones":40,"shift":[-28,-11]}},"hex":{"positions":{"1":[0,0],"8/7":[-1,1],"7/6":[0,1],"6/5":[1,1],"5/4":[-3,2],"4/3":[-1,2],"7/5":[1,2],"10/7":[-4,3],"3/2":[-2,3],"8/5":[0,3],"5/3":[-4,4],"12/7":[-3,4],"7/4":[-2,4],"2":[-3,5]},"octave":[-3,5],"template":[[-3,5],[-2,3],[-3,2],[-2,4]],"width":6,"height":6,"fits":true,"hex_diameter":5,"hex_sum":240,"gral_objective":10.084355,"residual":10.558,"pads":{"complete":1,"tones":22,"shift":[-17,38]}},"one":{"positions":{"1":[0,0],"8/7":[1,0],"7/6":[0,1],"6/5":[-1,2],"5/4":[3,-1],"4/3":[1,1],"7/5":[-1,3],"10/7":[4,-1],"3/2":[2,1],"8/5":[0,3],"5/3":[4,0],"12/7":[3,1],"7/4":[2,2],"2":[3,2]},"octave":[3,2],"template":[[3,2],[2,1],[3,-1],[2,2]],"width":6,"height":5,"fits":true,"hex_diameter":5,"hex_sum":240,"gral_objective":9.072638,"residual":10.558,"pads":{"complete":2,"tones":47,"shift":[-14,-10]}},"one_over":1.0005,"turned":false,"fast":{"pitch":{"feasible":46,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":46,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":722,"seconds":0.8,"rect":false,"hex":false}},"exact_seconds":3.2},"diamond_1_3_5_7_9_11":{"title":"Hexadic diamond 1\u00b73\u00b75\u00b77\u00b79\u00b711","design":"Diamonds","tones":29,"harmonics":["2","3/2","5/4","7/4","11/8"],"feasible":2994,"fit":40,"same":false,"rect_best_diameter":true,"ratio":{"1":"1","12/11":"12/11","11/10":"11/10","10/9":"10/9","9/8":"9/8","8/7":"8/7","7/6":"7/6","6/5":"6/5","11/9":"11/9","5/4":"5/4","14/11":"14/11","9/7":"9/7","4/3":"4/3","11/8":"11/8","7/5":"7/5","10/7":"10/7","16/11":"16/11","3/2":"3/2","14/9":"14/9","11/7":"11/7","8/5":"8/5","18/11":"18/11","5/3":"5/3","12/7":"12/7","7/4":"7/4","16/9":"16/9","9/5":"9/5","20/11":"20/11","11/6":"11/6","2":"2/1"},"cents":{"1":0.0,"12/11":150.6,"11/10":165.0,"10/9":182.4,"9/8":203.9,"8/7":231.2,"7/6":266.9,"6/5":315.6,"11/9":347.4,"5/4":386.3,"14/11":417.5,"9/7":435.1,"4/3":498.0,"11/8":551.3,"7/5":582.5,"10/7":617.5,"16/11":648.7,"3/2":702.0,"14/9":764.9,"11/7":782.5,"8/5":813.7,"18/11":852.6,"5/3":884.4,"12/7":933.1,"7/4":968.8,"16/9":996.1,"9/5":1017.6,"20/11":1035.0,"11/6":1049.4,"2":1200.0},"rect":{"positions":{"1":[0,0],"12/11":[3,-1],"11/10":[-2,3],"10/9":[2,0],"9/8":[1,1],"8/7":[0,2],"7/6":[3,0],"6/5":[1,2],"11/9":[0,3],"5/4":[3,1],"14/11":[6,-1],"9/7":[1,3],"4/3":[3,2],"11/8":[1,4],"7/5":[4,2],"10/7":[3,3],"16/11":[6,1],"3/2":[4,3],"14/9":[6,2],"11/7":[1,6],"8/5":[4,4],"18/11":[7,2],"5/3":[6,3],"12/7":[4,5],"7/4":[7,3],"16/9":[6,4],"9/5":[5,5],"20/11":[9,2],"11/6":[4,6],"2":[7,5]},"octave":[7,5],"template":[[7,5],[4,3],[3,1],[7,3],[1,4]],"width":12,"height":8,"fits":true,"hex_diameter":12,"hex_sum":1984,"gral_objective":18.297539,"residual":4.405,"pads":{"complete":1,"tones":40,"shift":[-46,-34]}},"hex":{"positions":{"1":[0,0],"12/11":[-4,3],"11/10":[5,-2],"10/9":[-2,2],"9/8":[0,1],"8/7":[2,0],"7/6":[-3,3],"6/5":[1,1],"11/9":[3,0],"5/4":[-2,3],"14/11":[-7,6],"9/7":[2,1],"4/3":[-1,3],"11/8":[3,1],"7/5":[-2,4],"10/7":[0,3],"16/11":[-5,6],"3/2":[-1,4],"14/9":[-4,6],"11/7":[5,1],"8/5":[0,4],"18/11":[-5,7],"5/3":[-3,6],"12/7":[1,4],"7/4":[-4,7],"16/9":[-2,6],"9/5":[0,5],"20/11":[-7,9],"11/6":[2,4],"2":[-2,7]},"octave":[-2,7],"template":[[-2,7],[-1,4],[-2,3],[-4,7],[3,1]],"width":13,"height":12,"fits":false,"hex_diameter":12,"hex_sum":1923,"gral_objective":23.402027,"residual":4.405,"pads":{"complete":0,"tones":34,"shift":[-9,52]}},"one":{"positions":{"1":[0,0],"12/11":[4,-1],"11/10":[-5,3],"10/9":[2,0],"9/8":[0,1],"8/7":[-2,2],"7/6":[3,0],"6/5":[-1,2],"11/9":[-3,3],"5/4":[2,1],"14/11":[7,-1],"9/7":[-2,3],"4/3":[1,2],"11/8":[-3,4],"7/5":[2,2],"10/7":[0,3],"16/11":[5,1],"3/2":[1,3],"14/9":[4,2],"11/7":[-5,6],"8/5":[0,4],"18/11":[5,2],"5/3":[3,3],"12/7":[-1,5],"7/4":[4,3],"16/9":[2,4],"9/5":[0,5],"20/11":[7,2],"11/6":[-2,6],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[2,1],[4,3],[-3,4]],"width":13,"height":8,"fits":true,"hex_diameter":12,"hex_sum":1923,"gral_objective":19.322839,"residual":4.405,"pads":{"complete":1,"tones":43,"shift":[-9,-34]}},"one_over":1.056,"turned":false,"fast":{"pitch":{"feasible":22,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":20,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":2704,"seconds":21.1,"rect":true,"hex":true}},"exact_seconds":11.2},"partch_43":{"title":"Partch's 43 tones","design":"Partch","tones":43,"harmonics":["2","3/2","5/4","7/4","11/8"],"feasible":1194,"fit":9,"same":false,"rect_best_diameter":true,"ratio":{"1":"1","81/80":"81/80","33/32":"33/32","21/20":"21/20","16/15":"16/15","12/11":"12/11","11/10":"11/10","10/9":"10/9","9/8":"9/8","8/7":"8/7","7/6":"7/6","32/27":"32/27","6/5":"6/5","11/9":"11/9","5/4":"5/4","14/11":"14/11","9/7":"9/7","21/16":"21/16","4/3":"4/3","27/20":"27/20","11/8":"11/8","7/5":"7/5","10/7":"10/7","16/11":"16/11","40/27":"40/27","3/2":"3/2","32/21":"32/21","14/9":"14/9","11/7":"11/7","8/5":"8/5","18/11":"18/11","5/3":"5/3","27/16":"27/16","12/7":"12/7","7/4":"7/4","16/9":"16/9","9/5":"9/5","20/11":"20/11","11/6":"11/6","15/8":"15/8","40/21":"40/21","64/33":"64/33","160/81":"160/81","2":"2/1"},"cents":{"1":0.0,"81/80":21.5,"33/32":53.3,"21/20":84.5,"16/15":111.7,"12/11":150.6,"11/10":165.0,"10/9":182.4,"9/8":203.9,"8/7":231.2,"7/6":266.9,"32/27":294.1,"6/5":315.6,"11/9":347.4,"5/4":386.3,"14/11":417.5,"9/7":435.1,"21/16":470.8,"4/3":498.0,"27/20":519.6,"11/8":551.3,"7/5":582.5,"10/7":617.5,"16/11":648.7,"40/27":680.4,"3/2":702.0,"32/21":729.2,"14/9":764.9,"11/7":782.5,"8/5":813.7,"18/11":852.6,"5/3":884.4,"27/16":905.9,"12/7":933.1,"7/4":968.8,"16/9":996.1,"9/5":1017.6,"20/11":1035.0,"11/6":1049.4,"15/8":1088.3,"40/21":1115.5,"64/33":1146.7,"160/81":1178.5,"2":1200.0},"rect":{"positions":{"1":[0,0],"81/80":[-1,1],"33/32":[-2,2],"21/20":[1,0],"16/15":[0,1],"12/11":[3,-1],"11/10":[-2,3],"10/9":[2,0],"9/8":[1,1],"8/7":[0,2],"7/6":[3,0],"32/27":[2,1],"6/5":[1,2],"11/9":[0,3],"5/4":[3,1],"14/11":[6,-1],"9/7":[1,3],"21/16":[4,1],"4/3":[3,2],"27/20":[2,3],"11/8":[1,4],"7/5":[4,2],"10/7":[3,3],"16/11":[6,1],"40/27":[5,2],"3/2":[4,3],"32/21":[3,4],"14/9":[6,2],"11/7":[1,6],"8/5":[4,4],"18/11":[7,2],"5/3":[6,3],"27/16":[5,4],"12/7":[4,5],"7/4":[7,3],"16/9":[6,4],"9/5":[5,5],"20/11":[9,2],"11/6":[4,6],"15/8":[7,4],"40/21":[6,5],"64/33":[9,3],"160/81":[8,4],"2":[7,5]},"octave":[7,5],"template":[[7,5],[4,3],[3,1],[7,3],[1,4]],"width":12,"height":8,"fits":true,"hex_diameter":12,"hex_sum":4558,"gral_objective":18.575114,"residual":4.808,"pads":{"complete":1,"tones":64,"shift":[-45,-34]}},"hex":{"positions":{"1":[0,0],"81/80":[2,-1],"33/32":[4,-2],"21/20":[-1,1],"16/15":[1,0],"12/11":[-4,3],"11/10":[5,-2],"10/9":[-2,2],"9/8":[0,1],"8/7":[2,0],"7/6":[-3,3],"32/27":[-1,2],"6/5":[1,1],"11/9":[3,0],"5/4":[-2,3],"14/11":[-7,6],"9/7":[2,1],"21/16":[-3,4],"4/3":[-1,3],"27/20":[1,2],"11/8":[3,1],"7/5":[-2,4],"10/7":[0,3],"16/11":[-5,6],"40/27":[-3,5],"3/2":[-1,4],"32/21":[1,3],"14/9":[-4,6],"11/7":[5,1],"8/5":[0,4],"18/11":[-5,7],"5/3":[-3,6],"27/16":[-1,5],"12/7":[1,4],"7/4":[-4,7],"16/9":[-2,6],"9/5":[0,5],"20/11":[-7,9],"11/6":[2,4],"15/8":[-3,7],"40/21":[-1,6],"64/33":[-6,9],"160/81":[-4,8],"2":[-2,7]},"octave":[-2,7],"template":[[-2,7],[-1,4],[-2,3],[-4,7],[3,1]],"width":13,"height":12,"fits":false,"hex_diameter":12,"hex_sum":4128,"gral_objective":23.747318,"residual":4.808,"pads":{"complete":0,"tones":50,"shift":[-7,48]}},"one":{"positions":{"1":[0,0],"81/80":[-2,1],"33/32":[-4,2],"21/20":[1,0],"16/15":[-1,1],"12/11":[4,-1],"11/10":[-5,3],"10/9":[2,0],"9/8":[0,1],"8/7":[-2,2],"7/6":[3,0],"32/27":[1,1],"6/5":[-1,2],"11/9":[-3,3],"5/4":[2,1],"14/11":[7,-1],"9/7":[-2,3],"21/16":[3,1],"4/3":[1,2],"27/20":[-1,3],"11/8":[-3,4],"7/5":[2,2],"10/7":[0,3],"16/11":[5,1],"40/27":[3,2],"3/2":[1,3],"32/21":[-1,4],"14/9":[4,2],"11/7":[-5,6],"8/5":[0,4],"18/11":[5,2],"5/3":[3,3],"27/16":[1,4],"12/7":[-1,5],"7/4":[4,3],"16/9":[2,4],"9/5":[0,5],"20/11":[7,2],"11/6":[-2,6],"15/8":[3,4],"40/21":[1,5],"64/33":[6,3],"160/81":[4,4],"2":[2,5]},"octave":[2,5],"template":[[2,5],[1,3],[2,1],[4,3],[-3,4]],"width":13,"height":8,"fits":true,"hex_diameter":12,"hex_sum":4128,"gral_objective":19.585714,"residual":4.808,"pads":{"complete":1,"tones":67,"shift":[-9,-34]}},"one_over":1.0544,"turned":false,"fast":{"pitch":{"feasible":22,"seconds":0.2,"rect":false,"hex":false},"key":{"feasible":20,"seconds":0.2,"rect":false,"hex":false},"float":{"feasible":2654,"seconds":43.7,"rect":true,"hex":true}},"exact_seconds":8.0},"tritriadic_4_5_6":{"title":"Tritriadic, mediant 5/4, dominant 3/2","design":"Tritriadic","tones":7,"harmonics":["2","3/2","5/4"],"feasible":1626,"fit":325,"same":false,"rect_best_diameter":false,"ratio":{"1":"1","9/8":"9/8","5/4":"5/4","4/3":"4/3","3/2":"3/2","5/3":"5/3","15/8":"15/8","2":"2/1"},"cents":{"1":0.0,"9/8":203.9,"5/4":386.3,"4/3":498.0,"3/2":702.0,"5/3":884.4,"15/8":1088.3,"2":1200.0},"rect":{"positions":{"1":[0,0],"9/8":[1,0],"5/4":[2,0],"4/3":[0,1],"3/2":[1,1],"5/3":[2,1],"15/8":[3,1],"2":[1,2]},"octave":[1,2],"template":[[1,2],[1,1],[2,0]],"width":4,"height":3,"fits":true,"hex_diameter":4,"hex_sum":50,"gral_objective":5.025622,"residual":8.961,"pads":{"complete":4,"tones":28,"shift":[-5,-10]}},"hex":{"positions":{"1":[0,0],"9/8":[1,0],"5/4":[2,0],"4/3":[-1,1],"3/2":[0,1],"5/3":[1,1],"15/8":[2,1],"2":[-1,2]},"octave":[-1,2],"template":[[-1,2],[0,1],[2,0]],"width":4,"height":3,"fits":true,"hex_diameter":3,"hex_sum":48,"gral_objective":5.026222,"residual":8.961,"pads":{"complete":4,"tones":28,"shift":[-4,16]}},"one":{"positions":{"1":[0,0],"9/8":[1,0],"5/4":[2,0],"4/3":[-1,1],"3/2":[0,1],"5/3":[1,1],"15/8":[2,1],"2":[-1,2]},"octave":[-1,2],"template":[[-1,2],[0,1],[2,0]],"width":4,"height":3,"fits":true,"hex_diameter":3,"hex_sum":48,"gral_objective":5.026222,"residual":8.961,"pads":{"complete":4,"tones":28,"shift":[-4,16]}},"one_over":1.0001,"turned":false,"fast":{"pitch":{"feasible":58,"seconds":0.1,"rect":false,"hex":false},"key":{"feasible":58,"seconds":0.1,"rect":false,"hex":false},"float":{"feasible":268,"seconds":0.1,"rect":true,"hex":true}},"exact_seconds":0.6}}};
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function row(t, cells, head) {
+  const tr = document.createElement('tr');
+  cells.forEach(c => { const td = document.createElement(head ? 'th' : 'td'); td.textContent = c; tr.appendChild(td); });
+  t.appendChild(tr);
+}
+const OCT = {'-2': 'var(--om)', '-1': 'var(--om)', '0': 'var(--o0)', '1': 'var(--o1)', '2': 'var(--o2)', '3': 'var(--o3)'};
+function octFill(n) { return OCT[String(Math.max(-2, Math.min(3, n)))]; }
+
+function cells(sc, kb, lo, hi) {
+  const out = [];
+  for (let n = lo; n <= hi; n++) for (const p in kb.positions) {
+    if (p === '2') continue;
+    const [x, y] = kb.positions[p];
+    out.push({p, n, x: x + n * kb.octave[0], y: y + n * kb.octave[1],
+      ratio: sc.ratio[p], cents: sc.cents[p] + 1200 * n});
+  }
+  return out;
+}
+
+function drawPads(sc, kb) {
+  const host = $('pads'); host.textContent = '';
+  const [cols, rows] = DATA.surface;
+  const W = 68, H = 44, pad = 6;
+  const svg = el('svg', {width: cols * W + 2 * pad, height: rows * H + 2 * pad, role: 'img',
+    'aria-label': sc.title + ' on 16 by 8 pads'});
+  for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++)
+    svg.appendChild(el('rect', {class: 'pad', x: pad + x * W + 2, y: pad + (rows - 1 - y) * H + 2,
+      width: W - 4, height: H - 4, rx: 6}));
+  const [tx, ty] = kb.pads.shift;
+  const seen = cells(sc, kb, -8, 8).filter(q => {
+    const x = q.x + tx, y = q.y + ty;
+    return x >= 0 && x < cols && y >= 0 && y < rows;
+  });
+  // count octaves and cents from the lowest tone on the pads
+  const base = Math.min(...seen.map(q => q.cents));
+  seen.forEach(q => {
+    const x = q.x + tx, y = q.y + ty;
+    q = Object.assign({}, q, {n: Math.floor((q.cents - base) / 1200 + 1e-9), cents: q.cents - base});
+    const g = el('g', {transform: 'translate(' + (pad + x * W) + ',' + (pad + (rows - 1 - y) * H) + ')'});
+    g.appendChild(el('rect', {x: 2, y: 2, width: W - 4, height: H - 4, rx: 6, fill: octFill(q.n), stroke: 'var(--edge)'}));
+    const t = {x: W / 2, y: 19};
+    if (q.ratio.length > 9) { t.textLength = W - 10; t.lengthAdjust = 'spacingAndGlyphs'; }
+    g.appendChild(el('text', t, q.ratio));
+    g.appendChild(el('text', {class: 'c', x: W / 2, y: 33}, q.cents.toFixed(0) + '¢'));
+    g.appendChild(el('title', {}, q.ratio + ', ' + q.cents.toFixed(1) + '¢'));
+    svg.appendChild(g);
+  });
+  host.appendChild(svg);
+}
+
+function drawHexes(sc, kb) {
+  // Wilsonic's Gral view: column x + y, and a hexagon moves half a row
+  // down for x and half a row up for y (TuningImp::transformGral2Hex).
+  const host = $('hexes'); host.textContent = '';
+  const S = 30, HW = 2 * S, HH = Math.sqrt(3) * S, pad = 10;
+  const qs = cells(sc, kb, -1, 1).map(q => Object.assign(q, {cx: (q.x + q.y) * 0.75 * HW, cy: (q.x - q.y) * HH / 2}));
+  const xs = qs.map(q => q.cx), ys = qs.map(q => q.cy);
+  const x0 = Math.min(...xs) - S, y0 = Math.min(...ys) - HH / 2;
+  const svg = el('svg', {width: Math.max(...xs) - x0 + S + 2 * pad, height: Math.max(...ys) - y0 + HH / 2 + 2 * pad,
+    role: 'img', 'aria-label': sc.title + ' on hexagons'});
+  const pts = [];
+  for (let i = 0; i < 6; i++) pts.push((S * Math.cos(Math.PI / 3 * i)).toFixed(2) + ',' + (S * Math.sin(Math.PI / 3 * i)).toFixed(2));
+  qs.forEach(q => {
+    const g = el('g', {transform: 'translate(' + (pad + q.cx - x0) + ',' + (pad + q.cy - y0) + ')'});
+    g.appendChild(el('polygon', {class: 'hexk', points: pts.join(' '), fill: octFill(q.n)}));
+    const t = {x: 0, y: -1};
+    if (q.ratio.length > 8) { t.textLength = HW - 16; t.lengthAdjust = 'spacingAndGlyphs'; }
+    g.appendChild(el('text', t, q.ratio));
+    g.appendChild(el('text', {class: 'c', x: 0, y: 11}, q.cents.toFixed(0) + '¢'));
+    g.appendChild(el('title', {}, q.ratio + ', ' + q.cents.toFixed(1) + '¢'));
+    svg.appendChild(g);
+  });
+  host.appendChild(svg);
+}
+
+function yes(v) { return v === null || v === undefined ? 'n/a' : v ? 'yes' : 'no'; }
+
+function draw() {
+  const sc = DATA.scales[$('scale').value];
+  const kb = sc[$('which').value];
+  const f = $('facts'); f.textContent = '';
+  if (!kb) {
+    $('pads').textContent = $('which').value === 'rect'
+      ? 'No keyboard in the list fits 16 × 8 for this scale.' : 'The list is empty for this scale.';
+    $('hexes').textContent = '';
+    row(f, ['Keyboards in the complete list', sc.feasible]);
+    row(f, ['Of those, fitting 16 × 8', sc.fit]);
+    return;
+  }
+  row(f, ['Design', sc.design]);
+  row(f, ['Tones', sc.tones]);
+  row(f, ['Keyboards in the complete list', sc.feasible + ' (' + sc.fit + ' fit 16 × 8)']);
+  row(f, ['Template', sc.harmonics.map((h, i) => (h === '2' ? '2/1' : h) + ' (' + kb.template[i].join(',') + ')').join('   ')]);
+  row(f, ['One-octave box', kb.width + ' × ' + kb.height + (kb.fits ? '' : ', which does not fit 16 × 8')]);
+  row(f, ['Complete octaves on the pads', kb.pads.complete + ' (' + kb.pads.tones + ' tones on pads)']);
+  row(f, ['Largest hexagon distance between two tones', kb.hex_diameter]);
+  row(f, ['Best for pads and best for hexagons are the same layout, turned', yes(sc.turned)]);
+  row(f, ['Box of the turned hexagonal keyboard over the best box', sc.one_over ? ((sc.one_over - 1) * 100).toFixed(2) + '% larger' : 'n/a']);
+  drawPads(sc, kb); drawHexes(sc, kb);
+}
+
+function drawAll() {
+  const t = $('all');
+  row(t, ['Scale', 'Tones', 'In list', 'Fit 16 × 8', 'Best box', 'Octaves on pads', 'Same layout, turned', 'Cost of one keyboard',
+    'Fast rules that find the best box', 'List time'], true);
+  for (const name in DATA.scales) {
+    const s = DATA.scales[name];
+    const found = Object.keys(s.fast).filter(r => s.fast[r].rect).join(', ') || 'none';
+    row(t, [s.title, s.tones, s.feasible, s.fit, s.rect ? s.rect.width + ' × ' + s.rect.height : 'none',
+      s.rect ? s.rect.pads.complete : 'n/a', yes(s.turned),
+      s.one_over ? '+' + ((s.one_over - 1) * 100).toFixed(2) + '%' : 'n/a', found, s.exact_seconds + ' s']);
+  }
+}
+
+for (const name in DATA.scales) {
+  const o = document.createElement('option'); o.value = name; o.textContent = DATA.scales[name].title;
+  $('scale').appendChild(o);
+}
+$('scale').addEventListener('change', draw);
+$('which').addEventListener('change', draw);
+draw(); drawAll();
+</script>
+</body>
+</html>
