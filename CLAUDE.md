@@ -268,7 +268,7 @@ Implemented in `TuningImp::_analyzeProportionalTriads()`.
 
 When these conditions are met, sum and difference tones land *on other scale degrees*, creating harmonic reinforcement rather than interference.
 
-**The code**: `_analyzeProportionalTriads()` iterates all pitch pairs, computes both means, and searches for scale degrees within tolerance (currently 0.0005 as an absolute difference in **linear frequency**, not pitch space — see "Tolerance and Perception" below). Results populate `_proportionalTriads` and `_subcontraryTriads` vectors.
+**The code**: `_analyzeProportionalTriads()` iterates all pitch pairs (the fifth may sit one degree past the octave), computes the arithmetic, harmonic and geometric means, and searches for scale degrees within a tolerance of 0.865 cents (see "Tolerance and Perception" below). Triads that wrap past the octave are kept with unwrapped degrees (PR #150, issue #117), so a triad whose root sits inside the octave is counted and drawn even when its third or fifth lies above it. Results populate `_proportionalTriads`, `_subcontraryTriads` and `_geometricTriads`.
 
 ### The Optimization Landscape
 
@@ -311,15 +311,15 @@ Implemented in `Brun+Gral.cpp`.
 
 ### Tolerance and Perception
 
-The magic number `0.0005` in `_analyzeProportionalTriads()` is an absolute tolerance in **linear frequency** (`fabsf(major - kmf) < tolerance`, TuningImp.cpp), *not* in unit pitch space. This distinction matters, because pitch perception is logarithmic while the comparison is linear:
+The tolerance in `_analyzeProportionalTriads()` is **0.865 cents**, tested in pitch space as `fabsf(1200.f * log2f(mean / degree)) < 0.865f` (TuningImp.cpp, and the same test in ScalaTuningImp.cpp). Because the comparison is logarithmic, it is equally strict in every register.
 
-- the same 0.0005 is **≈0.865¢** for triads rooted at 1/1, but only **≈0.433¢** near the octave;
-- so the analyzer is exactly **twice as strict at the top of the octave as at the bottom**, which nothing in the music theory motivates;
-- both figures are far tighter than human pitch discrimination (roughly 5–10¢ in musically relevant registers), so this is not a perceptual threshold — it is effectively an exactness test for just-intoned coincidences.
+Some history, because older results and notes quote the previous number. Until PR #61 the tolerance was `0.0005` as an absolute difference in **linear frequency**. Pitch perception is logarithmic while that comparison was linear, so the same 0.0005 was **≈0.865¢** for triads rooted at 1/1 but only **≈0.433¢** near the octave, and the analyzer was twice as strict at the top of the octave as at the bottom, which nothing in the music theory motivates. The cents value was chosen to keep the old behaviour at 1/1.
 
-Measured, not asserted: `experiments/triads/results/crossval001.json` (`tolerance_register_table`), against the real compiled analyzer.
+0.865¢ is far tighter than human pitch discrimination (roughly 5–10¢ in musically relevant registers), so this is an exactness test for just-intoned coincidences and it should not be read as a perceptual threshold.
 
-**Note**: This could be parameterized. Lower tolerance = stricter matching, fewer triads. Higher tolerance = more triads but weaker reinforcement. If it is ever revisited, expressing it in cents (or as a ratio) would remove the register dependence.
+Measured against the real compiled analyzer: `experiments/triads/results/crossval001.json` (`tolerance_register_table` for the old linear tolerance, `cents_tolerance_register_table` for the current one). The Python mirror in `experiments/triads/cpp_mirror.py` agrees with the plugin on every scale in `crossval002.json` and `crossval003.json`.
+
+**Note**: This could be parameterized. Lower tolerance = stricter matching, fewer triads. Higher tolerance = more triads but weaker reinforcement.
 
 ### Key Mathematical Relationships
 
@@ -349,7 +349,7 @@ Erv Wilson (1928-2016) developed these theories largely without computational to
 When working on this codebase:
 
 1. **Understand both spaces**: Many bugs come from confusing log-pitch and linear-frequency operations
-2. **Respect the tolerance**: The 0.0005 threshold is empirically tuned and lives in *linear frequency*, so it is register-dependent in cents; changes have cascading effects
+2. **Respect the tolerance**: The 0.865¢ threshold is register-independent and was chosen to keep the old behaviour at 1/1; changing it moves triad counts (mostly in MOS and ET scales, since CPS triads are exact), so cross-validate before and after
 3. **Test with extreme generators**: Edge cases near 0, 0.5, and 1 reveal algorithmic assumptions
 4. **Visualize everything**: Wilson thought visually; the `paint()` methods are as important as the math
 5. **Remember the goal**: Scales that serve both melody AND harmony—this is the Wilson criterion
