@@ -171,6 +171,107 @@ void testNPOOverrideMin()
     CHECK(s.getNPOOverrideMax() == Tuning::npoOverrideMax);
 }
 
+// #120 helpers: build a tuning from .scl text and read its tuning table.
+std::shared_ptr<ScalaTuningImp> fromScl(const char* scl)
+{
+    return ScalaTuningImp::createScalaTuningFromSclString(String(scl));
+}
+
+bool tableIsStrictlyAscending(ScalaTuningImp& t)
+{
+    for (unsigned long i = 1; i < WilsonicProcessorConstants::numMidiNotes; i++) {
+        if (!(t.getTuningTableFrequency(i) > t.getTuningTableFrequency(i - 1))) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// #120: a Bohlen-Pierce file (period 3/1) repeats at 3/1. Before the fix the
+// table repeated at 2/1, so it stepped down at every repeat and getOctave()
+// was 2.
+void testScalaTuningImpHonoursTritavePeriod()
+{
+    auto st = fromScl("! bp.scl\n!\nBohlen-Pierce\n 13\n!\n 27/25\n 25/21\n 9/7\n 7/5\n 75/49\n"
+                      " 5/3\n 9/5\n 49/25\n 15/7\n 7/3\n 63/25\n 25/9\n 3/1\n");
+    CHECK(st != nullptr);
+    if (st == nullptr) {
+        return;
+    }
+    CHECK(st->getProcessedArrayCount() == 13UL);
+    CHECK(near(st->getRepeatingInterval(), 3.0));
+    CHECK(near(st->getOctave(), 3.0));
+    CHECK(tableIsStrictlyAscending(*st));
+    auto const mc = st->getNoteNumberMiddleC();
+    auto const fmc = static_cast<double>(st->getTuningTableFrequency(mc));
+    CHECK(near(st->getTuningTableFrequency(mc + 13) / fmc, 3.0, 1e-4));
+    CHECK(near(st->getTuningTableFrequency(mc - 13) / fmc, 1.0 / 3.0, 1e-4));
+    CHECK(near(st->getTuningTableFrequency(mc + 1) / fmc, 27.0 / 25.0, 1e-4));
+}
+
+// #120: a stretched octave (1203 cents) repeats at that ratio, not at 2/1.
+void testScalaTuningImpHonoursStretchedOctave()
+{
+    auto st = fromScl("! stretch.scl\n!\nstretched 5\n 5\n!\n 240.6\n 481.2\n 721.8\n 962.4\n 1203.0\n");
+    CHECK(st != nullptr);
+    if (st == nullptr) {
+        return;
+    }
+    auto const period = std::exp2(1203.0 / 1200.0);
+    CHECK(near(st->getOctave(), period, 1e-5));
+    CHECK(tableIsStrictlyAscending(*st));
+    auto const mc = st->getNoteNumberMiddleC();
+    auto const fmc = static_cast<double>(st->getTuningTableFrequency(mc));
+    CHECK(near(st->getTuningTableFrequency(mc + 5) / fmc, period, 1e-4));
+    CHECK(near(st->getTuningTableFrequency(mc + 10) / fmc, period * period, 1e-4));
+}
+
+// #120: a plain 2/1 file is unchanged. The table must equal the 2/1 table
+// computed independently: degree ratio * 2^register * middle-C frequency.
+void testScalaTuningImpOctaveFileUnchanged()
+{
+    auto st = fromScl("! test.scl\n!\nfive\n 5\n!\n 9/8\n 5/4\n 3/2\n 5/3\n 2/1\n");
+    CHECK(st != nullptr);
+    if (st == nullptr) {
+        return;
+    }
+    CHECK(st->getOctave() == 2.f);
+    double const degrees[] = { 1.0, 9.0 / 8.0, 5.0 / 4.0, 3.0 / 2.0, 5.0 / 3.0 };
+    auto const mc = static_cast<int>(st->getNoteNumberMiddleC());
+    auto const fmc = static_cast<double>(st->getFrequencyMiddleC());
+    bool allMatch = true;
+    for (int i = 0; i < static_cast<int>(WilsonicProcessorConstants::numMidiNotes); i++) {
+        auto const d = i - mc;
+        auto const reg = (d >= 0) ? d / 5 : -((-d + 4) / 5);
+        auto const deg = d - reg * 5;
+        auto const expected = degrees[deg] * std::pow(2.0, reg) * fmc;
+        auto const got = static_cast<double>(st->getTuningTableFrequency(static_cast<unsigned long>(i)));
+        if (std::fabs(got / expected - 1.0) > 1e-5) {
+            allMatch = false;
+            std::printf("  key %d: got %f expected %f\n", i, got, expected);
+        }
+    }
+    CHECK(allMatch);
+}
+
+// #120 guard: a period of exactly 1, or one above the maximum period, cannot
+// be the table's period, so getOctave() stays at its default of 2.
+void testScalaTuningImpUnusablePeriodKeepsDefault()
+{
+    auto unity = fromScl("! unity.scl\n!\nperiod one\n 3\n!\n 5/4\n 3/2\n 1/1\n");
+    CHECK(unity != nullptr);
+    if (unity != nullptr) {
+        CHECK(near(unity->getRepeatingInterval(), 1.0));
+        CHECK(unity->getOctave() == 2.f);
+    }
+    auto huge = fromScl("! huge.scl\n!\nperiod 25\n 3\n!\n 5/1\n 9/1\n 25/1\n");
+    CHECK(huge != nullptr);
+    if (huge != nullptr) {
+        CHECK(near(huge->getRepeatingInterval(), 25.0));
+        CHECK(huge->getOctave() == 2.f);
+    }
+}
+
 } // namespace
 
 int main()
@@ -184,6 +285,10 @@ int main()
     testScalaTuningImpDefaultScalaName();
     testScalaTuningImpCopyConstructor();
     testNPOOverrideMin();
+    testScalaTuningImpHonoursTritavePeriod();
+    testScalaTuningImpHonoursStretchedOctave();
+    testScalaTuningImpOctaveFileUnchanged();
+    testScalaTuningImpUnusablePeriodKeepsDefault();
 
     std::printf("test_tuningimp_scala: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
