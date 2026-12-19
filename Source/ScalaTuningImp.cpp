@@ -362,6 +362,11 @@ float ScalaTuningImp::getRepeatingInterval() {
 
 void ScalaTuningImp::setRepeatingInterval(float ri) {
     _repeatingInterval = ri;
+    // #120: the file's period is the period the table repeats at, so _octave
+    // follows it. A period of 1 or a non-finite or out-of-range value leaves _octave alone.
+    if(std::isfinite(ri) && ri > _octaveMin && ri <= _octaveMax && WilsonicMath::floatsAreNotEqual(_octave, ri)) {
+        setOctave(ri);
+    }
 }
 
 bool ScalaTuningImp::getOctaveReduce() {
