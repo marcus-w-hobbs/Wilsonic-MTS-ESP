@@ -1,4 +1,14 @@
 {
+ "summary": {
+  "date": "2026-12-18",
+  "cli_source": {
+   "commit": "799abedfee4ed5e2c09cc939ac1e2f42cc62e882",
+   "modified_vs_commit": []
+  },
+  "mirror_analyzer": "cents tolerance (PR #61), wrapped triads kept (PR #150)",
+  "scales": 85,
+  "mismatches": 0
+ },
  "hexanies": [
   {
    "seeds": [
@@ -7,7 +17,7 @@
     5,
     7
    ],
-   "cpp_P": 1,
+   "cpp_P": 2,
    "cpp_S": 2,
    "scale_bit_exact": true,
    "counts_match": true
@@ -17,58 +27,10 @@
     1,
     3,
     5,
-    9
-   ],
-   "cpp_P": 1,
-   "cpp_S": 2,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    5,
-    11
-   ],
-   "cpp_P": 0,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    5,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 2,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    5,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 2,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    7,
     9
    ],
    "cpp_P": 2,
-   "cpp_S": 1,
+   "cpp_S": 2,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -76,117 +38,69 @@
    "seeds": [
     1,
     3,
-    7,
-    11
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    7,
-    13
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    7,
-    15
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    9,
-    11
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    9,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    9,
-    15
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    11,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    11,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    3,
-    13,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
     5,
+    11
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    5,
+    13
+   ],
+   "cpp_P": 1,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    5,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
     7,
     9
    ],
+   "cpp_P": 3,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    7,
+    11
+   ],
+   "cpp_P": 1,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    7,
+    13
+   ],
    "cpp_P": 1,
    "cpp_S": 1,
    "scale_bit_exact": true,
@@ -195,8 +109,20 @@
   {
    "seeds": [
     1,
-    5,
+    3,
     7,
+    15
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    9,
     11
    ],
    "cpp_P": 0,
@@ -207,140 +133,8 @@
   {
    "seeds": [
     1,
-    5,
-    7,
-    13
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
-    7,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
+    3,
     9,
-    11
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
-    9,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
-    9,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
-    11,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
-    11,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    5,
-    13,
-    15
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    7,
-    9,
-    11
-   ],
-   "cpp_P": 1,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    7,
-    9,
-    13
-   ],
-   "cpp_P": 1,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    7,
-    9,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    7,
-    11,
     13
    ],
    "cpp_P": 0,
@@ -351,227 +145,407 @@
   {
    "seeds": [
     1,
-    7,
-    11,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    7,
-    13,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    9,
-    11,
-    13
-   ],
-   "cpp_P": 1,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    9,
-    11,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    9,
-    13,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    1,
-    11,
-    13,
-    15
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
     3,
-    5,
-    7,
-    9
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    7,
-    11
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    7,
-    13
-   ],
-   "cpp_P": 1,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    7,
-    15
-   ],
-   "cpp_P": 2,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    9,
-    11
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    9,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    9,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    11,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    11,
-    15
-   ],
-   "cpp_P": 0,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    5,
-    13,
-    15
-   ],
-   "cpp_P": 1,
-   "cpp_S": 1,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    7,
-    9,
-    11
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    7,
-    9,
-    13
-   ],
-   "cpp_P": 0,
-   "cpp_S": 0,
-   "scale_bit_exact": true,
-   "counts_match": true
-  },
-  {
-   "seeds": [
-    3,
-    7,
     9,
     15
    ],
    "cpp_P": 2,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    11,
+    13
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    11,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    3,
+    13,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    7,
+    9
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    7,
+    11
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    7,
+    13
+   ],
+   "cpp_P": 1,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    7,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    9,
+    11
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    9,
+    13
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    9,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    11,
+    13
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    11,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    5,
+    13,
+    15
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    7,
+    9,
+    11
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    7,
+    9,
+    13
+   ],
+   "cpp_P": 1,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    7,
+    9,
+    15
+   ],
+   "cpp_P": 1,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    7,
+    11,
+    13
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    7,
+    11,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    7,
+    13,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    9,
+    11,
+    13
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    9,
+    11,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    9,
+    13,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    1,
+    11,
+    13,
+    15
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "cpp_P": 1,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    7,
+    13
+   ],
+   "cpp_P": 1,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    7,
+    15
+   ],
+   "cpp_P": 2,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    9,
+    11
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    9,
+    13
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    9,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    11,
+    13
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    11,
+    15
+   ],
+   "cpp_P": 0,
+   "cpp_S": 1,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    5,
+    13,
+    15
+   ],
+   "cpp_P": 1,
    "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
@@ -580,6 +554,42 @@
    "seeds": [
     3,
     7,
+    9,
+    11
+   ],
+   "cpp_P": 1,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    7,
+    9,
+    13
+   ],
+   "cpp_P": 0,
+   "cpp_S": 0,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    7,
+    9,
+    15
+   ],
+   "cpp_P": 2,
+   "cpp_S": 2,
+   "scale_bit_exact": true,
+   "counts_match": true
+  },
+  {
+   "seeds": [
+    3,
+    7,
     11,
     13
    ],
@@ -620,7 +630,7 @@
     13
    ],
    "cpp_P": 0,
-   "cpp_S": 0,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -632,7 +642,7 @@
     15
    ],
    "cpp_P": 1,
-   "cpp_S": 0,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -644,7 +654,7 @@
     15
    ],
    "cpp_P": 1,
-   "cpp_S": 0,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -680,7 +690,7 @@
     13
    ],
    "cpp_P": 0,
-   "cpp_S": 1,
+   "cpp_S": 2,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -704,7 +714,7 @@
     13
    ],
    "cpp_P": 0,
-   "cpp_S": 0,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -728,7 +738,7 @@
     15
    ],
    "cpp_P": 0,
-   "cpp_S": 0,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -739,8 +749,8 @@
     11,
     13
    ],
-   "cpp_P": 0,
-   "cpp_S": 0,
+   "cpp_P": 1,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -787,8 +797,8 @@
     11,
     13
    ],
-   "cpp_P": 0,
-   "cpp_S": 0,
+   "cpp_P": 1,
+   "cpp_S": 1,
    "scale_bit_exact": true,
    "counts_match": true
   },
@@ -835,8 +845,8 @@
     13,
     15
    ],
-   "cpp_P": 1,
-   "cpp_S": 1,
+   "cpp_P": 2,
+   "cpp_S": 2,
    "scale_bit_exact": true,
    "counts_match": true
   }
@@ -882,7 +892,7 @@
    "generator": 0.5849625,
    "level": 7,
    "cardinality": 29,
-   "cpp_P": 1,
+   "cpp_P": 2,
    "cpp_S": 2,
    "max_ulp": 0,
    "ok": true
@@ -973,7 +983,7 @@
    "level": 7,
    "cardinality": 16,
    "cpp_P": 0,
-   "cpp_S": 0,
+   "cpp_S": 1,
    "max_ulp": 0,
    "ok": true
   }

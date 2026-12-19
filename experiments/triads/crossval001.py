@@ -6,9 +6,14 @@ must agree at the IEEE-754 bit level; any mismatch exits nonzero.
 
 Link 2 (attributed divergence): the plugin's triad analyzer (bit-exact
 mirror) vs the exact rational scorer, across all 70 odd-seed hexanies and
-the harmonic segment. The analyzer's three deviations (absolute linear
-tolerance, 9/8..4/3 interval filter, one-octave+wrap domain) are reported
-so no count difference is ever mysterious.
+the harmonic segment. The analyzer's deviations (a 0.865-cent tolerance,
+the 9/8..4/3 interval filter, a one-octave-plus-one-degree search domain)
+are reported so no count difference is ever mysterious. The plugin column
+is the current analyzer (cents tolerance from PR #61, wrapped triads kept
+since PR #150). Two historical columns sit beside it: "wrapdrop" is the
+analyzer between PR #61 and PR #150, and "legacy" is the analyzer of the
+first run (2026-07-20), linear 0.0005 tolerance plus wrap-drop, which is
+what the July plugin column showed.
 
 Run from experiments/triads/:
     python3.12 crossval001.py
@@ -145,15 +150,18 @@ def analyzer_vs_exact() -> dict:
     rows = []
     for name, (freqs, exact_ratios) in corpus.items():
         plugin = cm.analyze_proportional_triads(freqs)
-        loop = cm.analyze_proportional_triads(freqs, npo_map_filter=False)
-        no_filter = cm.analyze_proportional_triads(
-            freqs, interval_filter=False, npo_map_filter=False)
+        wrapdrop = cm.analyze_proportional_triads(freqs, npo_map_filter=True)
+        legacy = cm.analyze_proportional_triads(
+            freqs, npo_map_filter=True,
+            linear_tolerance=cm.LEGACY_LINEAR_TOLERANCE)
+        no_filter = cm.analyze_proportional_triads(freqs, interval_filter=False)
         exact_win = scorer.score_rational(exact_ratios)
         exact_anc = scorer.score_rational_anchored(exact_ratios)
         rows.append({
             "scale": name,
             "plugin_P": plugin.proportional, "plugin_S": plugin.subcontrary,
-            "loop_P": loop.proportional, "loop_S": loop.subcontrary,
+            "wrapdrop_P": wrapdrop.proportional, "wrapdrop_S": wrapdrop.subcontrary,
+            "legacy_P": legacy.proportional, "legacy_S": legacy.subcontrary,
             "nofilter_P": no_filter.proportional, "nofilter_S": no_filter.subcontrary,
             "window_P": exact_win.proportional, "window_S": exact_win.subcontrary,
             "anchored_P": exact_anc.proportional, "anchored_S": exact_anc.subcontrary,
@@ -162,12 +170,25 @@ def analyzer_vs_exact() -> dict:
 
 
 def tolerance_register_table() -> list[dict]:
-    """The plugin tolerance is 0.0005 in ABSOLUTE linear frequency, so its
-    width in cents depends on register within the octave."""
+    """The pre-PR #61 tolerance was 0.0005 in ABSOLUTE linear frequency, so
+    its width in cents depended on register within the octave. Kept as the
+    record of why PR #61 changed it."""
     table = []
     for f in (1.0, 1.25, 1.5, 1.75, 1.999):
-        cents = 1200.0 * log2((f + cm.F32_TOLERANCE) / f)
+        cents = 1200.0 * log2((f + cm.LEGACY_LINEAR_TOLERANCE) / f)
         table.append({"frequency": f, "tolerance_cents": round(cents, 4)})
+    return table
+
+
+def cents_tolerance_register_table() -> list[dict]:
+    """The current tolerance (PR #61) is 0.865 cents at every register; in
+    linear frequency it is about 0.0005 * f."""
+    table = []
+    for f in (1.0, 1.25, 1.5, 1.75, 1.999):
+        width = f * (2.0 ** (float(cm.TOLERANCE_CENTS) / 1200.0) - 1.0)
+        table.append({"frequency": f,
+                      "tolerance_cents": round(float(cm.TOLERANCE_CENTS), 4),
+                      "tolerance_linear": round(width, 7)})
     return table
 
 
@@ -177,10 +198,14 @@ def main() -> None:
 
     link2 = analyzer_vs_exact()
     tol = tolerance_register_table()
+    tol_cents = cents_tolerance_register_table()
 
-    print("\ntolerance 0.0005 absolute -> cents by register:")
+    print("\nlegacy tolerance 0.0005 absolute -> cents by register:")
     for row in tol:
         print(f"  f={row['frequency']:<6} {row['tolerance_cents']:.3f} cents")
+    print("current tolerance (PR #61) -> linear width by register:")
+    for row in tol_cents:
+        print(f"  f={row['frequency']:<6} {row['tolerance_linear']:.7f}")
 
     rows = link2["rows"]
     hex_rows = [r for r in rows if r["scale"].startswith("hexany")]
@@ -189,11 +214,13 @@ def main() -> None:
         if (r["plugin_P"], r["plugin_S"]) == (r["window_P"], r["window_S"]))
     print(f"\nlink 2: hexanies where plugin-mirror == exact window counts: "
           f"{agree_plugin_window}/{len(hex_rows)}")
-    print("sample rows (plugin | loop | no-filter | exact-window | exact-anchored):")
+    print("sample rows (plugin | wrap-drop | legacy | no-filter | "
+          "exact-window | exact-anchored):")
     for r in rows[:6] + [r for r in rows if r["scale"] == "segment 8..16"]:
         print(f"  {r['scale']:24s} "
               f"({r['plugin_P']:3d},{r['plugin_S']:3d}) | "
-              f"({r['loop_P']:3d},{r['loop_S']:3d}) | "
+              f"({r['wrapdrop_P']:3d},{r['wrapdrop_S']:3d}) | "
+              f"({r['legacy_P']:3d},{r['legacy_S']:3d}) | "
               f"({r['nofilter_P']:3d},{r['nofilter_S']:3d}) | "
               f"({r['window_P']:3d},{r['window_S']:3d}) | "
               f"({r['anchored_P']:3d},{r['anchored_S']:3d})")
@@ -204,6 +231,7 @@ def main() -> None:
         "link1_bit_exact_cases": link1,
         "link2_analyzer_vs_exact": rows,
         "tolerance_register_table": tol,
+        "cents_tolerance_register_table": tol_cents,
         "scorer_version": scorer.SCORER_VERSION,
     }
     out.write_text(json.dumps(payload, indent=1), encoding="ascii")
