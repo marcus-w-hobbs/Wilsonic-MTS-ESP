@@ -7804,3 +7804,135 @@ ones. Equal Temperament, Recurrence Relation, Moments of Symmetry,
 CoPrime Grid, Persian 17 and irrational Scala files are outside the
 method and are not run. Nothing played.
 
+
+## 2026-12-19 — KBD-009 results
+
+Receipt `results/kbd009.json`, from `python3.12 kbd009.py` at commit
+`c38debc`, the commit that holds the pre-registration. Post hoc
+measurements are in `results/kbd009_posthoc.json` from
+`kbd009_posthoc.py`, and they are marked as post hoc wherever I use
+them below.
+
+**Voiding check.** (C8) passed. The three eikosany lists have the
+SHA-256 values of `results/kbd005.json` (6,792, 20,724 and 2,878
+keyboards).
+
+**The lists.**
+
+| scale | tones | in list | fit 16 × 8 | best box | octaves on pads | list time |
+|---|---|---|---|---|---|---|
+| Hexany 1·3·5·7 | 6 | 14,662 | 1,588 | 5 × 4 | 3 | 5.3 s |
+| Dekany 1·3·5·7·9 | 10 | 6,364 | 449 | 5 × 4 | 3 | 4.3 s |
+| Eikosany 1·3·5·7·9·11 | 20 | 6,792 | 87 | 7 × 6 | 2 | 12.4 s |
+| Eikosany 1·7·9·11·15·29 | 20 | 20,724 | 184 | 8 × 6 | 1 | 41.8 s |
+| Eikosany 1·45·135·225·19·377 | 20 | 2,878 | 27 | 8 × 6 | 1 | 7.4 s |
+| Euler genus 1·3·5·7·9·11 | 32 | 2,100 | 14 | 8 × 8 | 1 | 9.3 s |
+| Diamond 1·3·5·7 | 13 | 3,700 | 325 | 6 × 5 | 2 | 3.2 s |
+| Diamond 1·3·5·7·9·11 | 29 | 2,994 | 40 | 12 × 8 | 1 | 11.2 s |
+| Partch's 43 tones | 43 | 1,194 | 9 | 12 × 8 | 1 | 8.0 s |
+| Tritriadic 5/4, 3/2 | 7 | 1,626 | 325 | 4 × 3 | 4 | 0.6 s |
+
+Every scale has a keyboard that fits the LinnStrument. The best
+rectangular keyboard for the 32-tone Euler genus is
+(2,5), (1,3), (0,2), (0,5), (−2,4) for 2/1, 3/2, 5/4, 7/4, 11/8, which
+is Erv's D'Alessandro template key for key, and its box is 8 × 8. I did
+not expect that and it is the first time in this series that his
+template comes out as the optimum of a complete list. The hexadic
+diamond and Partch's 43 tones share one best template, 12 × 8, which
+follows from the diamond being 29 of the 43 tones.
+
+**D4, as registered.** The best rectangular and best hexagonal
+keyboards are the same template, or the same with x and y exchanged,
+on 0 of 10 scales. The best rectangular keyboard has the smallest
+hexagon diameter on 7 of 10 (not on the flagship eikosany, the tetradic
+diamond and the tritriadic) and the smallest diameter and sum together
+on 5 of 10. The best hexagonal keyboard fits 16 × 8 on 6 of 10.
+
+**D4, post hoc.** The registered test was too narrow. When I read the
+pairs I saw that the hexany's two keyboards are related by
+(x, y) → (−x, x + y), which maps the six hexagon neighbours onto
+themselves. The hexagon grid has twelve such symmetries (six turns and
+six mirrors) and my test allowed one of them. Counting all twelve, the
+two best keyboards are the same hexagonal layout on 5 of 10 scales: the
+hexany, the dekany, the canonical eikosany, my eikosany and the Euler
+genus. These are the same five where the registered receipt says the
+rectangular keyboard reaches the best diameter and sum.
+
+I then measured what one template per scale would cost. I took the
+keyboards tied for the best hexagonal measure (four on every scale),
+and among them the one with the smallest box that fits 16 × 8.
+
+| scale | box of that keyboard | over the best box | octaves on pads (it / best) |
+|---|---|---|---|
+| the five above | same | 0% | same |
+| Eikosany 1·7·9·11·15·29 | 8 × 7 against 8 × 6 | 8.4% | 1 / 1 |
+| Diamond 1·3·5·7 | 6 × 5 | 0.05% | 2 / 2 |
+| Diamond 1·3·5·7·9·11 | 13 × 8 against 12 × 8 | 5.6% | 1 / 1 |
+| Partch's 43 tones | 13 × 8 against 12 × 8 | 5.4% | 1 / 1 |
+| Tritriadic | 4 × 3 | 0.01% | 4 / 4 |
+
+So one template, chosen for the hexagons and turned to suit the pads,
+fits the LinnStrument on all ten scales, holds as many complete octaves
+as the best rectangular keyboard on all ten, and its box is at most
+8.4% larger. In the other direction the cost is larger: the best
+rectangular keyboard of the flagship eikosany has hexagon diameter 10
+against 7 and ranks 37th on the hexagonal measure.
+
+On the flagship eikosany that shared keyboard has 2/1, 3/2, 5/4 and 7/4
+on (2,5), (1,3), (0,2), (0,5), which are Erv's keys for those four.
+
+**Fast mapper.** Rules `pitch` and `key` match the list's best
+rectangular keyboard on 0 of 10 scales each, and on six scales (the
+three eikosanies, the genus, the hexadic diamond and Partch) rule
+`pitch` makes nothing that fits 16 × 8. Their best boxes are 1.22
+to 2.43 times the list's where they make one. Rule `float` matches on 3
+of 10 (hexadic diamond, Partch, tritriadic), on both surfaces. On the
+canonical and flagship eikosanies its best box is 1.09 and 1.17 times
+the list's, on my eikosany it makes no keyboard at all from 16,308
+templates, and on the genus it is 1.07 times. It took 0.1 to 89.8 s
+against the enumerator's 0.6 to 41.8 s, and it was slower than the
+enumerator on five of the six scales with 20 tones or more (the
+canonical eikosany was 11.7 s against 12.4 s).
+
+The rules also made keyboards that pass every test and are missing from
+the list (for example 418 of rule `float`'s 782 on the hexany). Post
+hoc I checked every one on all ten scales and each puts a tone, or a
+difference of two tones, beyond the 12-key cap, which the fast rules
+only apply to the harmonics. None of them beats the list's best on
+either surface.
+
+**Verdicts.**
+
+- P-K43 kept. The smallest list has 1,194 keyboards.
+- P-K44 falsified. The flagship eikosany and mine have 20 tones and
+  hold one complete octave. The three scales with 29 tones or more hold
+  one each, as predicted.
+- P-K45 kept as registered (0 of 10). With the twelve hexagon
+  symmetries counted it would be 5 of 10 and the prediction would have
+  failed, so I do not count this one as support for anything.
+- P-K46 kept, exactly 7 of 10.
+- P-K47 kept, 0 and 0.
+- P-K48 falsified. Rule `float` matched none of the three eikosanies.
+  It matched 3 of the other 7, which is fewer than half as predicted.
+- P-K49 kept. The four scales with 13 tones or fewer took 0.6 to 5.3 s.
+
+**What I take from it.** The method gives a keyboard for every design I
+tried. For D4, the two surfaces want the same layout on half the scales
+and nearly the same on the rest, provided the keyboard is chosen for
+the hexagons first and then turned for the pads. For B3, none of the
+three fast rules is good enough to replace the complete list, and the
+enumerator is the faster of the two on the large scales. I had expected
+the opposite on both counts.
+
+**Limits.** One to five scales per design, with seeds I chose. The
+hexagonal measure (diameter, then sum) is my choice and the D4 answer
+depends on it; KBD-006's contiguity of subsets was not measured here.
+The post hoc measurements were chosen after seeing the receipt. The
+best hexagonal keyboards of the hexadic diamond and Partch leave a few
+tones detached from the main body, which the page shows and the measure
+does not penalise. `max_residual_cents` in the receipt is a
+least-squares fit and can pass 13¢ (13.8¢ on the flagship eikosany)
+while the exact grid test of gral `5b77ee5` holds. Times are Python on
+this machine. Nothing played, and I have no LinnStrument here.
+
+Page: `docs/keyboard-surfaces-playground.html`. Gate G-051.
