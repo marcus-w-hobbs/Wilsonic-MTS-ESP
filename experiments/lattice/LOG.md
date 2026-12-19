@@ -7649,3 +7649,50 @@ no list behind it, so I have not ranked it for the subsets.
 **Viewer.** The table "Does box-opt find Erv's template" now repeats
 the 13¢ row with the new result and says which commit each row is from.
 
+## 2026-12-19 — Decisions from Marcus on KBD-001 to KBD-008
+
+I gave Marcus the open questions of G-042 to G-050 as seventeen cards,
+regrouped by what they decide for the feature, and he exported his
+answers on 2026-12-19. The gate rows carry the answers as DECIDED
+annotations. Every status is still PENDING and is his to change.
+
+**The goal he stated.** These experiments should lead to a Wilsonic
+MTS-ESP feature that gives a generalized keyboard to any scale design
+except Morph, hexagonal and rectangular. He has a LinnStrument, no
+Lumatone and no Launchpad, and he tests hexagonal layouts in Wilsonic.
+
+**His answers.**
+
+- A1 scope: one harmonic-template engine for every rational design,
+  with MOS keeping Gral.
+- A2 order of designs: CPS and Euler Genus first, then Diamonds, then
+  Partch and Tritriadic.
+- B1 priorities: basis and pitch grid are required, smallest box breaks
+  ties.
+- B2 tolerance: 13¢ by default, exposed as a plugin parameter.
+- B3 computing a template in the plugin: test the fast constructive
+  method against the exact lists before choosing.
+- C1 subsets: fixed keys. Map the top-level scale once and let subsets
+  light up, with "own best octave" as a view.
+- C2: always choose the keyboard for the scale being shown.
+- D1: LinnStrument 128, 16 × 8.
+- D2: diagonals count as neighbours on the rectangular grid.
+- D3: Wilsonic's own Gral hexagons are the reference. The
+  Lumatone-specific work is dropped.
+- D4 one template per scale or one per surface: open. He would like to
+  offer one per surface and wants to understand the cost first, and he
+  falls back to one per scale if it gets complex.
+- E1 next step: breadth first (KBD-009), then the plugin prototype.
+- E2: mark PR #109 ready and merge it as one PR.
+- F1: pin gral `5b77ee5` from KBD-009 on.
+- F2: use the corrected wording about Erv's template and change nothing
+  outside the research log.
+- F3: send the reply to Naren as drafted.
+- F4: annotate answered gate parts as DECIDED and leave each status
+  PENDING for him.
+
+**What this retires.** The search for a fixed keyboard chosen for the
+subsets (KBD-004 arm B, the subset rankings of KBD-005 to KBD-007) is
+answered and is not the plugin's rule. KBD-007's fit on a Lumatone's 280
+keys and its board step are not carried forward.
+
