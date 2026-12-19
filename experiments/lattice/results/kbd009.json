@@ -1,0 +1,12913 @@
+{
+ "experiment": "KBD-009",
+ "experiment_version": "1.0.0",
+ "scorer": null,
+ "gral_commit": "5b77ee5d474ab57a1344922089679b453ff282d5",
+ "tolerance_cents": 13,
+ "cap": 12,
+ "surface": [
+  16,
+  8
+ ],
+ "hex_neighbours": [
+  [
+   1,
+   0
+  ],
+  [
+   -1,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   -1
+  ],
+  [
+   1,
+   -1
+  ],
+  [
+   -1,
+   1
+  ]
+ ],
+ "scales": {
+  "hexany_1_3_5_7": {
+   "design": "Combination Product Sets",
+   "title": "Hexany 1\u00b73\u00b75\u00b77",
+   "tones": 6,
+   "points": [
+    "1",
+    "8/7",
+    "6/5",
+    "48/35",
+    "8/5",
+    "12/7",
+    "2"
+   ],
+   "ratio": {
+    "1": "35/32",
+    "8/7": "5/4",
+    "6/5": "21/16",
+    "48/35": "3/2",
+    "8/5": "7/4",
+    "12/7": "15/8",
+    "2": "2/1"
+   },
+   "low": "35/32",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4"
+   ],
+   "smallest_step_cents": 84.467,
+   "exact_seconds": 5.3,
+   "exact_sha256": "35b6b63c34db205cd96361aeba0f969959c444e1dd26d0439bdaf4c8d8897e6e",
+   "surfaces": {
+    "feasible": 14662,
+    "fit_16x8": 1588,
+    "best_hex": {
+     "template": [
+      [
+       -3,
+       5
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       -3,
+       2
+      ],
+      [
+       -2,
+       4
+      ]
+     ],
+     "octave": [
+      -3,
+      5
+     ],
+     "gral_objective": 9.058446,
+     "width": 5,
+     "height": 6,
+     "fits": true,
+     "hex_diameter": 5,
+     "hex_sum": 56,
+     "max_residual_cents": 10.114,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "8/7": [
+       -1,
+       1
+      ],
+      "6/5": [
+       1,
+       1
+      ],
+      "48/35": [
+       0,
+       2
+      ],
+      "8/5": [
+       0,
+       3
+      ],
+      "12/7": [
+       -3,
+       4
+      ],
+      "2": [
+       -3,
+       5
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 9.058446,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 56,
+      "max_residual_cents": 10.114,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "8/7": [
+        -1,
+        1
+       ],
+       "6/5": [
+        1,
+        1
+       ],
+       "48/35": [
+        0,
+        2
+       ],
+       "8/5": [
+        0,
+        3
+       ],
+       "12/7": [
+        -3,
+        4
+       ],
+       "2": [
+        -3,
+        5
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 7.046638,
+      "width": 4,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 56,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 7.036628,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 56,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -3
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 9.048438,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 56,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -2,
+        2
+       ],
+       [
+        -5,
+        5
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 10.058846,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 57,
+      "max_residual_cents": 4.939
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 8.056842,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 57,
+      "max_residual_cents": 4.939
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 8.036826,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 57,
+      "max_residual_cents": 4.939
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -2
+       ],
+       [
+        5,
+        -5
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 10.058842,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 57,
+      "max_residual_cents": 4.939
+     },
+     {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -4,
+        3
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 9.049038,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 59,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 8.038028,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 59,
+      "max_residual_cents": 10.114
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       -1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "octave": [
+      3,
+      2
+     ],
+     "gral_objective": 7.036628,
+     "width": 5,
+     "height": 4,
+     "fits": true,
+     "hex_diameter": 5,
+     "hex_sum": 56,
+     "max_residual_cents": 10.114,
+     "octaves_on_16x8": 3,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "8/7": [
+       1,
+       0
+      ],
+      "6/5": [
+       -1,
+       2
+      ],
+      "48/35": [
+       0,
+       2
+      ],
+      "8/5": [
+       0,
+       3
+      ],
+      "12/7": [
+       3,
+       1
+      ],
+      "2": [
+       3,
+       2
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 7.036628,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 56,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 7.046638,
+      "width": 4,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 56,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 8.036826,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 57,
+      "max_residual_cents": 4.939
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 8.037226,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 68,
+      "max_residual_cents": 4.939
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 8.037428,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 61,
+      "max_residual_cents": 9.069
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 8.037428,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 70,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 8.037628,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 70,
+      "max_residual_cents": 9.069
+     },
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 8.038028,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 59,
+      "max_residual_cents": 10.114
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 8.047838,
+      "width": 5,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 62,
+      "max_residual_cents": 13.572
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 8.04784,
+      "width": 5,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 62,
+      "max_residual_cents": 13.572
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": true,
+    "rect_rank_on_hex": 1,
+    "hex_fits_16x8": true,
+    "hex_rank_on_rect": 27,
+    "hex_objective_over_best": 1.2873
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 54,
+     "distinct": 54,
+     "feasible": 46,
+     "seconds": 0.1,
+     "outside_exact_list": 24,
+     "best_rect": {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -5,
+        4
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 15.06284,
+      "width": 11,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 10,
+      "hex_sum": 92,
+      "max_residual_cents": 2.939
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 2.1406,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        5,
+        -1
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 17.084456,
+      "width": 11,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 10,
+      "hex_sum": 92,
+      "max_residual_cents": 2.939
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 5
+    },
+    "key": {
+     "rule": "key",
+     "templates": 54,
+     "distinct": 54,
+     "feasible": 46,
+     "seconds": 0.1,
+     "outside_exact_list": 26,
+     "best_rect": {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 10.05864,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 75,
+      "max_residual_cents": 2.939
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.4295,
+     "best_hex": {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 12.060246,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 71,
+      "max_residual_cents": 2.939
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 2
+    },
+    "float": {
+     "rule": "float",
+     "templates": 1352,
+     "distinct": 1352,
+     "feasible": 782,
+     "seconds": 0.3,
+     "outside_exact_list": 418,
+     "best_rect": {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 10.05864,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 75,
+      "max_residual_cents": 2.939
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.4295,
+     "best_hex": {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 12.060246,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 71,
+      "max_residual_cents": 2.939
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 2
+    }
+   }
+  },
+  "dekany_1_3_5_7_9": {
+   "design": "Combination Product Sets",
+   "title": "Dekany 1\u00b73\u00b75\u00b77\u00b79 (2 of 5)",
+   "tones": 10,
+   "points": [
+    "1",
+    "36/35",
+    "8/7",
+    "6/5",
+    "9/7",
+    "48/35",
+    "54/35",
+    "8/5",
+    "12/7",
+    "9/5",
+    "2"
+   ],
+   "ratio": {
+    "1": "35/32",
+    "36/35": "9/8",
+    "8/7": "5/4",
+    "6/5": "21/16",
+    "9/7": "45/32",
+    "48/35": "3/2",
+    "54/35": "27/16",
+    "8/5": "7/4",
+    "12/7": "15/8",
+    "9/5": "63/32",
+    "2": "2/1"
+   },
+   "low": "35/32",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4"
+   ],
+   "smallest_step_cents": 48.77,
+   "exact_seconds": 4.3,
+   "exact_sha256": "7be7fc3c5e3dc537d59dde9ee2095c0f469777274ce7593950d11c292f62a440",
+   "surfaces": {
+    "feasible": 6364,
+    "fit_16x8": 449,
+    "best_hex": {
+     "template": [
+      [
+       -3,
+       5
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       -3,
+       2
+      ],
+      [
+       -2,
+       4
+      ]
+     ],
+     "octave": [
+      -3,
+      5
+     ],
+     "gral_objective": 9.07011,
+     "width": 5,
+     "height": 6,
+     "fits": true,
+     "hex_diameter": 5,
+     "hex_sum": 136,
+     "max_residual_cents": 10.911,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "36/35": [
+       1,
+       0
+      ],
+      "8/7": [
+       -1,
+       1
+      ],
+      "6/5": [
+       1,
+       1
+      ],
+      "9/7": [
+       -2,
+       2
+      ],
+      "48/35": [
+       0,
+       2
+      ],
+      "54/35": [
+       -1,
+       3
+      ],
+      "8/5": [
+       0,
+       3
+      ],
+      "12/7": [
+       -3,
+       4
+      ],
+      "9/5": [
+       -1,
+       4
+      ],
+      "2": [
+       -3,
+       5
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 9.07011,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 136,
+      "max_residual_cents": 10.911,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "36/35": [
+        1,
+        0
+       ],
+       "8/7": [
+        -1,
+        1
+       ],
+       "6/5": [
+        1,
+        1
+       ],
+       "9/7": [
+        -2,
+        2
+       ],
+       "48/35": [
+        0,
+        2
+       ],
+       "54/35": [
+        -1,
+        3
+       ],
+       "8/5": [
+        0,
+        3
+       ],
+       "12/7": [
+        -3,
+        4
+       ],
+       "9/5": [
+        -1,
+        4
+       ],
+       "2": [
+        -3,
+        5
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 7.05629,
+      "width": 4,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 136,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 7.046272,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 136,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -3
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 9.06009,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 136,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -4,
+        3
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 9.06149,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 143,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 8.049672,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 143,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       1
+      ],
+      "gral_objective": 8.069724,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 143,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        3,
+        -4
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       -1
+      ],
+      "gral_objective": 9.071524,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 143,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -2,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 10.071508,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 145,
+      "max_residual_cents": 12.29
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 8.068306,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 145,
+      "max_residual_cents": 12.29
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       -1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "octave": [
+      3,
+      2
+     ],
+     "gral_objective": 7.046272,
+     "width": 5,
+     "height": 4,
+     "fits": true,
+     "hex_diameter": 5,
+     "hex_sum": 136,
+     "max_residual_cents": 10.911,
+     "octaves_on_16x8": 3,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "36/35": [
+       -1,
+       1
+      ],
+      "8/7": [
+       1,
+       0
+      ],
+      "6/5": [
+       -1,
+       2
+      ],
+      "9/7": [
+       2,
+       0
+      ],
+      "48/35": [
+       0,
+       2
+      ],
+      "54/35": [
+       1,
+       2
+      ],
+      "8/5": [
+       0,
+       3
+      ],
+      "12/7": [
+       3,
+       1
+      ],
+      "9/5": [
+       1,
+       3
+      ],
+      "2": [
+       3,
+       2
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 7.046272,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 136,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 7.05629,
+      "width": 4,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 136,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 8.048272,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 173,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 8.048276,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 145,
+      "max_residual_cents": 12.29
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 8.048476,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 171,
+      "max_residual_cents": 12.29
+     },
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 8.049672,
+      "width": 6,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 143,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 8.068306,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 145,
+      "max_residual_cents": 12.29
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 8.06831,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 173,
+      "max_residual_cents": 10.911
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 8.068508,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 171,
+      "max_residual_cents": 12.29
+     },
+     {
+      "template": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       1
+      ],
+      "gral_objective": 8.069724,
+      "width": 4,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 143,
+      "max_residual_cents": 10.911
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": true,
+    "rect_rank_on_hex": 1,
+    "hex_fits_16x8": true,
+    "hex_rank_on_rect": 17,
+    "hex_objective_over_best": 1.2872
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 54,
+     "distinct": 54,
+     "feasible": 46,
+     "seconds": 0.1,
+     "outside_exact_list": 28,
+     "best_rect": {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -5,
+        4
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 17.094712,
+      "width": 12,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 11,
+      "hex_sum": 243,
+      "max_residual_cents": 2.858
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 2.4261,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        5,
+        -1
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 19.11754,
+      "width": 12,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 11,
+      "hex_sum": 243,
+      "max_residual_cents": 2.858
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 6
+    },
+    "key": {
+     "rule": "key",
+     "templates": 54,
+     "distinct": 54,
+     "feasible": 46,
+     "seconds": 0.1,
+     "outside_exact_list": 30,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.071906,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 193,
+      "max_residual_cents": 2.858
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.5713,
+     "best_hex": {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 13.074706,
+      "width": 9,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 179,
+      "max_residual_cents": 2.858
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 3
+    },
+    "float": {
+     "rule": "float",
+     "templates": 1352,
+     "distinct": 1352,
+     "feasible": 722,
+     "seconds": 0.5,
+     "outside_exact_list": 420,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.071906,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 193,
+      "max_residual_cents": 2.858
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.5713,
+     "best_hex": {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 13.074706,
+      "width": 9,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 179,
+      "max_residual_cents": 2.858
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 3
+    }
+   }
+  },
+  "eikosany_canonical": {
+   "design": "Combination Product Sets",
+   "title": "Eikosany 1\u00b73\u00b75\u00b77\u00b79\u00b711",
+   "tones": 20,
+   "points": [
+    "1",
+    "45/44",
+    "35/33",
+    "9/8",
+    "7/6",
+    "105/88",
+    "5/4",
+    "14/11",
+    "21/16",
+    "15/11",
+    "63/44",
+    "35/24",
+    "3/2",
+    "35/22",
+    "18/11",
+    "5/3",
+    "7/4",
+    "20/11",
+    "15/8",
+    "21/11",
+    "2"
+   ],
+   "ratio": {
+    "1": "33/32",
+    "45/44": "135/128",
+    "35/33": "35/32",
+    "9/8": "297/256",
+    "7/6": "77/64",
+    "105/88": "315/256",
+    "5/4": "165/128",
+    "14/11": "21/16",
+    "21/16": "693/512",
+    "15/11": "45/32",
+    "63/44": "189/128",
+    "35/24": "385/256",
+    "3/2": "99/64",
+    "35/22": "105/64",
+    "18/11": "27/16",
+    "5/3": "55/32",
+    "7/4": "231/128",
+    "20/11": "15/8",
+    "15/8": "495/256",
+    "21/11": "63/32",
+    "2": "2/1"
+   },
+   "low": "33/32",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4",
+    "11/8"
+   ],
+   "smallest_step_cents": 31.194,
+   "exact_seconds": 12.4,
+   "exact_sha256": "5e7b3a8e0e452be5896ab86c9bff4e1e58edb84f96f0c6979258d8a2bf862bee",
+   "surfaces": {
+    "feasible": 6792,
+    "fit_16x8": 87,
+    "best_hex": {
+     "template": [
+      [
+       -2,
+       7
+      ],
+      [
+       -1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "octave": [
+      -2,
+      7
+     ],
+     "gral_objective": 12.162352,
+     "width": 6,
+     "height": 8,
+     "fits": true,
+     "hex_diameter": 7,
+     "hex_sum": 672,
+     "max_residual_cents": 12.854,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "45/44": [
+       -2,
+       1
+      ],
+      "35/33": [
+       -1,
+       1
+      ],
+      "9/8": [
+       0,
+       1
+      ],
+      "7/6": [
+       1,
+       1
+      ],
+      "105/88": [
+       -1,
+       2
+      ],
+      "5/4": [
+       0,
+       2
+      ],
+      "14/11": [
+       -2,
+       3
+      ],
+      "21/16": [
+       1,
+       2
+      ],
+      "15/11": [
+       -3,
+       4
+      ],
+      "63/44": [
+       -2,
+       4
+      ],
+      "35/24": [
+       1,
+       3
+      ],
+      "3/2": [
+       -1,
+       4
+      ],
+      "35/22": [
+       -2,
+       5
+      ],
+      "18/11": [
+       -4,
+       6
+      ],
+      "5/3": [
+       -1,
+       5
+      ],
+      "7/4": [
+       0,
+       5
+      ],
+      "20/11": [
+       -4,
+       7
+      ],
+      "15/8": [
+       -1,
+       6
+      ],
+      "21/11": [
+       -3,
+       7
+      ],
+      "2": [
+       -2,
+       7
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 12.162352,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "45/44": [
+        -2,
+        1
+       ],
+       "35/33": [
+        -1,
+        1
+       ],
+       "9/8": [
+        0,
+        1
+       ],
+       "7/6": [
+        1,
+        1
+       ],
+       "105/88": [
+        -1,
+        2
+       ],
+       "5/4": [
+        0,
+        2
+       ],
+       "14/11": [
+        -2,
+        3
+       ],
+       "21/16": [
+        1,
+        2
+       ],
+       "15/11": [
+        -3,
+        4
+       ],
+       "63/44": [
+        -2,
+        4
+       ],
+       "35/24": [
+        1,
+        3
+       ],
+       "3/2": [
+        -1,
+        4
+       ],
+       "35/22": [
+        -2,
+        5
+       ],
+       "18/11": [
+        -4,
+        6
+       ],
+       "5/3": [
+        -1,
+        5
+       ],
+       "7/4": [
+        0,
+        5
+       ],
+       "20/11": [
+        -4,
+        7
+       ],
+       "15/8": [
+        -1,
+        6
+       ],
+       "21/11": [
+        -3,
+        7
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.139626,
+      "width": 6,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 11.129566,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 12.142166,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -2,
+        2
+       ],
+       [
+        -5,
+        5
+       ],
+       [
+        -6,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 14.161426,
+      "width": 9,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 688,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -2,
+        6
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 13.175584,
+      "width": 6,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 688,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        -2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 13.145366,
+      "width": 9,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 688,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -2
+       ],
+       [
+        5,
+        -5
+       ],
+       [
+        4,
+        -6
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 14.181584,
+      "width": 7,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 688,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -3,
+        4
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 14.179566,
+      "width": 7,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 705,
+      "max_residual_cents": 10.542
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 13.15482,
+      "width": 7,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 705,
+      "max_residual_cents": 10.542
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       5,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       4,
+       -2
+      ]
+     ],
+     "octave": [
+      5,
+      2
+     ],
+     "gral_objective": 11.129566,
+     "width": 7,
+     "height": 6,
+     "fits": true,
+     "hex_diameter": 7,
+     "hex_sum": 672,
+     "max_residual_cents": 12.854,
+     "octaves_on_16x8": 2,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "45/44": [
+       -1,
+       2
+      ],
+      "35/33": [
+       0,
+       1
+      ],
+      "9/8": [
+       1,
+       0
+      ],
+      "7/6": [
+       2,
+       -1
+      ],
+      "105/88": [
+       1,
+       1
+      ],
+      "5/4": [
+       2,
+       0
+      ],
+      "14/11": [
+       1,
+       2
+      ],
+      "21/16": [
+       3,
+       -1
+      ],
+      "15/11": [
+       1,
+       3
+      ],
+      "63/44": [
+       2,
+       2
+      ],
+      "35/24": [
+       4,
+       -1
+      ],
+      "3/2": [
+       3,
+       1
+      ],
+      "35/22": [
+       3,
+       2
+      ],
+      "18/11": [
+       2,
+       4
+      ],
+      "5/3": [
+       4,
+       1
+      ],
+      "7/4": [
+       5,
+       0
+      ],
+      "20/11": [
+       3,
+       4
+      ],
+      "15/8": [
+       5,
+       1
+      ],
+      "21/11": [
+       4,
+       3
+      ],
+      "2": [
+       5,
+       2
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 11.129566,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.139626,
+      "width": 6,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 12.13762,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 727,
+      "max_residual_cents": 13.393
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 12.142166,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 12.157652,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 727,
+      "max_residual_cents": 13.393
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 12.162352,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 672,
+      "max_residual_cents": 12.854,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "45/44": [
+        -2,
+        1
+       ],
+       "35/33": [
+        -1,
+        1
+       ],
+       "9/8": [
+        0,
+        1
+       ],
+       "7/6": [
+        1,
+        1
+       ],
+       "105/88": [
+        -1,
+        2
+       ],
+       "5/4": [
+        0,
+        2
+       ],
+       "14/11": [
+        -2,
+        3
+       ],
+       "21/16": [
+        1,
+        2
+       ],
+       "15/11": [
+        -3,
+        4
+       ],
+       "63/44": [
+        -2,
+        4
+       ],
+       "35/24": [
+        1,
+        3
+       ],
+       "3/2": [
+        -1,
+        4
+       ],
+       "35/22": [
+        -2,
+        5
+       ],
+       "18/11": [
+        -4,
+        6
+       ],
+       "5/3": [
+        -1,
+        5
+       ],
+       "7/4": [
+        0,
+        5
+       ],
+       "20/11": [
+        -4,
+        7
+       ],
+       "15/8": [
+        -1,
+        6
+       ],
+       "21/11": [
+        -3,
+        7
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 13.144824,
+      "width": 8,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 705,
+      "max_residual_cents": 10.542
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        -2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 13.145366,
+      "width": 9,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 688,
+      "max_residual_cents": 12.854
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 13.15062,
+      "width": 9,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 962,
+      "max_residual_cents": 13.393
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 13.15482,
+      "width": 7,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 705,
+      "max_residual_cents": 10.542
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": true,
+    "rect_rank_on_hex": 1,
+    "hex_fits_16x8": true,
+    "hex_rank_on_rect": 6,
+    "hex_objective_over_best": 1.0928
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 34,
+     "seconds": 0.1,
+     "outside_exact_list": 34,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        5,
+        -1
+       ],
+       [
+        -10,
+        7
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 34.40882,
+      "width": 21,
+      "height": 15,
+      "fits": false,
+      "hex_diameter": 20,
+      "hex_sum": 1679,
+      "max_residual_cents": 3.409
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 13
+    },
+    "key": {
+     "rule": "key",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 34,
+     "seconds": 0.1,
+     "outside_exact_list": 20,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.17247,
+      "width": 10,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 877,
+      "max_residual_cents": 9.248
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.3633,
+     "best_hex": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.17247,
+      "width": 10,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 877,
+      "max_residual_cents": 9.248
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 2
+    },
+    "float": {
+     "rule": "float",
+     "templates": 11766,
+     "distinct": 11766,
+     "feasible": 3460,
+     "seconds": 11.7,
+     "outside_exact_list": 2764,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 12.13762,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 727,
+      "max_residual_cents": 13.393
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.0906,
+     "best_hex": {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -4,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 15.183982,
+      "width": 8,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 727,
+      "max_residual_cents": 13.393
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 1
+    }
+   }
+  },
+  "eikosany_flagship": {
+   "design": "Combination Product Sets",
+   "title": "Eikosany 1\u00b77\u00b79\u00b711\u00b715\u00b729",
+   "tones": 20,
+   "points": [
+    "1",
+    "30/29",
+    "77/72",
+    "385/348",
+    "55/48",
+    "308/261",
+    "11/9",
+    "110/87",
+    "77/58",
+    "11/8",
+    "165/116",
+    "35/24",
+    "44/29",
+    "14/9",
+    "140/87",
+    "5/3",
+    "7/4",
+    "105/58",
+    "15/8",
+    "56/29",
+    "2"
+   ],
+   "ratio": {
+    "1": "261/256",
+    "30/29": "135/128",
+    "77/72": "2233/2048",
+    "385/348": "1155/1024",
+    "55/48": "4785/4096",
+    "308/261": "77/64",
+    "11/9": "319/256",
+    "110/87": "165/128",
+    "77/58": "693/512",
+    "11/8": "2871/2048",
+    "165/116": "1485/1024",
+    "35/24": "3045/2048",
+    "44/29": "99/64",
+    "14/9": "203/128",
+    "140/87": "105/64",
+    "5/3": "435/256",
+    "7/4": "1827/1024",
+    "105/58": "945/512",
+    "15/8": "3915/2048",
+    "56/29": "63/32",
+    "2": "2/1"
+   },
+   "low": "261/256",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4",
+    "11/8",
+    "29/16"
+   ],
+   "smallest_step_cents": 43.175,
+   "exact_seconds": 41.8,
+   "exact_sha256": "9e0a2640cca769d754043f78fe55160415b41330c907191bcd95c37a87176960",
+   "surfaces": {
+    "feasible": 20724,
+    "fit_16x8": 184,
+    "best_hex": {
+     "template": [
+      [
+       -2,
+       7
+      ],
+      [
+       -1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       -3,
+       4
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "octave": [
+      -2,
+      7
+     ],
+     "gral_objective": 14.163684,
+     "width": 8,
+     "height": 8,
+     "fits": true,
+     "hex_diameter": 7,
+     "hex_sum": 742,
+     "max_residual_cents": 14.815,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "30/29": [
+       -2,
+       1
+      ],
+      "77/72": [
+       -1,
+       1
+      ],
+      "385/348": [
+       -3,
+       2
+      ],
+      "55/48": [
+       -2,
+       2
+      ],
+      "308/261": [
+       -4,
+       3
+      ],
+      "11/9": [
+       -3,
+       3
+      ],
+      "110/87": [
+       -5,
+       4
+      ],
+      "77/58": [
+       -4,
+       4
+      ],
+      "11/8": [
+       -3,
+       4
+      ],
+      "165/116": [
+       -5,
+       5
+      ],
+      "35/24": [
+       1,
+       3
+      ],
+      "44/29": [
+       -6,
+       6
+      ],
+      "14/9": [
+       0,
+       4
+      ],
+      "140/87": [
+       -2,
+       5
+      ],
+      "5/3": [
+       -1,
+       5
+      ],
+      "7/4": [
+       0,
+       5
+      ],
+      "105/58": [
+       -2,
+       6
+      ],
+      "15/8": [
+       -1,
+       6
+      ],
+      "56/29": [
+       -3,
+       7
+      ],
+      "2": [
+       -2,
+       7
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -3,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 14.163684,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "30/29": [
+        -2,
+        1
+       ],
+       "77/72": [
+        -1,
+        1
+       ],
+       "385/348": [
+        -3,
+        2
+       ],
+       "55/48": [
+        -2,
+        2
+       ],
+       "308/261": [
+        -4,
+        3
+       ],
+       "11/9": [
+        -3,
+        3
+       ],
+       "110/87": [
+        -5,
+        4
+       ],
+       "77/58": [
+        -4,
+        4
+       ],
+       "11/8": [
+        -3,
+        4
+       ],
+       "165/116": [
+        -5,
+        5
+       ],
+       "35/24": [
+        1,
+        3
+       ],
+       "44/29": [
+        -6,
+        6
+       ],
+       "14/9": [
+        0,
+        4
+       ],
+       "140/87": [
+        -2,
+        5
+       ],
+       "5/3": [
+        -1,
+        5
+       ],
+       "7/4": [
+        0,
+        5
+       ],
+       "105/58": [
+        -2,
+        6
+       ],
+       "15/8": [
+        -1,
+        6
+       ],
+       "56/29": [
+        -3,
+        7
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        -1,
+        6
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 13.160552,
+      "width": 8,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        6,
+        -1
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 13.170448,
+      "width": 7,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        -3
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 14.163648,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -3,
+        4
+       ],
+       [
+        -2,
+        6
+       ],
+       [
+        -6,
+        7
+       ],
+       [
+        -3,
+        7
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 16.176598,
+      "width": 9,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 726,
+      "max_residual_cents": 10.141
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 14.16589,
+      "width": 9,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 726,
+      "max_residual_cents": 10.141
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 14.185964,
+      "width": 7,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 726,
+      "max_residual_cents": 10.141
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        4,
+        -3
+       ],
+       [
+        6,
+        -2
+       ],
+       [
+        7,
+        -6
+       ],
+       [
+        7,
+        -3
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 16.176764,
+      "width": 9,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 726,
+      "max_residual_cents": 10.141
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -6,
+        5
+       ],
+       [
+        -2,
+        6
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 14.178638,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 898,
+      "max_residual_cents": 12.567
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        6,
+        -1
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.216514,
+      "width": 8,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 898,
+      "max_residual_cents": 12.567
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       -1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "octave": [
+      2,
+      5
+     ],
+     "gral_objective": 12.141348,
+     "width": 8,
+     "height": 6,
+     "fits": true,
+     "hex_diameter": 10,
+     "hex_sum": 837,
+     "max_residual_cents": 13.832,
+     "octaves_on_16x8": 1,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "30/29": [
+       -3,
+       1
+      ],
+      "77/72": [
+       -2,
+       1
+      ],
+      "385/348": [
+       -5,
+       2
+      ],
+      "55/48": [
+       -4,
+       2
+      ],
+      "308/261": [
+       -3,
+       2
+      ],
+      "11/9": [
+       -2,
+       2
+      ],
+      "110/87": [
+       -5,
+       3
+      ],
+      "77/58": [
+       -3,
+       3
+      ],
+      "11/8": [
+       -2,
+       3
+      ],
+      "165/116": [
+       -5,
+       4
+      ],
+      "35/24": [
+       0,
+       3
+      ],
+      "44/29": [
+       -3,
+       4
+      ],
+      "14/9": [
+       2,
+       3
+      ],
+      "140/87": [
+       -1,
+       4
+      ],
+      "5/3": [
+       0,
+       4
+      ],
+      "7/4": [
+       2,
+       4
+      ],
+      "105/58": [
+       -1,
+       5
+      ],
+      "15/8": [
+       0,
+       5
+      ],
+      "56/29": [
+       1,
+       5
+      ],
+      "2": [
+       2,
+       5
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 12.141348,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 10,
+      "hex_sum": 837,
+      "max_residual_cents": 13.832
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 12.161562,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 10,
+      "hex_sum": 837,
+      "max_residual_cents": 13.832
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        -1,
+        6
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 13.160552,
+      "width": 8,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        5,
+        6
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 13.164152,
+      "width": 8,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1005,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        6,
+        -1
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 13.170448,
+      "width": 7,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 13.174084,
+      "width": 7,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1005,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -2,
+        4
+       ],
+       [
+        -5,
+        3
+       ],
+       [
+        -1,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 14.138748,
+      "width": 10,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 723,
+      "max_residual_cents": 13.832
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 14.14929,
+      "width": 9,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 833,
+      "max_residual_cents": 10.141
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        -3
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 14.163648,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -3,
+        4
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 14.163684,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 742,
+      "max_residual_cents": 14.815,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "30/29": [
+        -2,
+        1
+       ],
+       "77/72": [
+        -1,
+        1
+       ],
+       "385/348": [
+        -3,
+        2
+       ],
+       "55/48": [
+        -2,
+        2
+       ],
+       "308/261": [
+        -4,
+        3
+       ],
+       "11/9": [
+        -3,
+        3
+       ],
+       "110/87": [
+        -5,
+        4
+       ],
+       "77/58": [
+        -4,
+        4
+       ],
+       "11/8": [
+        -3,
+        4
+       ],
+       "165/116": [
+        -5,
+        5
+       ],
+       "35/24": [
+        1,
+        3
+       ],
+       "44/29": [
+        -6,
+        6
+       ],
+       "14/9": [
+        0,
+        4
+       ],
+       "140/87": [
+        -2,
+        5
+       ],
+       "5/3": [
+        -1,
+        5
+       ],
+       "7/4": [
+        0,
+        5
+       ],
+       "105/58": [
+        -2,
+        6
+       ],
+       "15/8": [
+        -1,
+        6
+       ],
+       "56/29": [
+        -3,
+        7
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": false,
+    "rect_has_best_hex_measure": false,
+    "rect_rank_on_hex": 37,
+    "hex_fits_16x8": true,
+    "hex_rank_on_rect": 10,
+    "hex_objective_over_best": 1.1666
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 30,
+     "seconds": 0.1,
+     "outside_exact_list": 30,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        5,
+        12
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        -1,
+        11
+       ],
+       [
+        12,
+        3
+       ],
+       [
+        -2,
+        12
+       ]
+      ],
+      "octave": [
+       5,
+       12
+      ],
+      "gral_objective": 38.425384,
+      "width": 25,
+      "height": 15,
+      "fits": false,
+      "hex_diameter": 24,
+      "hex_sum": 2108,
+      "max_residual_cents": 5.069
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 17
+    },
+    "key": {
+     "rule": "key",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 22,
+     "seconds": 0.1,
+     "outside_exact_list": 12,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 20.224416,
+      "width": 12,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 11,
+      "hex_sum": 904,
+      "max_residual_cents": 11.357
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 4
+    },
+    "float": {
+     "rule": "float",
+     "templates": 92778,
+     "distinct": 92778,
+     "feasible": 11414,
+     "seconds": 89.8,
+     "outside_exact_list": 9922,
+     "best_rect": {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 14.184548,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1012,
+      "max_residual_cents": 7.216
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.1683,
+     "best_hex": {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -4,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 18.193886,
+      "width": 10,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 776,
+      "max_residual_cents": 9.575
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 2
+    }
+   }
+  },
+  "eikosany_marcus": {
+   "design": "Combination Product Sets",
+   "title": "Eikosany 1\u00b745\u00b7135\u00b7225\u00b719\u00b7377",
+   "tones": 20,
+   "points": [
+    "1",
+    "380/377",
+    "135/128",
+    "12825/12064",
+    "19/16",
+    "450/377",
+    "456/377",
+    "5/4",
+    "30375/24128",
+    "675/512",
+    "4275/3016",
+    "540/377",
+    "95/64",
+    "3/2",
+    "608/377",
+    "76/45",
+    "2565/1508",
+    "225/128",
+    "57/32",
+    "675/377",
+    "2"
+   ],
+   "ratio": {
+    "1": "16965/16384",
+    "380/377": "4275/4096",
+    "135/128": "2290275/2097152",
+    "12825/12064": "577125/524288",
+    "19/16": "322335/262144",
+    "450/377": "10125/8192",
+    "456/377": "2565/2048",
+    "5/4": "84825/65536",
+    "30375/24128": "1366875/1048576",
+    "675/512": "11451375/8388608",
+    "4275/3016": "192375/131072",
+    "540/377": "6075/4096",
+    "95/64": "1611675/1048576",
+    "3/2": "50895/32768",
+    "608/377": "855/512",
+    "76/45": "7163/4096",
+    "2565/1508": "115425/65536",
+    "225/128": "3817125/2097152",
+    "57/32": "967005/524288",
+    "675/377": "30375/16384",
+    "2": "2/1"
+   },
+   "low": "16965/16384",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "13/8",
+    "19/16",
+    "29/16"
+   ],
+   "smallest_step_cents": 8.92,
+   "exact_seconds": 7.4,
+   "exact_sha256": "9302972140f0b9769375cb9ebea4097a097c9cf46bcebdf25361f9ef204a73c9",
+   "surfaces": {
+    "feasible": 2878,
+    "fit_16x8": 27,
+    "best_hex": {
+     "template": [
+      [
+       -2,
+       7
+      ],
+      [
+       -1,
+       4
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       -7,
+       13
+      ],
+      [
+       -1,
+       2
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "octave": [
+      -2,
+      7
+     ],
+     "gral_objective": 15.184176,
+     "width": 8,
+     "height": 9,
+     "fits": false,
+     "hex_diameter": 8,
+     "hex_sum": 724,
+     "max_residual_cents": 6.067,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "380/377": [
+       2,
+       -1
+      ],
+      "135/128": [
+       -1,
+       1
+      ],
+      "12825/12064": [
+       1,
+       0
+      ],
+      "19/16": [
+       -1,
+       2
+      ],
+      "450/377": [
+       1,
+       1
+      ],
+      "456/377": [
+       3,
+       0
+      ],
+      "5/4": [
+       -2,
+       3
+      ],
+      "30375/24128": [
+       0,
+       2
+      ],
+      "675/512": [
+       -3,
+       4
+      ],
+      "4275/3016": [
+       0,
+       3
+      ],
+      "540/377": [
+       2,
+       2
+      ],
+      "95/64": [
+       -3,
+       5
+      ],
+      "3/2": [
+       -1,
+       4
+      ],
+      "608/377": [
+       2,
+       3
+      ],
+      "76/45": [
+       -1,
+       5
+      ],
+      "2565/1508": [
+       1,
+       4
+      ],
+      "225/128": [
+       -4,
+       7
+      ],
+      "57/32": [
+       -2,
+       6
+      ],
+      "675/377": [
+       0,
+       5
+      ],
+      "2": [
+       -2,
+       7
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -7,
+        13
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 15.184176,
+      "width": 8,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "380/377": [
+        2,
+        -1
+       ],
+       "135/128": [
+        -1,
+        1
+       ],
+       "12825/12064": [
+        1,
+        0
+       ],
+       "19/16": [
+        -1,
+        2
+       ],
+       "450/377": [
+        1,
+        1
+       ],
+       "456/377": [
+        3,
+        0
+       ],
+       "5/4": [
+        -2,
+        3
+       ],
+       "30375/24128": [
+        0,
+        2
+       ],
+       "675/512": [
+        -3,
+        4
+       ],
+       "4275/3016": [
+        0,
+        3
+       ],
+       "540/377": [
+        2,
+        2
+       ],
+       "95/64": [
+        -3,
+        5
+       ],
+       "3/2": [
+        -1,
+        4
+       ],
+       "608/377": [
+        2,
+        3
+       ],
+       "76/45": [
+        -1,
+        5
+       ],
+       "2565/1508": [
+        1,
+        4
+       ],
+       "225/128": [
+        -4,
+        7
+       ],
+       "57/32": [
+        -2,
+        6
+       ],
+       "675/377": [
+        0,
+        5
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        7,
+        6
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 12.137612,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 12.15766,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        13,
+        -7
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 15.17406,
+      "width": 9,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 14.157012,
+      "width": 10,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 763,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        7,
+        -1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 16.202054,
+      "width": 8,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 763,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -1,
+        7
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 16.18186,
+      "width": 10,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 763,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 14.197254,
+      "width": 6,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 763,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -9,
+        14
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 18.223044,
+      "width": 10,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 894,
+      "max_residual_cents": 11.906
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        9,
+        5
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.174864,
+      "width": 10,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 894,
+      "max_residual_cents": 11.906
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "octave": [
+      2,
+      5
+     ],
+     "gral_objective": 12.137612,
+     "width": 8,
+     "height": 6,
+     "fits": true,
+     "hex_diameter": 8,
+     "hex_sum": 724,
+     "max_residual_cents": 6.067,
+     "octaves_on_16x8": 1,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "380/377": [
+       -2,
+       1
+      ],
+      "135/128": [
+       1,
+       0
+      ],
+      "12825/12064": [
+       -1,
+       1
+      ],
+      "19/16": [
+       1,
+       1
+      ],
+      "450/377": [
+       -1,
+       2
+      ],
+      "456/377": [
+       -3,
+       3
+      ],
+      "5/4": [
+       2,
+       1
+      ],
+      "30375/24128": [
+       0,
+       2
+      ],
+      "675/512": [
+       3,
+       1
+      ],
+      "4275/3016": [
+       0,
+       3
+      ],
+      "540/377": [
+       -2,
+       4
+      ],
+      "95/64": [
+       3,
+       2
+      ],
+      "3/2": [
+       1,
+       3
+      ],
+      "608/377": [
+       -2,
+       5
+      ],
+      "76/45": [
+       1,
+       4
+      ],
+      "2565/1508": [
+       -1,
+       5
+      ],
+      "225/128": [
+       4,
+       3
+      ],
+      "57/32": [
+       2,
+       4
+      ],
+      "675/377": [
+       0,
+       5
+      ],
+      "2": [
+       2,
+       5
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        7,
+        6
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 12.137612,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 12.15766,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 13.149212,
+      "width": 9,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 941,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 14.157012,
+      "width": 10,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 763,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        14,
+        5
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 15.171264,
+      "width": 10,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1001,
+      "max_residual_cents": 11.906
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        13,
+        -7
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 15.17406,
+      "width": 9,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 8,
+      "hex_sum": 724,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        9,
+        5
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.174864,
+      "width": 10,
+      "height": 7,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 894,
+      "max_residual_cents": 11.906
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -1,
+        7
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 16.18186,
+      "width": 10,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 763,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        12,
+        5
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        19,
+        6
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       12,
+       5
+      ],
+      "gral_objective": 17.181012,
+      "width": 13,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 17,
+      "hex_sum": 1286,
+      "max_residual_cents": 6.067
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        15,
+        4
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 17.193952,
+      "width": 11,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1064,
+      "max_residual_cents": 8.723
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": true,
+    "rect_rank_on_hex": 1,
+    "hex_fits_16x8": false,
+    "hex_rank_on_rect": null,
+    "hex_objective_over_best": 1.251
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 38,
+     "distinct": 38,
+     "feasible": 0,
+     "seconds": 0.1,
+     "outside_exact_list": 0,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": null,
+     "hex_matches_exact": false
+    },
+    "key": {
+     "rule": "key",
+     "templates": 38,
+     "distinct": 38,
+     "feasible": 0,
+     "seconds": 0.1,
+     "outside_exact_list": 0,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": null,
+     "hex_matches_exact": false
+    },
+    "float": {
+     "rule": "float",
+     "templates": 16308,
+     "distinct": 16308,
+     "feasible": 0,
+     "seconds": 14.6,
+     "outside_exact_list": 0,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": null,
+     "hex_matches_exact": false
+    }
+   }
+  },
+  "euler_genus_1_3_5_7_9_11": {
+   "design": "Euler Genus 6",
+   "title": "Euler genus 1\u00b73\u00b75\u00b77\u00b79\u00b711",
+   "tones": 32,
+   "points": [
+    "1",
+    "2079/2048",
+    "33/32",
+    "135/128",
+    "35/32",
+    "9/8",
+    "1155/1024",
+    "297/256",
+    "77/64",
+    "315/256",
+    "5/4",
+    "10395/8192",
+    "165/128",
+    "21/16",
+    "693/512",
+    "11/8",
+    "45/32",
+    "1485/1024",
+    "189/128",
+    "3/2",
+    "385/256",
+    "99/64",
+    "105/64",
+    "27/16",
+    "3465/2048",
+    "55/32",
+    "7/4",
+    "231/128",
+    "945/512",
+    "15/8",
+    "495/256",
+    "63/32",
+    "2"
+   ],
+   "ratio": {
+    "1": "1",
+    "2079/2048": "2079/2048",
+    "33/32": "33/32",
+    "135/128": "135/128",
+    "35/32": "35/32",
+    "9/8": "9/8",
+    "1155/1024": "1155/1024",
+    "297/256": "297/256",
+    "77/64": "77/64",
+    "315/256": "315/256",
+    "5/4": "5/4",
+    "10395/8192": "10395/8192",
+    "165/128": "165/128",
+    "21/16": "21/16",
+    "693/512": "693/512",
+    "11/8": "11/8",
+    "45/32": "45/32",
+    "1485/1024": "1485/1024",
+    "189/128": "189/128",
+    "3/2": "3/2",
+    "385/256": "385/256",
+    "99/64": "99/64",
+    "105/64": "105/64",
+    "27/16": "27/16",
+    "3465/2048": "3465/2048",
+    "55/32": "55/32",
+    "7/4": "7/4",
+    "231/128": "231/128",
+    "945/512": "945/512",
+    "15/8": "15/8",
+    "495/256": "495/256",
+    "63/32": "63/32",
+    "2": "2/1"
+   },
+   "low": "1",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4",
+    "11/8"
+   ],
+   "smallest_step_cents": 4.503,
+   "exact_seconds": 9.3,
+   "exact_sha256": "9035526b9cbcf20a79af03199978feadcfd66221d4b69e2f5e0c59179024e97b",
+   "surfaces": {
+    "feasible": 2100,
+    "fit_16x8": 14,
+    "best_hex": {
+     "template": [
+      [
+       -2,
+       7
+      ],
+      [
+       -1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "octave": [
+      -2,
+      7
+     ],
+     "gral_objective": 16.350014,
+     "width": 8,
+     "height": 10,
+     "fits": false,
+     "hex_diameter": 9,
+     "hex_sum": 1832,
+     "max_residual_cents": 11.921,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "2079/2048": [
+       5,
+       -2
+      ],
+      "33/32": [
+       3,
+       -1
+      ],
+      "135/128": [
+       1,
+       0
+      ],
+      "35/32": [
+       2,
+       0
+      ],
+      "9/8": [
+       0,
+       1
+      ],
+      "1155/1024": [
+       5,
+       -1
+      ],
+      "297/256": [
+       3,
+       0
+      ],
+      "77/64": [
+       4,
+       0
+      ],
+      "315/256": [
+       2,
+       1
+      ],
+      "5/4": [
+       0,
+       2
+      ],
+      "10395/8192": [
+       5,
+       0
+      ],
+      "165/128": [
+       3,
+       1
+      ],
+      "21/16": [
+       1,
+       2
+      ],
+      "693/512": [
+       4,
+       1
+      ],
+      "11/8": [
+       2,
+       2
+      ],
+      "45/32": [
+       0,
+       3
+      ],
+      "1485/1024": [
+       3,
+       2
+      ],
+      "189/128": [
+       1,
+       3
+      ],
+      "3/2": [
+       -1,
+       4
+      ],
+      "385/256": [
+       4,
+       2
+      ],
+      "99/64": [
+       2,
+       3
+      ],
+      "105/64": [
+       1,
+       4
+      ],
+      "27/16": [
+       -1,
+       5
+      ],
+      "3465/2048": [
+       4,
+       3
+      ],
+      "55/32": [
+       2,
+       4
+      ],
+      "7/4": [
+       0,
+       5
+      ],
+      "231/128": [
+       3,
+       4
+      ],
+      "945/512": [
+       1,
+       5
+      ],
+      "15/8": [
+       -1,
+       6
+      ],
+      "495/256": [
+       2,
+       5
+      ],
+      "63/32": [
+       0,
+       6
+      ],
+      "2": [
+       -2,
+       7
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 16.350014,
+      "width": 8,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "2079/2048": [
+        5,
+        -2
+       ],
+       "33/32": [
+        3,
+        -1
+       ],
+       "135/128": [
+        1,
+        0
+       ],
+       "35/32": [
+        2,
+        0
+       ],
+       "9/8": [
+        0,
+        1
+       ],
+       "1155/1024": [
+        5,
+        -1
+       ],
+       "297/256": [
+        3,
+        0
+       ],
+       "77/64": [
+        4,
+        0
+       ],
+       "315/256": [
+        2,
+        1
+       ],
+       "5/4": [
+        0,
+        2
+       ],
+       "10395/8192": [
+        5,
+        0
+       ],
+       "165/128": [
+        3,
+        1
+       ],
+       "21/16": [
+        1,
+        2
+       ],
+       "693/512": [
+        4,
+        1
+       ],
+       "11/8": [
+        2,
+        2
+       ],
+       "45/32": [
+        0,
+        3
+       ],
+       "1485/1024": [
+        3,
+        2
+       ],
+       "189/128": [
+        1,
+        3
+       ],
+       "3/2": [
+        -1,
+        4
+       ],
+       "385/256": [
+        4,
+        2
+       ],
+       "99/64": [
+        2,
+        3
+       ],
+       "105/64": [
+        1,
+        4
+       ],
+       "27/16": [
+        -1,
+        5
+       ],
+       "3465/2048": [
+        4,
+        3
+       ],
+       "55/32": [
+        2,
+        4
+       ],
+       "7/4": [
+        0,
+        5
+       ],
+       "231/128": [
+        3,
+        4
+       ],
+       "945/512": [
+        1,
+        5
+       ],
+       "15/8": [
+        -1,
+        6
+       ],
+       "495/256": [
+        2,
+        5
+       ],
+       "63/32": [
+        0,
+        6
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 14.296078,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 14.296172,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 16.329772,
+      "width": 10,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -4,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 17.373474,
+      "width": 9,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.315498,
+      "width": 9,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 15.325746,
+      "width": 8,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        7,
+        -4
+       ],
+       [
+        5,
+        -4
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 17.363346,
+      "width": 10,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -6,
+        6
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 20.443974,
+      "width": 11,
+      "height": 11,
+      "fits": false,
+      "hex_diameter": 10,
+      "hex_sum": 2350,
+      "max_residual_cents": 6.219
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 18.393876,
+      "width": 11,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 10,
+      "hex_sum": 2350,
+      "max_residual_cents": 6.219
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       -2,
+       4
+      ]
+     ],
+     "octave": [
+      2,
+      5
+     ],
+     "gral_objective": 14.296078,
+     "width": 8,
+     "height": 8,
+     "fits": true,
+     "hex_diameter": 9,
+     "hex_sum": 1832,
+     "max_residual_cents": 11.921,
+     "octaves_on_16x8": 1,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "2079/2048": [
+       -5,
+       3
+      ],
+      "33/32": [
+       -3,
+       2
+      ],
+      "135/128": [
+       -1,
+       1
+      ],
+      "35/32": [
+       -2,
+       2
+      ],
+      "9/8": [
+       0,
+       1
+      ],
+      "1155/1024": [
+       -5,
+       4
+      ],
+      "297/256": [
+       -3,
+       3
+      ],
+      "77/64": [
+       -4,
+       4
+      ],
+      "315/256": [
+       -2,
+       3
+      ],
+      "5/4": [
+       0,
+       2
+      ],
+      "10395/8192": [
+       -5,
+       5
+      ],
+      "165/128": [
+       -3,
+       4
+      ],
+      "21/16": [
+       -1,
+       3
+      ],
+      "693/512": [
+       -4,
+       5
+      ],
+      "11/8": [
+       -2,
+       4
+      ],
+      "45/32": [
+       0,
+       3
+      ],
+      "1485/1024": [
+       -3,
+       5
+      ],
+      "189/128": [
+       -1,
+       4
+      ],
+      "3/2": [
+       1,
+       3
+      ],
+      "385/256": [
+       -4,
+       6
+      ],
+      "99/64": [
+       -2,
+       5
+      ],
+      "105/64": [
+       -1,
+       5
+      ],
+      "27/16": [
+       1,
+       4
+      ],
+      "3465/2048": [
+       -4,
+       7
+      ],
+      "55/32": [
+       -2,
+       6
+      ],
+      "7/4": [
+       0,
+       5
+      ],
+      "231/128": [
+       -3,
+       7
+      ],
+      "945/512": [
+       -1,
+       6
+      ],
+      "15/8": [
+       1,
+       5
+      ],
+      "495/256": [
+       -2,
+       7
+      ],
+      "63/32": [
+       0,
+       6
+      ],
+      "2": [
+       2,
+       5
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 14.296078,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 14.296172,
+      "width": 8,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.315498,
+      "width": 9,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 16.320278,
+      "width": 10,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2376,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 16.328298,
+      "width": 10,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2416,
+      "max_residual_cents": 8.207
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 16.329772,
+      "width": 10,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1832,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -3,
+        3
+       ],
+       [
+        -1,
+        5
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 17.341102,
+      "width": 11,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 11,
+      "hex_sum": 2152,
+      "max_residual_cents": 10.651
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.341702,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 13,
+      "hex_sum": 2493,
+      "max_residual_cents": 10.651
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -2,
+        2
+       ],
+       [
+        -5,
+        5
+       ],
+       [
+        -6,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 18.357278,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 11,
+      "hex_sum": 2017,
+      "max_residual_cents": 11.921
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        -2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 18.366772,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 11,
+      "hex_sum": 2017,
+      "max_residual_cents": 11.921
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": true,
+    "rect_rank_on_hex": 1,
+    "hex_fits_16x8": false,
+    "hex_rank_on_rect": null,
+    "hex_objective_over_best": 1.1437
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 26,
+     "seconds": 0.1,
+     "outside_exact_list": 26,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -12,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -7,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 32.66133,
+      "width": 23,
+      "height": 11,
+      "fits": false,
+      "hex_diameter": 22,
+      "hex_sum": 4213,
+      "max_residual_cents": 6.631
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 13
+    },
+    "key": {
+     "rule": "key",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 28,
+     "seconds": 0.1,
+     "outside_exact_list": 20,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 18.393876,
+      "width": 11,
+      "height": 9,
+      "fits": false,
+      "hex_diameter": 10,
+      "hex_sum": 2350,
+      "max_residual_cents": 6.219
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 1
+    },
+    "float": {
+     "rule": "float",
+     "templates": 11766,
+     "distinct": 11766,
+     "feasible": 2788,
+     "seconds": 26.2,
+     "outside_exact_list": 2470,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 15.315498,
+      "width": 9,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.0713,
+     "best_hex": {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -4,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 17.373474,
+      "width": 9,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 9,
+      "hex_sum": 1959,
+      "max_residual_cents": 8.207
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 0
+    }
+   }
+  },
+  "diamond_1_3_5_7": {
+   "design": "Diamonds",
+   "title": "Tetradic diamond 1\u00b73\u00b75\u00b77",
+   "tones": 13,
+   "points": [
+    "1",
+    "8/7",
+    "7/6",
+    "6/5",
+    "5/4",
+    "4/3",
+    "7/5",
+    "10/7",
+    "3/2",
+    "8/5",
+    "5/3",
+    "12/7",
+    "7/4",
+    "2"
+   ],
+   "ratio": {
+    "1": "1",
+    "8/7": "8/7",
+    "7/6": "7/6",
+    "6/5": "6/5",
+    "5/4": "5/4",
+    "4/3": "4/3",
+    "7/5": "7/5",
+    "10/7": "10/7",
+    "3/2": "3/2",
+    "8/5": "8/5",
+    "5/3": "5/3",
+    "12/7": "12/7",
+    "7/4": "7/4",
+    "2": "2/1"
+   },
+   "low": "1",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4"
+   ],
+   "smallest_step_cents": 34.976,
+   "exact_seconds": 3.2,
+   "exact_sha256": "2a8720a85a446089c05d72263215bbda2ddf776ab444da5a5ba80b3c8c706fe6",
+   "surfaces": {
+    "feasible": 3700,
+    "fit_16x8": 325,
+    "best_hex": {
+     "template": [
+      [
+       -3,
+       5
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       -3,
+       2
+      ],
+      [
+       -2,
+       4
+      ]
+     ],
+     "octave": [
+      -3,
+      5
+     ],
+     "gral_objective": 10.084355,
+     "width": 6,
+     "height": 6,
+     "fits": true,
+     "hex_diameter": 5,
+     "hex_sum": 240,
+     "max_residual_cents": 10.558,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "8/7": [
+       -1,
+       1
+      ],
+      "7/6": [
+       0,
+       1
+      ],
+      "6/5": [
+       1,
+       1
+      ],
+      "5/4": [
+       -3,
+       2
+      ],
+      "4/3": [
+       -1,
+       2
+      ],
+      "7/5": [
+       1,
+       2
+      ],
+      "10/7": [
+       -4,
+       3
+      ],
+      "3/2": [
+       -2,
+       3
+      ],
+      "8/5": [
+       0,
+       3
+      ],
+      "5/3": [
+       -4,
+       4
+      ],
+      "12/7": [
+       -3,
+       4
+      ],
+      "7/4": [
+       -2,
+       4
+      ],
+      "2": [
+       -3,
+       5
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 10.084355,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "8/7": [
+        -1,
+        1
+       ],
+       "7/6": [
+        0,
+        1
+       ],
+       "6/5": [
+        1,
+        1
+       ],
+       "5/4": [
+        -3,
+        2
+       ],
+       "4/3": [
+        -1,
+        2
+       ],
+       "7/5": [
+        1,
+        2
+       ],
+       "10/7": [
+        -4,
+        3
+       ],
+       "3/2": [
+        -2,
+        3
+       ],
+       "8/5": [
+        0,
+        3
+       ],
+       "5/3": [
+        -4,
+        4
+       ],
+       "12/7": [
+        -3,
+        4
+       ],
+       "7/4": [
+        -2,
+        4
+       ],
+       "2": [
+        -3,
+        5
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 9.082687,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 9.072638,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -3
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 10.084387,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -2,
+        2
+       ],
+       [
+        -5,
+        5
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 12.085563,
+      "width": 8,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 235,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 11.100891,
+      "width": 5,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 235,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 11.070816,
+      "width": 8,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 235,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -2
+       ],
+       [
+        5,
+        -5
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 12.105591,
+      "width": 6,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 235,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 11.103113,
+      "width": 5,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 246,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 9.078063,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 246,
+      "max_residual_cents": 5.785
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       5,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "octave": [
+      5,
+      2
+     ],
+     "gral_objective": 9.068016,
+     "width": 6,
+     "height": 5,
+     "fits": true,
+     "hex_diameter": 7,
+     "hex_sum": 246,
+     "max_residual_cents": 5.785,
+     "octaves_on_16x8": 2,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "8/7": [
+       0,
+       2
+      ],
+      "7/6": [
+       2,
+       -1
+      ],
+      "6/5": [
+       1,
+       1
+      ],
+      "5/4": [
+       2,
+       0
+      ],
+      "4/3": [
+       2,
+       1
+      ],
+      "7/5": [
+       3,
+       0
+      ],
+      "10/7": [
+       2,
+       2
+      ],
+      "3/2": [
+       3,
+       1
+      ],
+      "8/5": [
+       3,
+       2
+      ],
+      "5/3": [
+       4,
+       1
+      ],
+      "12/7": [
+       3,
+       3
+      ],
+      "7/4": [
+       5,
+       0
+      ],
+      "2": [
+       5,
+       2
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 9.068016,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 246,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 9.069438,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 262,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 9.071638,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 264,
+      "max_residual_cents": 13.052
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 9.072638,
+      "width": 6,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 9.078063,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 246,
+      "max_residual_cents": 5.785
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 9.079455,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 262,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 9.081677,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 264,
+      "max_residual_cents": 13.052
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 9.082687,
+      "width": 5,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558
+     },
+     {
+      "template": [
+       [
+        -3,
+        5
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -2,
+        4
+       ]
+      ],
+      "octave": [
+       -3,
+       5
+      ],
+      "gral_objective": 10.084355,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "8/7": [
+        -1,
+        1
+       ],
+       "7/6": [
+        0,
+        1
+       ],
+       "6/5": [
+        1,
+        1
+       ],
+       "5/4": [
+        -3,
+        2
+       ],
+       "4/3": [
+        -1,
+        2
+       ],
+       "7/5": [
+        1,
+        2
+       ],
+       "10/7": [
+        -4,
+        3
+       ],
+       "3/2": [
+        -2,
+        3
+       ],
+       "8/5": [
+        0,
+        3
+       ],
+       "5/3": [
+        -4,
+        4
+       ],
+       "12/7": [
+        -3,
+        4
+       ],
+       "7/4": [
+        -2,
+        4
+       ],
+       "2": [
+        -3,
+        5
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        5,
+        -3
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2,
+        -3
+       ],
+       [
+        4,
+        -2
+       ]
+      ],
+      "octave": [
+       5,
+       -3
+      ],
+      "gral_objective": 10.084387,
+      "width": 6,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 240,
+      "max_residual_cents": 10.558
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": false,
+    "rect_has_best_hex_measure": false,
+    "rect_rank_on_hex": 9,
+    "hex_fits_16x8": true,
+    "hex_rank_on_rect": 9,
+    "hex_objective_over_best": 1.1121
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 54,
+     "distinct": 54,
+     "feasible": 46,
+     "seconds": 0.1,
+     "outside_exact_list": 28,
+     "best_rect": {
+      "template": [
+       [
+        -8,
+        5
+       ],
+       [
+        -5,
+        3
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -2,
+        3
+       ]
+      ],
+      "octave": [
+       -8,
+       5
+      ],
+      "gral_objective": 19.106263,
+      "width": 15,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 14,
+      "hex_sum": 412,
+      "max_residual_cents": 4.683
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 2.107,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        5,
+        -1
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 22.159663,
+      "width": 14,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 13,
+      "hex_sum": 441,
+      "max_residual_cents": 4.683
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 8
+    },
+    "key": {
+     "rule": "key",
+     "templates": 54,
+     "distinct": 54,
+     "feasible": 46,
+     "seconds": 0.1,
+     "outside_exact_list": 22,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.085263,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 290,
+      "max_residual_cents": 4.683
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.2225,
+     "best_hex": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.085263,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 290,
+      "max_residual_cents": 4.683
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 2
+    },
+    "float": {
+     "rule": "float",
+     "templates": 1352,
+     "distinct": 1352,
+     "feasible": 722,
+     "seconds": 0.8,
+     "outside_exact_list": 434,
+     "best_rect": {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 11.085263,
+      "width": 7,
+      "height": 6,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 290,
+      "max_residual_cents": 4.683
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.2225,
+     "best_hex": {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 13.111929,
+      "width": 7,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 290,
+      "max_residual_cents": 4.683
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 2
+    }
+   }
+  },
+  "diamond_1_3_5_7_9_11": {
+   "design": "Diamonds",
+   "title": "Hexadic diamond 1\u00b73\u00b75\u00b77\u00b79\u00b711",
+   "tones": 29,
+   "points": [
+    "1",
+    "12/11",
+    "11/10",
+    "10/9",
+    "9/8",
+    "8/7",
+    "7/6",
+    "6/5",
+    "11/9",
+    "5/4",
+    "14/11",
+    "9/7",
+    "4/3",
+    "11/8",
+    "7/5",
+    "10/7",
+    "16/11",
+    "3/2",
+    "14/9",
+    "11/7",
+    "8/5",
+    "18/11",
+    "5/3",
+    "12/7",
+    "7/4",
+    "16/9",
+    "9/5",
+    "20/11",
+    "11/6",
+    "2"
+   ],
+   "ratio": {
+    "1": "1",
+    "12/11": "12/11",
+    "11/10": "11/10",
+    "10/9": "10/9",
+    "9/8": "9/8",
+    "8/7": "8/7",
+    "7/6": "7/6",
+    "6/5": "6/5",
+    "11/9": "11/9",
+    "5/4": "5/4",
+    "14/11": "14/11",
+    "9/7": "9/7",
+    "4/3": "4/3",
+    "11/8": "11/8",
+    "7/5": "7/5",
+    "10/7": "10/7",
+    "16/11": "16/11",
+    "3/2": "3/2",
+    "14/9": "14/9",
+    "11/7": "11/7",
+    "8/5": "8/5",
+    "18/11": "18/11",
+    "5/3": "5/3",
+    "12/7": "12/7",
+    "7/4": "7/4",
+    "16/9": "16/9",
+    "9/5": "9/5",
+    "20/11": "20/11",
+    "11/6": "11/6",
+    "2": "2/1"
+   },
+   "low": "1",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4",
+    "11/8"
+   ],
+   "smallest_step_cents": 14.367,
+   "exact_seconds": 11.2,
+   "exact_sha256": "9408bcae12280df2900947a870cbef69be7e6dd34bb4e0abdaaac754f661d650",
+   "surfaces": {
+    "feasible": 2994,
+    "fit_16x8": 40,
+    "best_hex": {
+     "template": [
+      [
+       -2,
+       7
+      ],
+      [
+       -1,
+       4
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       -4,
+       7
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "octave": [
+      -2,
+      7
+     ],
+     "gral_objective": 23.402027,
+     "width": 13,
+     "height": 12,
+     "fits": false,
+     "hex_diameter": 12,
+     "hex_sum": 1923,
+     "max_residual_cents": 4.405,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "12/11": [
+       -4,
+       3
+      ],
+      "11/10": [
+       5,
+       -2
+      ],
+      "10/9": [
+       -2,
+       2
+      ],
+      "9/8": [
+       0,
+       1
+      ],
+      "8/7": [
+       2,
+       0
+      ],
+      "7/6": [
+       -3,
+       3
+      ],
+      "6/5": [
+       1,
+       1
+      ],
+      "11/9": [
+       3,
+       0
+      ],
+      "5/4": [
+       -2,
+       3
+      ],
+      "14/11": [
+       -7,
+       6
+      ],
+      "9/7": [
+       2,
+       1
+      ],
+      "4/3": [
+       -1,
+       3
+      ],
+      "11/8": [
+       3,
+       1
+      ],
+      "7/5": [
+       -2,
+       4
+      ],
+      "10/7": [
+       0,
+       3
+      ],
+      "16/11": [
+       -5,
+       6
+      ],
+      "3/2": [
+       -1,
+       4
+      ],
+      "14/9": [
+       -4,
+       6
+      ],
+      "11/7": [
+       5,
+       1
+      ],
+      "8/5": [
+       0,
+       4
+      ],
+      "18/11": [
+       -5,
+       7
+      ],
+      "5/3": [
+       -3,
+       6
+      ],
+      "12/7": [
+       1,
+       4
+      ],
+      "7/4": [
+       -4,
+       7
+      ],
+      "16/9": [
+       -2,
+       6
+      ],
+      "9/5": [
+       0,
+       5
+      ],
+      "20/11": [
+       -7,
+       9
+      ],
+      "11/6": [
+       2,
+       4
+      ],
+      "2": [
+       -2,
+       7
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 23.402027,
+      "width": 13,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1923,
+      "max_residual_cents": 4.405,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "12/11": [
+        -4,
+        3
+       ],
+       "11/10": [
+        5,
+        -2
+       ],
+       "10/9": [
+        -2,
+        2
+       ],
+       "9/8": [
+        0,
+        1
+       ],
+       "8/7": [
+        2,
+        0
+       ],
+       "7/6": [
+        -3,
+        3
+       ],
+       "6/5": [
+        1,
+        1
+       ],
+       "11/9": [
+        3,
+        0
+       ],
+       "5/4": [
+        -2,
+        3
+       ],
+       "14/11": [
+        -7,
+        6
+       ],
+       "9/7": [
+        2,
+        1
+       ],
+       "4/3": [
+        -1,
+        3
+       ],
+       "11/8": [
+        3,
+        1
+       ],
+       "7/5": [
+        -2,
+        4
+       ],
+       "10/7": [
+        0,
+        3
+       ],
+       "16/11": [
+        -5,
+        6
+       ],
+       "3/2": [
+        -1,
+        4
+       ],
+       "14/9": [
+        -4,
+        6
+       ],
+       "11/7": [
+        5,
+        1
+       ],
+       "8/5": [
+        0,
+        4
+       ],
+       "18/11": [
+        -5,
+        7
+       ],
+       "5/3": [
+        -3,
+        6
+       ],
+       "12/7": [
+        1,
+        4
+       ],
+       "7/4": [
+        -4,
+        7
+       ],
+       "16/9": [
+        -2,
+        6
+       ],
+       "9/5": [
+        0,
+        5
+       ],
+       "20/11": [
+        -7,
+        9
+       ],
+       "11/6": [
+        2,
+        4
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        -3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 19.322839,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1923,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        -3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 19.37348,
+      "width": 8,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1923,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        7,
+        -4
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 23.41228,
+      "width": 12,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1923,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        -7,
+        12
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -3,
+        4
+       ],
+       [
+        -7,
+        10
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      "octave": [
+       -7,
+       12
+      ],
+      "gral_objective": 23.424602,
+      "width": 12,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1984,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 18.337927,
+      "width": 8,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1984,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.297539,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1984,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        12,
+        -7
+       ],
+       [
+        7,
+        -4
+       ],
+       [
+        4,
+        -3
+       ],
+       [
+        10,
+        -7
+       ],
+       [
+        5,
+        -1
+       ]
+      ],
+      "octave": [
+       12,
+       -7
+      ],
+      "gral_objective": 23.414227,
+      "width": 13,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1984,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        -7,
+        12
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -3,
+        4
+       ],
+       [
+        -8,
+        10
+       ],
+       [
+        -6,
+        6
+       ]
+      ],
+      "octave": [
+       -7,
+       12
+      ],
+      "gral_objective": 23.424384,
+      "width": 12,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 2051,
+      "max_residual_cents": 11.669
+     },
+     {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        0,
+        6
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 18.353143,
+      "width": 8,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 2051,
+      "max_residual_cents": 11.669
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       7,
+       5
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "octave": [
+      7,
+      5
+     ],
+     "gral_objective": 18.297539,
+     "width": 12,
+     "height": 8,
+     "fits": true,
+     "hex_diameter": 12,
+     "hex_sum": 1984,
+     "max_residual_cents": 4.405,
+     "octaves_on_16x8": 1,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "12/11": [
+       3,
+       -1
+      ],
+      "11/10": [
+       -2,
+       3
+      ],
+      "10/9": [
+       2,
+       0
+      ],
+      "9/8": [
+       1,
+       1
+      ],
+      "8/7": [
+       0,
+       2
+      ],
+      "7/6": [
+       3,
+       0
+      ],
+      "6/5": [
+       1,
+       2
+      ],
+      "11/9": [
+       0,
+       3
+      ],
+      "5/4": [
+       3,
+       1
+      ],
+      "14/11": [
+       6,
+       -1
+      ],
+      "9/7": [
+       1,
+       3
+      ],
+      "4/3": [
+       3,
+       2
+      ],
+      "11/8": [
+       1,
+       4
+      ],
+      "7/5": [
+       4,
+       2
+      ],
+      "10/7": [
+       3,
+       3
+      ],
+      "16/11": [
+       6,
+       1
+      ],
+      "3/2": [
+       4,
+       3
+      ],
+      "14/9": [
+       6,
+       2
+      ],
+      "11/7": [
+       1,
+       6
+      ],
+      "8/5": [
+       4,
+       4
+      ],
+      "18/11": [
+       7,
+       2
+      ],
+      "5/3": [
+       6,
+       3
+      ],
+      "12/7": [
+       4,
+       5
+      ],
+      "7/4": [
+       7,
+       3
+      ],
+      "16/9": [
+       6,
+       4
+      ],
+      "9/5": [
+       5,
+       5
+      ],
+      "20/11": [
+       9,
+       2
+      ],
+      "11/6": [
+       4,
+       6
+      ],
+      "2": [
+       7,
+       5
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.297539,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1984,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        8,
+        3
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.309043,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2098,
+      "max_residual_cents": 9.836
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.312803,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2061,
+      "max_residual_cents": 8.203
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        8,
+        2
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.312875,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2051,
+      "max_residual_cents": 11.669
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.319853,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2095,
+      "max_residual_cents": 9.521
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.343155,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2212,
+      "max_residual_cents": 10.495
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        -3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 19.322839,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1923,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 19.327543,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 2053,
+      "max_residual_cents": 9.836
+     },
+     {
+      "template": [
+       [
+        12,
+        5
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        10,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ],
+      "octave": [
+       12,
+       5
+      ],
+      "gral_objective": 19.335039,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 17,
+      "hex_sum": 2530,
+      "max_residual_cents": 4.405
+     },
+     {
+      "template": [
+       [
+        12,
+        5
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        11,
+        3
+       ],
+       [
+        6,
+        2
+       ]
+      ],
+      "octave": [
+       12,
+       5
+      ],
+      "gral_objective": 19.336543,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 17,
+      "hex_sum": 2526,
+      "max_residual_cents": 9.836
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": false,
+    "rect_rank_on_hex": 5,
+    "hex_fits_16x8": false,
+    "hex_rank_on_rect": null,
+    "hex_objective_over_best": 1.279
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 22,
+     "seconds": 0.1,
+     "outside_exact_list": 22,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        -8,
+        5
+       ],
+       [
+        -5,
+        3
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -11,
+        4
+       ]
+      ],
+      "octave": [
+       -8,
+       5
+      ],
+      "gral_objective": 33.471039,
+      "width": 27,
+      "height": 8,
+      "fits": false,
+      "hex_diameter": 26,
+      "hex_sum": 3126,
+      "max_residual_cents": 4.405
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 14
+    },
+    "key": {
+     "rule": "key",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 20,
+     "seconds": 0.1,
+     "outside_exact_list": 12,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 20.387581,
+      "width": 10,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 2232,
+      "max_residual_cents": 12.217
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 0
+    },
+    "float": {
+     "rule": "float",
+     "templates": 11766,
+     "distinct": 11766,
+     "feasible": 2704,
+     "seconds": 21.1,
+     "outside_exact_list": 2272,
+     "best_rect": {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.297539,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 1984,
+      "max_residual_cents": 4.405
+     },
+     "rect_matches_exact": true,
+     "rect_objective_over_exact": 1.0,
+     "best_hex": {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 23.402027,
+      "width": 13,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 1923,
+      "max_residual_cents": 4.405
+     },
+     "hex_matches_exact": true,
+     "hex_diameter_over_exact": 0
+    }
+   }
+  },
+  "partch_43": {
+   "design": "Partch",
+   "title": "Partch's 43 tones",
+   "tones": 43,
+   "points": [
+    "1",
+    "81/80",
+    "33/32",
+    "21/20",
+    "16/15",
+    "12/11",
+    "11/10",
+    "10/9",
+    "9/8",
+    "8/7",
+    "7/6",
+    "32/27",
+    "6/5",
+    "11/9",
+    "5/4",
+    "14/11",
+    "9/7",
+    "21/16",
+    "4/3",
+    "27/20",
+    "11/8",
+    "7/5",
+    "10/7",
+    "16/11",
+    "40/27",
+    "3/2",
+    "32/21",
+    "14/9",
+    "11/7",
+    "8/5",
+    "18/11",
+    "5/3",
+    "27/16",
+    "12/7",
+    "7/4",
+    "16/9",
+    "9/5",
+    "20/11",
+    "11/6",
+    "15/8",
+    "40/21",
+    "64/33",
+    "160/81",
+    "2"
+   ],
+   "ratio": {
+    "1": "1",
+    "81/80": "81/80",
+    "33/32": "33/32",
+    "21/20": "21/20",
+    "16/15": "16/15",
+    "12/11": "12/11",
+    "11/10": "11/10",
+    "10/9": "10/9",
+    "9/8": "9/8",
+    "8/7": "8/7",
+    "7/6": "7/6",
+    "32/27": "32/27",
+    "6/5": "6/5",
+    "11/9": "11/9",
+    "5/4": "5/4",
+    "14/11": "14/11",
+    "9/7": "9/7",
+    "21/16": "21/16",
+    "4/3": "4/3",
+    "27/20": "27/20",
+    "11/8": "11/8",
+    "7/5": "7/5",
+    "10/7": "10/7",
+    "16/11": "16/11",
+    "40/27": "40/27",
+    "3/2": "3/2",
+    "32/21": "32/21",
+    "14/9": "14/9",
+    "11/7": "11/7",
+    "8/5": "8/5",
+    "18/11": "18/11",
+    "5/3": "5/3",
+    "27/16": "27/16",
+    "12/7": "12/7",
+    "7/4": "7/4",
+    "16/9": "16/9",
+    "9/5": "9/5",
+    "20/11": "20/11",
+    "11/6": "11/6",
+    "15/8": "15/8",
+    "40/21": "40/21",
+    "64/33": "64/33",
+    "160/81": "160/81",
+    "2": "2/1"
+   },
+   "low": "1",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4",
+    "7/4",
+    "11/8"
+   ],
+   "smallest_step_cents": 14.367,
+   "exact_seconds": 8.0,
+   "exact_sha256": "d10311de266df6afa796542965735f770c23b9559c94ba16d0c33abfc19e3d90",
+   "surfaces": {
+    "feasible": 1194,
+    "fit_16x8": 9,
+    "best_hex": {
+     "template": [
+      [
+       -2,
+       7
+      ],
+      [
+       -1,
+       4
+      ],
+      [
+       -2,
+       3
+      ],
+      [
+       -4,
+       7
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "octave": [
+      -2,
+      7
+     ],
+     "gral_objective": 23.747318,
+     "width": 13,
+     "height": 12,
+     "fits": false,
+     "hex_diameter": 12,
+     "hex_sum": 4128,
+     "max_residual_cents": 4.808,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "81/80": [
+       2,
+       -1
+      ],
+      "33/32": [
+       4,
+       -2
+      ],
+      "21/20": [
+       -1,
+       1
+      ],
+      "16/15": [
+       1,
+       0
+      ],
+      "12/11": [
+       -4,
+       3
+      ],
+      "11/10": [
+       5,
+       -2
+      ],
+      "10/9": [
+       -2,
+       2
+      ],
+      "9/8": [
+       0,
+       1
+      ],
+      "8/7": [
+       2,
+       0
+      ],
+      "7/6": [
+       -3,
+       3
+      ],
+      "32/27": [
+       -1,
+       2
+      ],
+      "6/5": [
+       1,
+       1
+      ],
+      "11/9": [
+       3,
+       0
+      ],
+      "5/4": [
+       -2,
+       3
+      ],
+      "14/11": [
+       -7,
+       6
+      ],
+      "9/7": [
+       2,
+       1
+      ],
+      "21/16": [
+       -3,
+       4
+      ],
+      "4/3": [
+       -1,
+       3
+      ],
+      "27/20": [
+       1,
+       2
+      ],
+      "11/8": [
+       3,
+       1
+      ],
+      "7/5": [
+       -2,
+       4
+      ],
+      "10/7": [
+       0,
+       3
+      ],
+      "16/11": [
+       -5,
+       6
+      ],
+      "40/27": [
+       -3,
+       5
+      ],
+      "3/2": [
+       -1,
+       4
+      ],
+      "32/21": [
+       1,
+       3
+      ],
+      "14/9": [
+       -4,
+       6
+      ],
+      "11/7": [
+       5,
+       1
+      ],
+      "8/5": [
+       0,
+       4
+      ],
+      "18/11": [
+       -5,
+       7
+      ],
+      "5/3": [
+       -3,
+       6
+      ],
+      "27/16": [
+       -1,
+       5
+      ],
+      "12/7": [
+       1,
+       4
+      ],
+      "7/4": [
+       -4,
+       7
+      ],
+      "16/9": [
+       -2,
+       6
+      ],
+      "9/5": [
+       0,
+       5
+      ],
+      "20/11": [
+       -7,
+       9
+      ],
+      "11/6": [
+       2,
+       4
+      ],
+      "15/8": [
+       -3,
+       7
+      ],
+      "40/21": [
+       -1,
+       6
+      ],
+      "64/33": [
+       -6,
+       9
+      ],
+      "160/81": [
+       -4,
+       8
+      ],
+      "2": [
+       -2,
+       7
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 23.747318,
+      "width": 13,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4128,
+      "max_residual_cents": 4.808,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "81/80": [
+        2,
+        -1
+       ],
+       "33/32": [
+        4,
+        -2
+       ],
+       "21/20": [
+        -1,
+        1
+       ],
+       "16/15": [
+        1,
+        0
+       ],
+       "12/11": [
+        -4,
+        3
+       ],
+       "11/10": [
+        5,
+        -2
+       ],
+       "10/9": [
+        -2,
+        2
+       ],
+       "9/8": [
+        0,
+        1
+       ],
+       "8/7": [
+        2,
+        0
+       ],
+       "7/6": [
+        -3,
+        3
+       ],
+       "32/27": [
+        -1,
+        2
+       ],
+       "6/5": [
+        1,
+        1
+       ],
+       "11/9": [
+        3,
+        0
+       ],
+       "5/4": [
+        -2,
+        3
+       ],
+       "14/11": [
+        -7,
+        6
+       ],
+       "9/7": [
+        2,
+        1
+       ],
+       "21/16": [
+        -3,
+        4
+       ],
+       "4/3": [
+        -1,
+        3
+       ],
+       "27/20": [
+        1,
+        2
+       ],
+       "11/8": [
+        3,
+        1
+       ],
+       "7/5": [
+        -2,
+        4
+       ],
+       "10/7": [
+        0,
+        3
+       ],
+       "16/11": [
+        -5,
+        6
+       ],
+       "40/27": [
+        -3,
+        5
+       ],
+       "3/2": [
+        -1,
+        4
+       ],
+       "32/21": [
+        1,
+        3
+       ],
+       "14/9": [
+        -4,
+        6
+       ],
+       "11/7": [
+        5,
+        1
+       ],
+       "8/5": [
+        0,
+        4
+       ],
+       "18/11": [
+        -5,
+        7
+       ],
+       "5/3": [
+        -3,
+        6
+       ],
+       "27/16": [
+        -1,
+        5
+       ],
+       "12/7": [
+        1,
+        4
+       ],
+       "7/4": [
+        -4,
+        7
+       ],
+       "16/9": [
+        -2,
+        6
+       ],
+       "9/5": [
+        0,
+        5
+       ],
+       "20/11": [
+        -7,
+        9
+       ],
+       "11/6": [
+        2,
+        4
+       ],
+       "15/8": [
+        -3,
+        7
+       ],
+       "40/21": [
+        -1,
+        6
+       ],
+       "64/33": [
+        -6,
+        9
+       ],
+       "160/81": [
+        -4,
+        8
+       ],
+       "2": [
+        -2,
+        7
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        -3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 19.585714,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 4128,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        -3
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 19.637024,
+      "width": 8,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4128,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        7,
+        -4
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 23.757424,
+      "width": 12,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4128,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -6,
+        8
+       ],
+       [
+        -6,
+        6
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 23.75562,
+      "width": 13,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4457,
+      "max_residual_cents": 11.949
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 21.701886,
+      "width": 13,
+      "height": 10,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4457,
+      "max_residual_cents": 11.949
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        0,
+        6
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 21.733008,
+      "width": 10,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4457,
+      "max_residual_cents": 11.949
+     },
+     {
+      "template": [
+       [
+        7,
+        -2
+       ],
+       [
+        4,
+        -1
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        8,
+        -6
+       ],
+       [
+        6,
+        -6
+       ]
+      ],
+      "octave": [
+       7,
+       -2
+      ],
+      "gral_objective": 23.766408,
+      "width": 12,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4457,
+      "max_residual_cents": 11.949
+     },
+     {
+      "template": [
+       [
+        -7,
+        12
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        -3,
+        4
+       ],
+       [
+        -7,
+        10
+       ],
+       [
+        -1,
+        5
+       ]
+      ],
+      "octave": [
+       -7,
+       12
+      ],
+      "gral_objective": 23.844284,
+      "width": 12,
+      "height": 13,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4558,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 18.616318,
+      "width": 8,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4558,
+      "max_residual_cents": 4.808
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       7,
+       5
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "octave": [
+      7,
+      5
+     ],
+     "gral_objective": 18.575114,
+     "width": 12,
+     "height": 8,
+     "fits": true,
+     "hex_diameter": 12,
+     "hex_sum": 4558,
+     "max_residual_cents": 4.808,
+     "octaves_on_16x8": 1,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "81/80": [
+       -1,
+       1
+      ],
+      "33/32": [
+       -2,
+       2
+      ],
+      "21/20": [
+       1,
+       0
+      ],
+      "16/15": [
+       0,
+       1
+      ],
+      "12/11": [
+       3,
+       -1
+      ],
+      "11/10": [
+       -2,
+       3
+      ],
+      "10/9": [
+       2,
+       0
+      ],
+      "9/8": [
+       1,
+       1
+      ],
+      "8/7": [
+       0,
+       2
+      ],
+      "7/6": [
+       3,
+       0
+      ],
+      "32/27": [
+       2,
+       1
+      ],
+      "6/5": [
+       1,
+       2
+      ],
+      "11/9": [
+       0,
+       3
+      ],
+      "5/4": [
+       3,
+       1
+      ],
+      "14/11": [
+       6,
+       -1
+      ],
+      "9/7": [
+       1,
+       3
+      ],
+      "21/16": [
+       4,
+       1
+      ],
+      "4/3": [
+       3,
+       2
+      ],
+      "27/20": [
+       2,
+       3
+      ],
+      "11/8": [
+       1,
+       4
+      ],
+      "7/5": [
+       4,
+       2
+      ],
+      "10/7": [
+       3,
+       3
+      ],
+      "16/11": [
+       6,
+       1
+      ],
+      "40/27": [
+       5,
+       2
+      ],
+      "3/2": [
+       4,
+       3
+      ],
+      "32/21": [
+       3,
+       4
+      ],
+      "14/9": [
+       6,
+       2
+      ],
+      "11/7": [
+       1,
+       6
+      ],
+      "8/5": [
+       4,
+       4
+      ],
+      "18/11": [
+       7,
+       2
+      ],
+      "5/3": [
+       6,
+       3
+      ],
+      "27/16": [
+       5,
+       4
+      ],
+      "12/7": [
+       4,
+       5
+      ],
+      "7/4": [
+       7,
+       3
+      ],
+      "16/9": [
+       6,
+       4
+      ],
+      "9/5": [
+       5,
+       5
+      ],
+      "20/11": [
+       9,
+       2
+      ],
+      "11/6": [
+       4,
+       6
+      ],
+      "15/8": [
+       7,
+       4
+      ],
+      "40/21": [
+       6,
+       5
+      ],
+      "64/33": [
+       9,
+       3
+      ],
+      "160/81": [
+       8,
+       4
+      ],
+      "2": [
+       7,
+       5
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.575114,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 4558,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        -3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 19.585714,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 4128,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        12,
+        5
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        10,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ],
+      "octave": [
+       12,
+       5
+      ],
+      "gral_objective": 19.671714,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 17,
+      "hex_sum": 5790,
+      "max_residual_cents": 4.808
+     },
+     {
+      "template": [
+       [
+        12,
+        5
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        9,
+        6
+       ],
+       [
+        5,
+        4
+       ]
+      ],
+      "octave": [
+       12,
+       5
+      ],
+      "gral_objective": 19.681514,
+      "width": 13,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 17,
+      "hex_sum": 5762,
+      "max_residual_cents": 8.691
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 20.626114,
+      "width": 14,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 13,
+      "hex_sum": 4862,
+      "max_residual_cents": 8.691
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 20.679312,
+      "width": 14,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 14,
+      "hex_sum": 5216,
+      "max_residual_cents": 9.004
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        -3,
+        6
+       ],
+       [
+        -3,
+        4
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 21.669914,
+      "width": 15,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 14,
+      "hex_sum": 4804,
+      "max_residual_cents": 8.691
+     },
+     {
+      "template": [
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        -1,
+        3
+       ]
+      ],
+      "octave": [
+       2,
+       5
+      ],
+      "gral_objective": 21.746512,
+      "width": 15,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 14,
+      "hex_sum": 5352,
+      "max_residual_cents": 9.004
+     },
+     {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 22.654552,
+      "width": 16,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 15,
+      "hex_sum": 5166,
+      "max_residual_cents": 8.913
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": true,
+    "rect_has_best_hex_measure": false,
+    "rect_rank_on_hex": 9,
+    "hex_fits_16x8": false,
+    "hex_rank_on_rect": null,
+    "hex_objective_over_best": 1.2784
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 22,
+     "seconds": 0.2,
+     "outside_exact_list": 22,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        -8,
+        5
+       ],
+       [
+        -5,
+        3
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -11,
+        4
+       ]
+      ],
+      "octave": [
+       -8,
+       5
+      ],
+      "gral_objective": 33.844914,
+      "width": 27,
+      "height": 8,
+      "fits": false,
+      "hex_diameter": 26,
+      "hex_sum": 6013,
+      "max_residual_cents": 4.808
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 14
+    },
+    "key": {
+     "rule": "key",
+     "templates": 34,
+     "distinct": 34,
+     "feasible": 20,
+     "seconds": 0.2,
+     "outside_exact_list": 12,
+     "best_rect": null,
+     "rect_matches_exact": false,
+     "best_hex": {
+      "template": [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      "octave": [
+       5,
+       7
+      ],
+      "gral_objective": 24.781194,
+      "width": 10,
+      "height": 16,
+      "fits": false,
+      "hex_diameter": 15,
+      "hex_sum": 5227,
+      "max_residual_cents": 12.121
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 3
+    },
+    "float": {
+     "rule": "float",
+     "templates": 11766,
+     "distinct": 11766,
+     "feasible": 2654,
+     "seconds": 43.7,
+     "outside_exact_list": 2350,
+     "best_rect": {
+      "template": [
+       [
+        7,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        1,
+        4
+       ]
+      ],
+      "octave": [
+       7,
+       5
+      ],
+      "gral_objective": 18.575114,
+      "width": 12,
+      "height": 8,
+      "fits": true,
+      "hex_diameter": 12,
+      "hex_sum": 4558,
+      "max_residual_cents": 4.808
+     },
+     "rect_matches_exact": true,
+     "rect_objective_over_exact": 1.0,
+     "best_hex": {
+      "template": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        -2,
+        3
+       ],
+       [
+        -4,
+        7
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      "octave": [
+       -2,
+       7
+      ],
+      "gral_objective": 23.747318,
+      "width": 13,
+      "height": 12,
+      "fits": false,
+      "hex_diameter": 12,
+      "hex_sum": 4128,
+      "max_residual_cents": 4.808
+     },
+     "hex_matches_exact": true,
+     "hex_diameter_over_exact": 0
+    }
+   }
+  },
+  "tritriadic_4_5_6": {
+   "design": "Tritriadic",
+   "title": "Tritriadic, mediant 5/4, dominant 3/2",
+   "tones": 7,
+   "points": [
+    "1",
+    "9/8",
+    "5/4",
+    "4/3",
+    "3/2",
+    "5/3",
+    "15/8",
+    "2"
+   ],
+   "ratio": {
+    "1": "1",
+    "9/8": "9/8",
+    "5/4": "5/4",
+    "4/3": "4/3",
+    "3/2": "3/2",
+    "5/3": "5/3",
+    "15/8": "15/8",
+    "2": "2/1"
+   },
+   "low": "1",
+   "harmonics": [
+    "2",
+    "3/2",
+    "5/4"
+   ],
+   "smallest_step_cents": 111.731,
+   "exact_seconds": 0.6,
+   "exact_sha256": "d7b338867e4d42f4d0bebb7cf934b22aae7da8d5b0cf62d752e0999411e5fd75",
+   "surfaces": {
+    "feasible": 1626,
+    "fit_16x8": 325,
+    "best_hex": {
+     "template": [
+      [
+       -1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "octave": [
+      -1,
+      2
+     ],
+     "gral_objective": 5.026222,
+     "width": 4,
+     "height": 3,
+     "fits": true,
+     "hex_diameter": 3,
+     "hex_sum": 48,
+     "max_residual_cents": 8.961,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "9/8": [
+       1,
+       0
+      ],
+      "5/4": [
+       2,
+       0
+      ],
+      "4/3": [
+       -1,
+       1
+      ],
+      "3/2": [
+       0,
+       1
+      ],
+      "5/3": [
+       1,
+       1
+      ],
+      "15/8": [
+       2,
+       1
+      ],
+      "2": [
+       -1,
+       2
+      ]
+     }
+    },
+    "top_hex": [
+     {
+      "template": [
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       -1,
+       2
+      ],
+      "gral_objective": 5.026222,
+      "width": 4,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "9/8": [
+        1,
+        0
+       ],
+       "5/4": [
+        2,
+        0
+       ],
+       "4/3": [
+        -1,
+        1
+       ],
+       "3/2": [
+        0,
+        1
+       ],
+       "5/3": [
+        1,
+        1
+       ],
+       "15/8": [
+        2,
+        1
+       ],
+       "2": [
+        -1,
+        2
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -2,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       1
+      ],
+      "gral_objective": 6.037434,
+      "width": 4,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        -2
+       ]
+      ],
+      "octave": [
+       1,
+       1
+      ],
+      "gral_objective": 6.03744,
+      "width": 4,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        2,
+        -1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       -1
+      ],
+      "gral_objective": 5.03624,
+      "width": 3,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        -2,
+        2
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 7.047844,
+      "width": 4,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 5.025622,
+      "width": 4,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       1
+      ],
+      "gral_objective": 5.035634,
+      "width": 3,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        3,
+        -1
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        2,
+        -2
+       ]
+      ],
+      "octave": [
+       3,
+       -1
+      ],
+      "gral_objective": 7.037834,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 8.049841,
+      "width": 5,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 69,
+      "max_residual_cents": 0.416
+     },
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -3,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 7.03974,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 69,
+      "max_residual_cents": 0.416
+     }
+    ],
+    "best_rect": {
+     "template": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "octave": [
+      1,
+      2
+     ],
+     "gral_objective": 5.025622,
+     "width": 4,
+     "height": 3,
+     "fits": true,
+     "hex_diameter": 4,
+     "hex_sum": 50,
+     "max_residual_cents": 8.961,
+     "octaves_on_16x8": 4,
+     "positions": {
+      "1": [
+       0,
+       0
+      ],
+      "9/8": [
+       1,
+       0
+      ],
+      "5/4": [
+       2,
+       0
+      ],
+      "4/3": [
+       0,
+       1
+      ],
+      "3/2": [
+       1,
+       1
+      ],
+      "5/3": [
+       2,
+       1
+      ],
+      "15/8": [
+       3,
+       1
+      ],
+      "2": [
+       1,
+       2
+      ]
+     }
+    },
+    "top_rect": [
+     {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 5.025622,
+      "width": 4,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       -1,
+       2
+      ],
+      "gral_objective": 5.026222,
+      "width": 4,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961,
+      "positions": {
+       "1": [
+        0,
+        0
+       ],
+       "9/8": [
+        1,
+        0
+       ],
+       "5/4": [
+        2,
+        0
+       ],
+       "4/3": [
+        -1,
+        1
+       ],
+       "3/2": [
+        0,
+        1
+       ],
+       "5/3": [
+        1,
+        1
+       ],
+       "15/8": [
+        2,
+        1
+       ],
+       "2": [
+        -1,
+        2
+       ]
+      }
+     },
+     {
+      "template": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       1
+      ],
+      "gral_objective": 5.035634,
+      "width": 3,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        2,
+        -1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       -1
+      ],
+      "gral_objective": 5.03624,
+      "width": 3,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 6.026622,
+      "width": 5,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 64,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -2,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       1
+      ],
+      "gral_objective": 6.037434,
+      "width": 4,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        -2
+       ]
+      ],
+      "octave": [
+       1,
+       1
+      ],
+      "gral_objective": 6.03744,
+      "width": 4,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        2,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "octave": [
+       2,
+       3
+      ],
+      "gral_objective": 6.046644,
+      "width": 3,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 64,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        -3,
+        2
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       -3,
+       2
+      ],
+      "gral_objective": 7.027822,
+      "width": 6,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 59,
+      "max_residual_cents": 8.961
+     },
+     {
+      "template": [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       5,
+       2
+      ],
+      "gral_objective": 7.028422,
+      "width": 6,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 7,
+      "hex_sum": 84,
+      "max_residual_cents": 8.961
+     }
+    ],
+    "same_keyboard": false,
+    "rect_has_best_hex_diameter": false,
+    "rect_has_best_hex_measure": false,
+    "rect_rank_on_hex": 5,
+    "hex_fits_16x8": true,
+    "hex_rank_on_rect": 2,
+    "hex_objective_over_best": 1.0001
+   },
+   "fast": {
+    "pitch": {
+     "rule": "pitch",
+     "templates": 90,
+     "distinct": 90,
+     "feasible": 58,
+     "seconds": 0.1,
+     "outside_exact_list": 8,
+     "best_rect": {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -3,
+        2
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 7.03974,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 69,
+      "max_residual_cents": 0.416
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.4008,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 8.049841,
+      "width": 5,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 69,
+      "max_residual_cents": 0.416
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 1
+    },
+    "key": {
+     "rule": "key",
+     "templates": 90,
+     "distinct": 90,
+     "feasible": 58,
+     "seconds": 0.1,
+     "outside_exact_list": 4,
+     "best_rect": {
+      "template": [
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        -1,
+        2
+       ]
+      ],
+      "octave": [
+       3,
+       2
+      ],
+      "gral_objective": 7.03814,
+      "width": 5,
+      "height": 4,
+      "fits": true,
+      "hex_diameter": 5,
+      "hex_sum": 69,
+      "max_residual_cents": 0.416
+     },
+     "rect_matches_exact": false,
+     "rect_objective_over_exact": 1.4005,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        3
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        3,
+        -1
+       ]
+      ],
+      "octave": [
+       -1,
+       3
+      ],
+      "gral_objective": 8.049841,
+      "width": 5,
+      "height": 5,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 69,
+      "max_residual_cents": 0.416
+     },
+     "hex_matches_exact": false,
+     "hex_diameter_over_exact": 1
+    },
+    "float": {
+     "rule": "float",
+     "templates": 268,
+     "distinct": 268,
+     "feasible": 268,
+     "seconds": 0.1,
+     "outside_exact_list": 40,
+     "best_rect": {
+      "template": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       1,
+       2
+      ],
+      "gral_objective": 5.025622,
+      "width": 4,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 4,
+      "hex_sum": 50,
+      "max_residual_cents": 8.961
+     },
+     "rect_matches_exact": true,
+     "rect_objective_over_exact": 1.0,
+     "best_hex": {
+      "template": [
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "octave": [
+       -1,
+       2
+      ],
+      "gral_objective": 5.026222,
+      "width": 4,
+      "height": 3,
+      "fits": true,
+      "hex_diameter": 3,
+      "hex_sum": 48,
+      "max_residual_cents": 8.961
+     },
+     "hex_matches_exact": true,
+     "hex_diameter_over_exact": 0
+    }
+   }
+  }
+ }
+}

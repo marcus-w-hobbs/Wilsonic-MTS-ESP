@@ -25,6 +25,11 @@ Microtone::Microtone(unsigned long num, unsigned long den)
 
 }
 
+Microtone::Microtone(unsigned long num, unsigned long den, string shortDescriptionText, Space space)
+: Microtone(num, den, shortDescriptionText, space, TuningConstants::defaultPeriod) {
+
+}
+
 Microtone::Microtone(unsigned long num,
                       unsigned long den,
                       string shortDescriptionText,
@@ -529,12 +534,12 @@ void Microtone::octaveReduce(float period) {
             jassert(_microtoneRational.floatValue() >= 1.f);
             jassert(_microtoneRational.floatValue() < _period);
         } else if(_space == Space::LogPeriod) {
-            while(microtoneValue < 1.f)
-                microtoneValue += 1.f;
-            while(microtoneValue >= 1.f)
-                microtoneValue -= 1.f;
-            jassert(microtoneValue >= 0.f);
-            jassert(microtoneValue < 1.f);
+            while(_microtoneRational.floatValue() < 1.f)
+                _microtoneRational = _microtoneRational + one;
+            while(_microtoneRational.floatValue() >= 1.f)
+                _microtoneRational = _microtoneRational - one;
+            jassert(_microtoneRational.floatValue() >= 0.f);
+            jassert(_microtoneRational.floatValue() < 1.f);
         } else {
             jassertfalse; // error
         }
@@ -634,7 +639,7 @@ Microtone_p Microtone::multiply(Microtone_p multipland) {
     }
 
     // fall back to float value
-    auto result = _microtoneNumber * multipland->getFrequencyValue();
+    auto result = getFrequencyValue() * multipland->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
@@ -659,7 +664,7 @@ Microtone_p Microtone::divide(Microtone_p divisor) {
     }
 
     // fall back to float value
-    auto result = _microtoneNumber / divisor->getFrequencyValue();
+    auto result = getFrequencyValue() / divisor->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
@@ -684,7 +689,7 @@ Microtone_p Microtone::add(Microtone_p rightHand) {
     }
 
     // else fall back to float value
-    auto result = _microtoneNumber + rightHand->getFrequencyValue();
+    auto result = getFrequencyValue() + rightHand->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
@@ -709,7 +714,7 @@ Microtone_p Microtone::subtract(Microtone_p term) {
     }
 
     // else fall back to float value
-    auto result = _microtoneNumber - term->getFrequencyValue();
+    auto result = getFrequencyValue() - term->getFrequencyValue();
     auto retVal = Microtone(result);
 
     return retVal.clone();
