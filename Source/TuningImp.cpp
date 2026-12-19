@@ -401,20 +401,20 @@ ScalaFile TuningImp::tuningAsScala() {
     // special handling for 1/1
     if (f0 != 1.0f) {
         kbm.reference_frequency *= f0;
-        scl.get_degree(0).set_desc ("! normalized by: " + to_string(f0));
+        scl.set_degree_desc (0, "! normalized by: " + to_string(f0));
     }
 
     // add degrees
     for (unsigned long i = 1; i < pac; i++) { // skip 1/1
         auto mt = deep_copy.microtoneAtIndex(i);
         auto const f_d = mt->getFrequencyValue();
-        auto d = ScalaFileDegree(f_d/f0);
+        auto d = ScalaFileDegree(1200.0 * log2(static_cast<double>(f_d) / static_cast<double>(f0)));
         d.set_desc ("! " + to_string(f_d) + "/" + to_string(f0));
         scl.add_degree(d);
     }
 
     // add octave/repeating interval
-    auto r = ScalaFileDegree(_octave);
+    auto r = ScalaFileDegree(1200.0 * log2(static_cast<double>(_octave)));
     r.set_desc ("! repeating interval: " + to_string(_octave));
     scl.add_degree(r);
 

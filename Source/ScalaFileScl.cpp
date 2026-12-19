@@ -251,18 +251,19 @@ ScalaFileScl::~ScalaFileScl()
  }
  */
 
-ScalaFileScl::ScalaFileScl(const ScalaFileScl &s2)
-{
-    for(size_t i = 0; i < s2.degrees.size(); i++)
-    {
-        degrees.push_back(s2.degrees[i]);
-    }
-}
-
 ScalaFileDegree ScalaFileScl::get_degree(size_t i)
 {
     jassert(i < degrees.size());
     return degrees[i];
+}
+
+void ScalaFileScl::set_degree_desc(size_t i, string d)
+{
+    jassert(i < degrees.size());
+    if (i < degrees.size())
+    {
+        degrees[i].set_desc(d);
+    }
 }
 
 
