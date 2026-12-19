@@ -386,6 +386,8 @@ deliberately rather than incidentally.
 
 **No code changed.** Plugin untouched.
 
+[Fixed 2026-12-18 in PR #150 (issue #117); see the 2026-12-18 entry.]
+
 ## 2026-07-21 — LOOP-001: batch CPS search (entry before run)
 
 **Context:** Marcus redirected to what the harness is for — offline/batch
@@ -854,3 +856,69 @@ search. It also pointed out that rail R4 cannot fail, because complementing
 each 3-subset of seeds inverts any CPS(6,3), so R4 is no evidence about the
 code. One line of the review, that 2:3:4 occurs once in 5-15-27-35-45-75, is
 wrong: a direct count gives 14, as the receipt says.
+
+## 2026-12-18 — Mirror follows the plugin again: wrapped triads (PR #150) and the cents tolerance (PR #61)
+
+**Context:** the December bug hunt filed issue #117, which is the July
+wrap-drop (DECISION 4) found again. PR #150 (plugin lane,
+plugin/wrapped-triads, head b58ce5e, open when I wrote this) fixes it in the
+NPO-map filter only: a degree d is looked up as d % npo and gets d / npo
+periods of table slots added, so with no NPO override every triad the loop
+finds is reported with its unwrapped indices. The mirror was also stale on
+the tolerance. PR #61 (merged 2026-10-17) changed the analyzer to
+`fabsf(1200.f * log2f(mean / degree)) < 0.865f`, and the mirror still did
+`|mean - degree| < 0.0005`. On main that already showed up as one
+CROSSVAL-003 mismatch, g = 0.5849625 at level 7, where the C++ read
+(2, 2, 36) and the mirror (1, 2, 36). With PR #150's analyzer the stale
+mirror had 49 CROSSVAL-003 mismatches and 34 in CROSSVAL-002.
+
+**What I changed (research lane only):**
+- `cpp_mirror.py`: the default is now the current plugin. The tolerance is
+  `within_tolerance_cents`, which divides in float32, takes log2f, multiplies
+  by 1200 in float32 and compares with `f32(0.865)`, the way the C++ does.
+  log2f is the platform libm's own, called through ctypes, so the mirror
+  uses the same function research_cli does on the same machine; if ctypes
+  cannot load it, it falls back to log2 rounded to binary32. macOS's log2f
+  is not correctly rounded everywhere (3 of 8001 ratios near 1 are 1 ulp
+  off), which is why I call it directly. `npo_map_filter` now defaults to
+  False. `npo_map_filter=True` reproduces the wrap-drop and
+  `linear_tolerance=LEGACY_LINEAR_TOLERANCE` reproduces the pre-#61 test;
+  both together give the July to October analyzer.
+- `tests/test_cpp_mirror.py`: written first and seen failing. The plugin
+  counts are the new ones (1-3-5-7 and 1-3-5-9 at (2, 2), segment 8..15 at
+  (8, 1, 0), just major at (3, 2, 0), just chain at (3, 1, 2), 12-ET at
+  (0, 0, 12), 1-3-5-15 G = 2, 3-5-9-15 at (0, 2, 2)), each one read from
+  the real analyzer in tests/test_tuning or research_cli on PR #150. The old
+  counts are pinned in a historical class, and new tests cover the cents
+  tolerance's register independence and the log2f choice. 25 → 33 tests.
+- `crossval001.py`: the plugin column is the current analyzer; "wrapdrop"
+  (between #61 and #150) and "legacy" (the July analyzer) sit beside it. The
+  legacy column equals the July plugin column on every row. A cents
+  register table joins the old linear one.
+- `crossval002.py`, `crossval003.py`: docstrings and a summary with
+  `cli_source` (the commit and any Source/ or tests/ files that differ from
+  it). `EXPECTED_G` is now 12-ET 12, 6-ET 2, Pythagorean level 5 7, read
+  from the real C++ built from PR #150.
+- `cpp_bridge.py`: docstring, and `cli_source()`.
+
+**Result:** CROSSVAL-001 link 1 27/27 bit-exact. CROSSVAL-002 0 mismatches
+on 85 scales. CROSSVAL-003 0 P/S/G count mismatches on 91 scales, hexany
+scales bit-exact, MOS at 0 ulp. 49 of the 91 changed (33 hexanies, 11 MOS,
+5 ET-as-MOS) and none went down. Hexany totals went from (29, 34, 2) to
+(41, 60, 4); the MOS sweep from (2, 3, 151) on main to (2, 4, 187); the six
+ET scales from G = 142 to 172 (5-ET 4 → 8, 7-ET 3 → 5, 12-ET 10 → 12, 19-ET
+32 → 40, 31-ET 91 → 105). Plugin counts equal the exact window counts on
+3 of 70 hexanies, as before. The duplicated-product rule for hexany G
+still holds, and now both 1-3-5-15 and 3-5-9-15 report G = 2.
+
+**Provisional.** The three results files were made with Source/ and tests/
+checked out from origin/plugin/wrapped-triads (b58ce5e) over main
+(3d87889) without committing them, so their `cli_source` reads 3d87889 with
+Source/ScalaTuningImp.cpp, Source/TuningImp.cpp and tests/test_tuning.cpp
+modified. They should be regenerated on main once #150 merges, so the
+receipts carry the merged commit. Until then this branch's crossval scripts
+fail against main's analyzer, which still drops wrapped triads.
+
+**Not changed:** scorer.py and its pin, the melodic scorer, every other
+result file. No gate: this records the plugin's behaviour and emits no
+scales. Suite 132 → 140/140 here.
