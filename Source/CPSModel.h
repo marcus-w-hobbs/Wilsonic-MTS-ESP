@@ -128,6 +128,11 @@ public:
     float uiGetE();
     float uiGetF();
 
+    // Harmonic-template keyboard display (prototype, issue #108). A plain UI
+    // flag: not an APVTS parameter, not saved, not automatable.
+    void uiSetKeyboardDisplay(bool shouldDisplay);
+    bool uiGetKeyboardDisplay();
+
 protected:
     void detachParameterListeners() override;
 
@@ -142,6 +147,7 @@ private:
     Microtone_p _E = nullptr;
     Microtone_p _F = nullptr;
     unsigned long _numberOfSeeds {6};
+    bool _keyboardDisplay {false};
 
     // current scale/tuning
     Scale _currentScale = Scale::CPS_4_2; // default hexany

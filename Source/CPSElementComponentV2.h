@@ -65,6 +65,8 @@ public:
     // Component double-click override, calls completion handlers
     void mouseEnter(const MouseEvent&) override;
     void mouseDown(const MouseEvent&) override;
+    void mouseDrag(const MouseEvent&) override;
+    void mouseUp(const MouseEvent&) override;
     void mouseDoubleClick(const MouseEvent&) override;
 
 private:
@@ -84,6 +86,13 @@ private:
 
     // private helper
     void _mouseHelper(const MouseEvent& event);
+
+    // harmonic-template keyboard: a plain click plays the key under the mouse
+    int _keyboardNoteDown = -1;
+    static constexpr int _keyboardMidiChannel = 1;
+    bool _keyboardIsShowing();
+    void _keyboardPlay(const MouseEvent& event);
+    void _keyboardRelease();
 
     // ActionListener callback
     void actionListenerCallback(const String&) override;

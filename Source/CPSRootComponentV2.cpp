@@ -30,6 +30,14 @@ CPSRootComponentV2::CPSRootComponentV2(WilsonicProcessor& processor)
     };
     _comboBox->setOnChange(onChange);
     addAndMakeVisible(*_comboBox);
+    // harmonic-template keyboard toggle (prototype, issue #108)
+    _keyboardToggle.setTooltip("Draw this CPS as a generalized keyboard of hexagons. Click a key to play it.");
+    _keyboardToggle.setToggleState(cm->uiGetKeyboardDisplay(), dontSendNotification);
+    _keyboardToggle.onClick = [cm, this]() {
+        cm->uiSetKeyboardDisplay(_keyboardToggle.getToggleState());
+        _mainElement->repaint();
+    };
+    addAndMakeVisible(_keyboardToggle);
 
     // seed slider
     _seedSliderComponent = make_unique<SeedSliderComponent> (_processor);
@@ -97,6 +105,7 @@ void CPSRootComponentV2::resized() {
     tuningsArea.setWidth(componentWidth);
     tuningsArea.setX(tuningsArea.getX() + WilsonicAppTuningComponent::getFirstComboBoxInset());
     _comboBox->setBounds(tuningsArea);
+    _keyboardToggle.setBounds(tuningsArea.translated(tuningsArea.getWidth() + margin, 0).withWidth(140));
 
     // spacing
     area.removeFromTop(verticalSpacing);
@@ -151,5 +160,7 @@ void CPSRootComponentV2::_tuningChangedUpdateUI() {
     _pitchWheel->setTuning(cmt);
 
     // Main element
+    cmt->setKeyboardDisplay(cm->uiGetKeyboardDisplay()); // each scale has its own tuning object
+    _keyboardToggle.setToggleState(cm->uiGetKeyboardDisplay(), dontSendNotification);
     _mainElement->setTuning(cmt);
 }

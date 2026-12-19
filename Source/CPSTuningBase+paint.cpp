@@ -29,6 +29,12 @@ bool CPSTuningBase::canPaintTuning() {
 
 // TODO: optimize paint by only drawing when necessary, including first time, resized
 void CPSTuningBase::paint(WilsonicProcessor& processor, Graphics& g, Rectangle<int> bounds) {
+
+    // harmonic-template keyboard in place of the lattice figure
+    if(_keyboardDisplay) {
+        _paintKeyboard(processor, g, bounds);
+        return;
+    }
     
     // BG
     auto& skin = processor.getAppSkin();

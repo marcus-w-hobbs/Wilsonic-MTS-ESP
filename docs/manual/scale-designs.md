@@ -93,6 +93,37 @@ source papers.
    - **6_3** = 6 choose 3 = Eikosany
 3. Set the seeds (A, B, C, D, …) of the master set.
 
+### The CPS keyboard (prototype)
+
+The **Keyboard** toggle beside the scale menu draws the CPS as a generalized
+keyboard of hexagons in place of its lattice figure. This is a first
+prototype and it will change.
+
+The layout comes from a harmonic template, which is Erv Wilson's way of
+mapping a just scale to a keyboard: 2/1 and each prime harmonic (3/2, 5/4,
+7/4, …) get a key, and a tone sits where the keys of its factors add up. An
+interval then has the same shape wherever you play it. Wilsonic searches for
+the template itself, following the method Naren Ratan describes in
+[Another look at Wilson's keyboard mapping system](https://www.xenharmonikon.org/2026/05/19/another-look-at-wilsons-keyboard-mapping-system/),
+and it keeps the layout in which 3/2 and 2/1 form a basis and every tone is
+within 13 cents of an even pitch grid.
+
+- The keyboard shows three octaves around middle C, with the octave running
+  left to right.
+- Each key shows its seed letters and its ratio. The lowest tone of the
+  scale has a white outline.
+- Click a key to play it, and drag to slide across keys.
+- The line under the keyboard gives the template: the key of each harmonic,
+  and the size of the box one octave needs on a rectangular grid such as a
+  LinnStrument.
+- The keyboard needs whole-number seeds. With a seed such as 1.5 the view
+  says so and draws nothing.
+- The search runs in the background when the seeds or the scale change, and
+  the view says "Finding the keyboard..." until it is done, which takes up
+  to about a second.
+- The toggle is not a plugin parameter yet, so it is not saved with a
+  preset and a DAW cannot automate it.
+
 ## Euler Genus 6
 
 ![The Euler Genus 6 page](images/euler-genus-6.jpg)
