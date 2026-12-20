@@ -42,6 +42,12 @@ frequencies:
 These triads audibly lock in — their difference tones reinforce instead of
 beating — and the keyboard highlights them as you play.
 
+Since version 0.45 the keyboard also marks a triad that reaches past the
+octave. If the root is inside the octave and the third or the fifth lies
+above it, the triad is counted and drawn, so the just major scale shows its
+triad on G as well as the ones on C and F. Earlier versions found these
+triads and then left them out.
+
 Since version 0.44 the keyboard can also mark **geometric triads**, where
 the middle note is the
 [geometric mean](https://en.wikipedia.org/wiki/Geometric_mean) of the outer

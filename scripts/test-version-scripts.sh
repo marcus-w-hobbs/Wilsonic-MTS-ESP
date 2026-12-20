@@ -111,10 +111,12 @@ echo "compatibility: current repo version round-trips"
 S="$(mk_sandbox)"
 before_vernum="$(macro "$S/version.h" VER_NUM)"
 before_hint="$(macro "$S/version.h" VERSION_HINT)"
-echo "0.44.0" > "$S/VERSION.txt"
+# The repo's own version, so this test does not need an edit at every release.
+current="$(cat "$REPO/VERSION.txt")"
+echo "$current" > "$S/VERSION.txt"
 WILSONIC_ROOT="$S" PROJUCER=/nonexistent "$SET" >/dev/null
-expect_eq "VER_NUM unchanged for 0.44.0" "$(macro "$S/version.h" VER_NUM)" "$before_vernum"
-expect_eq "VERSION_HINT unchanged for 0.44.0" "$(macro "$S/version.h" VERSION_HINT)" "$before_hint"
+expect_eq "VER_NUM unchanged for $current" "$(macro "$S/version.h" VER_NUM)" "$before_vernum"
+expect_eq "VERSION_HINT unchanged for $current" "$(macro "$S/version.h" VERSION_HINT)" "$before_hint"
 rm -rf "$S"
 
 echo

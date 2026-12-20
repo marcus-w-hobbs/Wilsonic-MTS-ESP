@@ -299,7 +299,9 @@ Wilsonic bundles the
 [Huygens-Fokker Scala archive](https://www.huygens-fokker.org/microtonality/scales.html) —
 more than 5,100 .scl files, read-only, with a shoutout to Manuel op de
 Coul — and supports your own files alongside it. Non-octave tunings are
-fully supported.
+fully supported: since version 0.45 a scale repeats at the period its file
+declares, so a Bohlen-Pierce file repeats at 3/1 and a stretched octave
+keeps its stretch. Earlier versions repeated every Scala file at 2/1.
 
 1. Select **Scala** from the Scale Design menu.
 2. Select **Bundled** or **User**.
