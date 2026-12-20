@@ -5,7 +5,7 @@
               companyName="Perfect Buzz Music" companyCopyright="Perfect Buzz Music"
               displaySplashScreen="0" pluginCode="Wlsn" pluginManufacturerCode="Mrcs"
               pluginFormats="buildAU,buildStandalone,buildVST3" companyEmail="marcus.w.hobbs@gmail.com"
-              pluginManufacturer="MarcusSatellite" version="0.44.0" headerPath="../..&#10;../../Source&#10;../../Source/MTS-ESP"
+              pluginManufacturer="MarcusSatellite" version="0.45.0" headerPath="../..&#10;../../Source&#10;../../Source/MTS-ESP"
               companyWebsite="https://wilsonic.co" pluginAUMainType="'aumu'">
   <MAINGROUP id="Mgz5qM" name="Wilsonic">
     <GROUP id="{E66936A1-C7CE-2B7D-BB51-05DF0B084253}" name="Source">
