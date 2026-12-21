@@ -356,6 +356,61 @@ void testEdgeCases()
 
     CHECK (! chooseKeyboard (makeScale ({})).found);
 }
+// Genus Space keeps the root CPS(6,k) as the keyboard and lights the scale
+// selected below it, which can sit two or more levels down.
+void testLitTones()
+{
+    const auto eikosany = cps ({ 1, 3, 5, 7, 9, 11 }, 3);
+    std::vector<Ratio> keys;
+    for (const auto& r : eikosany)
+        keys.push_back (reduceOctave (r));
+    CHECK (keys.size() == 20);
+
+    auto count = [] (const std::vector<bool>& lit) {
+        size_t n = 0;
+        for (bool b : lit)
+            n += b ? 1 : 0;
+        return n;
+    };
+
+    // nothing selected below the keyboard: every key is lit
+    const auto all = litTones (keys, {});
+    CHECK (all.size() == 20 && count (all) == 20);
+
+    // the root itself selected: every key is lit
+    CHECK (count (litTones (keys, eikosany)) == 20);
+
+    // a dekany one level down, CPS(5,2) of 1 3 5 7 9 times 11
+    std::vector<Ratio> dekany;
+    for (const auto& r : cps ({ 1, 3, 5, 7, 9 }, 2))
+        dekany.push_back ({ r.num * 11, r.den });
+    CHECK (count (litTones (keys, dekany)) == 10);
+
+    // a hexany two levels down, CPS(4,2) of 1 3 5 7 times 11, given octave-reduced
+    // and in another octave: the same six keys light either way
+    std::vector<Ratio> hexany, hexanyUp;
+    for (const auto& r : cps ({ 1, 3, 5, 7 }, 2))
+    {
+        hexany.push_back (reduceOctave ({ r.num * 11, r.den }));
+        hexanyUp.push_back ({ r.num * 11, r.den });
+    }
+    const auto lit = litTones (keys, hexany);
+    CHECK (count (lit) == 6);
+    CHECK (lit == litTones (keys, hexanyUp));
+    for (size_t i = 0; i < keys.size(); ++i)
+    {
+        bool inHexany = false;
+        for (const auto& h : hexany)
+            inHexany = inHexany || (h.num == keys[i].num && h.den == keys[i].den);
+        CHECK (lit[i] == inHexany);
+    }
+
+    // a tone the keyboard does not have lights nothing, and adds no key
+    const auto stray = litTones (keys, { { 13, 8 } });
+    CHECK (stray.size() == 20 && count (stray) == 0);
+
+    CHECK (litTones ({}, hexany).empty());
+}
 } // namespace
 
 int main()
@@ -366,6 +421,7 @@ int main()
     testErvsTemplateOnTheGenus();
     testAgainstTheResearchReceipts();
     testEdgeCases();
+    testLitTones();
     std::printf ("test_harmonic_template: %d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
 }

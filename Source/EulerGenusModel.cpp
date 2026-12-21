@@ -194,10 +194,14 @@ void EulerGenusModel::_selectDAWKey(DAWKey daw_key) {
     // Genus Space: the drill-path root CPS(6,k) remains the sounding tuning;
     // the selection above becomes a keyboard view into the root's MIDI space
     _genusSpaceSubsetDescriptions.clear();
+    _genusSpaceRoot = nullptr;
+    _genusSpaceSelection = nullptr;
     if(_genusSpace) {
         auto const root = _genusSpaceRootTuning();
         if(root != nullptr) {
             auto const selected = _currentTuning;
+            _genusSpaceRoot = root;
+            _genusSpaceSelection = dynamic_pointer_cast<CPSTuningBase>(selected);
             if(selected != nullptr && selected != root &&
                selected->getProcessedArrayCount() < root->getProcessedArrayCount()) {
                 auto selectedArray = selected->getProcessedArray();
@@ -373,6 +377,18 @@ const vector<string> EulerGenusModel::getGenusSpaceSubsetDescriptions()
 {
     const ScopedLock sl(_lock);
     return _genusSpaceSubsetDescriptions;
+}
+
+shared_ptr<CPSTuningBase> EulerGenusModel::getGenusSpaceRoot()
+{
+    const ScopedLock sl(_lock);
+    return _genusSpaceRoot;
+}
+
+shared_ptr<CPSTuningBase> EulerGenusModel::getGenusSpaceSelection()
+{
+    const ScopedLock sl(_lock);
+    return _genusSpaceSelection;
 }
 
 // harmonic-template keyboard: the component applies this to the tuning it shows

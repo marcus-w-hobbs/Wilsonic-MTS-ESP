@@ -387,7 +387,8 @@ void EulerGenusComponentV2::_tuningChangedUpdateUI() {
     auto parent_tuning = vm->parentTuning;
     jassert(parent_tuning != nullptr);
 
-    // harmonic-template keyboard: only the page's master set is drawn as keys.
+    // harmonic-template keyboard: only the page's master set is drawn as keys,
+    // or with Genus Space the root CPS(6,k) (see _keyboardTuning).
     // An Euler genus has no note count of its own, so that label is hidden.
     auto const keyboard = egm->uiGetKeyboardDisplay();
     _keyboardToggle.setToggleState(keyboard, dontSendNotification);
@@ -398,10 +399,11 @@ void EulerGenusComponentV2::_tuningChangedUpdateUI() {
     for(auto s1_tuning : parent_tuning->getSubsets1()) {
         s1_tuning->setKeyboardDisplay(false);
     }
+    auto const main_tuning = _keyboardTuning(parent_tuning, keyboard);
 
     // main element tuning
-    _mainElement->setTuning(parent_tuning);
-    _mainElement->setHideNPOLabel(parent_tuning->isEulerGenusTuningType());
+    _mainElement->setTuning(main_tuning);
+    _mainElement->setHideNPOLabel(main_tuning->isEulerGenusTuningType());
 
     // this doesn't make sense for the EulerGenus level, but it makes sense for all others
     _mainElement->setSingleClickCompletionBlock([this,vm]() {singleClickDAWKey(vm->dawBackKey);} ); // main is back for subsets
@@ -447,6 +449,38 @@ void EulerGenusComponentV2::_tuningChangedUpdateUI() {
 
     resized();
     repaint();
+}
+
+// With Genus Space and the keyboard on, a CPS page shows the keyboard of the
+// drill-path root CPS(6,k) in its main element, laid out once for the root, and
+// lights the selected scale on it at whatever depth the user has drilled to.
+// Otherwise the main element shows the page's master set, as without Genus Space.
+shared_ptr<CPSTuningBase> EulerGenusComponentV2::_keyboardTuning(shared_ptr<CPSTuningBase> parent_tuning, bool keyboard) {
+    // undo the root shown last time; the page's own tunings are already set.
+    // The page's master set never keeps a highlight, even one left by an
+    // earlier editor window.
+    parent_tuning->setKeyboardHighlight(nullptr);
+    if(_genusSpaceKeyboard != nullptr) {
+        _genusSpaceKeyboard->setKeyboardHighlight(nullptr);
+        if(_genusSpaceKeyboard != parent_tuning) {
+            _genusSpaceKeyboard->setKeyboardDisplay(false);
+        }
+        _genusSpaceKeyboard = nullptr;
+    }
+
+    const auto egm = _processor.getEulerGenusModel();
+    auto const root = egm->getGenusSpaceRoot();
+    if(! keyboard || root == nullptr || parent_tuning->isEulerGenusTuningType()) {
+        return parent_tuning;
+    }
+    if(root != parent_tuning) {
+        parent_tuning->setKeyboardDisplay(false); // not on screen: the root is
+    }
+    root->setKeyboardDisplay(true);
+    root->setKeyboardHighlight(egm->getGenusSpaceSelection());
+    _genusSpaceKeyboard = root;
+
+    return root;
 }
 
 #pragma mark - ActionListener

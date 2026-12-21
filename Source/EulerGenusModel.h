@@ -130,6 +130,11 @@ public:
     // formal product identities ("ABF", etc.) of the selected subset's tones,
     // for the keyboard's subset-of-root display; empty when inactive
     const vector<string> getGenusSpaceSubsetDescriptions();
+    // the drill-path root CPS(6,k) that the keyboard is drawn from, and the
+    // scale selected below it (or the root itself) whose keys are lit;
+    // both nullptr when Genus Space is off
+    shared_ptr<CPSTuningBase> getGenusSpaceRoot();
+    shared_ptr<CPSTuningBase> getGenusSpaceSelection();
 
     // Harmonic-template keyboard display (prototype, issue #108). A plain UI
     // flag: not an APVTS parameter, not saved, not automatable.
@@ -183,6 +188,8 @@ private:
     bool _genusSpace {false};
     bool _keyboardDisplay {false}; // harmonic-template keyboard, UI only
     vector<string> _genusSpaceSubsetDescriptions {};
+    shared_ptr<CPSTuningBase> _genusSpaceRoot {nullptr};
+    shared_ptr<CPSTuningBase> _genusSpaceSelection {nullptr};
 
     // stores of automation state of master set...all tunings are updated based on these
     Microtone_p _A = nullptr;

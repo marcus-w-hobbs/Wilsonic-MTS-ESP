@@ -128,4 +128,12 @@ Choice chooseKeyboard (const Scale& scale, const Options& options = {});
 /// The key of any ratio made of the scale's primes, on a chosen keyboard.
 bool keyOf (const Scale& scale, const Keyboard& keyboard, Ratio r, Key& out);
 
+/// Which tones of a keyboard are lit for a selected scale, one flag per tone:
+/// a tone is lit when the selection holds it, compared octave-reduced, and
+/// with an empty selection every tone is lit. The keyboard's tones alone fix
+/// the layout, so the selection can be any scale drawn from them (on the
+/// Euler Genus page with Genus Space, a subset at any depth below the root).
+std::vector<bool> litTones (const std::vector<Ratio>& keyboardTones,
+                            const std::vector<Ratio>& selection);
+
 } // namespace HarmonicTemplate
