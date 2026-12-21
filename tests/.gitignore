@@ -11,3 +11,4 @@ test_tritriadic
 test_brun
 test_microtone
 test_tuningimp_scala
+test_synth_buffer
