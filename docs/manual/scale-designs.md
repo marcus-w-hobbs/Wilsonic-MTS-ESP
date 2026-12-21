@@ -204,9 +204,14 @@ inside the larger set and keeps that shape wherever I go.
   of it plays and the selected subset is a brighter region inside it.
 - Click a key to play it, and drag to slide across keys. Shift, ctrl and
   command clicks select and navigate as they always have.
-- The keyboard is found for the set that is drawn, so the template in the
-  line under it changes when you drill into a different set and stays the
-  same while you only change the selection.
+- With Genus Space off, the keyboard is found for the set that is drawn, so
+  the template in the line under it changes when you drill into a different
+  set and stays the same while you only change the selection.
+- With Genus Space on, the keyboard stays the keyboard of the set you first
+  drilled into, with the same template and the same key positions however
+  far down you go, and the scale you have selected is bright on it. I wanted
+  the keys to stay in the same place under my hands while I changed which
+  hexany or dekany I was playing.
 - The rules of the CPS keyboard apply here as well: whole-number seeds, a
   short wait while the keyboard is found, and a toggle that is not a plugin
   parameter yet.
