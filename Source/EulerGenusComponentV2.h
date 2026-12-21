@@ -61,11 +61,13 @@ private:
     static String const __subsetsBubbleText;
     vector<shared_ptr<CPSElementComponentV2>> _subsets0 {};
     vector<shared_ptr<CPSElementComponentV2>> _subsets1 {};
+    shared_ptr<CPSTuningBase> _genusSpaceKeyboard {nullptr}; // the root whose keyboard was last shown under Genus Space
 
     // private member functions
     void _resizedEulerGenus(Rectangle<int>);
     void _resizedCPS(Rectangle<int>);
     void _tuningChangedUpdateUI();
+    shared_ptr<CPSTuningBase> _keyboardTuning(shared_ptr<CPSTuningBase> parent_tuning, bool keyboard);
     void actionListenerCallback(const String&) override;
     bool keyPressed(const KeyPress& key) override;
 };

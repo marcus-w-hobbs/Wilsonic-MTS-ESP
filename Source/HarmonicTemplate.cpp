@@ -679,4 +679,18 @@ bool keyOf (const Scale& scale, const Keyboard& keyboard, Ratio r, Key& out)
     return true;
 }
 
+std::vector<bool> litTones (const std::vector<Ratio>& keyboardTones,
+                            const std::vector<Ratio>& selection)
+{
+    std::vector<bool> lit (keyboardTones.size(), selection.empty());
+    for (const auto& s : selection)
+    {
+        const auto r = reduceOctave (s);
+        for (size_t i = 0; i < keyboardTones.size(); ++i)
+            if (equal (reduceOctave (keyboardTones[i]), r))
+                lit[i] = true;
+    }
+    return lit;
+}
+
 } // namespace HarmonicTemplate

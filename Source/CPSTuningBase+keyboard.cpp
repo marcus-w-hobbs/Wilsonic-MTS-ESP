@@ -59,6 +59,11 @@ bool CPSTuningBase::getKeyboardDisplay() {
     return _keyboardDisplay;
 }
 
+void CPSTuningBase::setKeyboardHighlight(shared_ptr<CPSTuningBase> scale) {
+    const ScopedLock sl(_lock);
+    _keyboardHighlight = scale;
+}
+
 int CPSTuningBase::keyboardNoteAt(Point<int> xy) {
     const ScopedLock sl(_lock);
     if(! _keyboardDisplay || _keyboardCache == nullptr) {
@@ -167,9 +172,14 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
         return true;
     };
 
-    // which of this tuning's subsets is selected, if one is
+    // which of this tuning's subsets is selected, if one is. With a highlight
+    // (Genus Space) the keys stay this tuning's and the highlight is what is
+    // lit, however far below this tuning it is.
     CPSTuningBase* selectedSubset = nullptr;
-    if(! _isSelected) {
+    auto const highlight = _keyboardHighlight.lock();
+    if(highlight != nullptr) {
+        selectedSubset = highlight.get() == this ? nullptr : highlight.get();
+    } else if(! _isSelected) {
         for(auto const& s : _subsets0) {
             if(s != nullptr && s->getIsSelected()) selectedSubset = s.get();
         }
@@ -188,21 +198,26 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
             }
         }
     } else {
-        if(! gather(this, selectedSubset == nullptr, toneList)) {
+        if(! gather(this, false, toneList)) {
             message("Can't draw the keyboard for this tuning.");
             return;
         }
+        // the selected subset's tones are lit; with none (or none we can
+        // read) every key is lit
         std::vector<Tone> subsetTones;
-        if(selectedSubset != nullptr && gather(selectedSubset, true, subsetTones) && ! subsetTones.empty()) {
-            for(auto& t : toneList) {
-                for(auto const& st : subsetTones) {
-                    t.selected = t.selected || sameRatio(t.ratio, st.ratio);
-                }
+        std::vector<HarmonicTemplate::Ratio> selection;
+        if(selectedSubset != nullptr && gather(selectedSubset, true, subsetTones)) {
+            for(auto const& st : subsetTones) {
+                selection.push_back(st.ratio);
             }
-        } else {
-            for(auto& t : toneList) {
-                t.selected = true;
-            }
+        }
+        std::vector<HarmonicTemplate::Ratio> keyTones;
+        for(auto const& t : toneList) {
+            keyTones.push_back(t.ratio);
+        }
+        auto const lit = HarmonicTemplate::litTones(keyTones, selection);
+        for(size_t i = 0; i < toneList.size(); i++) {
+            toneList[i].selected = lit[i];
         }
     }
     if(toneList.empty()) {

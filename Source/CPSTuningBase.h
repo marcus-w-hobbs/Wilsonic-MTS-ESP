@@ -99,6 +99,10 @@ public:
     // The note number, in the processor's tuning, of the key under a point of
     // the last paint, or -1. The drawn tuning can be a superset of what sounds.
     int keyboardNoteAt(Point<int> xy);
+    // Genus Space: light the tones of this scale (a subset at any depth below,
+    // or this tuning itself) in place of this tuning's own subset selection.
+    // nullptr, the default, goes back to the tuning's own selection.
+    void setKeyboardHighlight(shared_ptr<CPSTuningBase> scale);
 
 protected:
     CPS_Class _tuningType {CPS_Class::UNDEFINED}; ///< The tuning type.
@@ -144,6 +148,7 @@ private:
     void _paintKeyboard(WilsonicProcessor& processor, Graphics& g, Rectangle<int> bounds);
     bool _keyboardDisplay {false};
     shared_ptr<KeyboardCache> _keyboardCache {nullptr};
+    weak_ptr<CPSTuningBase> _keyboardHighlight {}; // weak: it can be this tuning
 
     // private members
     bool _shouldComputeSubsets {false}; // you MUST default to false or no performance gains
