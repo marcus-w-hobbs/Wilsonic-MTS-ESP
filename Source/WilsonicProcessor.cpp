@@ -23,6 +23,7 @@
 #include "PresetsModel.h"
 #include "RecurrenceRelationModel.h"
 #include "ScalaModel.h"
+#include "SynthBufferPrep.h"
 #include "TritriadicModel.h"
 #include "TuningTests.h"
 #include "WilsonicEditor.h"
@@ -394,14 +395,9 @@ void WilsonicProcessor::processBlock(AudioBuffer<float>& buffer, MidiBuffer& mid
     // ScopedNoDenormals is a helper class that sets the floating point environment to avoid denormals.
     ScopedNoDenormals noDenormals;
 
-    // Get the total number of input and output channels.
-    auto totalNumInputChannels  = getTotalNumInputChannels();
-    auto totalNumOutputChannels = getTotalNumOutputChannels();
-
-    // Clear the buffer for all output channels that don't have a corresponding input channel.
-    for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i) {
-        buffer.clear(i, 0, buffer.getNumSamples());
-    }
+    // Clear every channel, inputs included, so audio input (the microphone in
+    // the standalone app) does not pass through to the output.
+    clearBufferForSynth(buffer);
 
     // Process the MIDI buffer.
     _keyboardState->processNextMidiBuffer(midiMessages, 0, buffer.getNumSamples(), true);

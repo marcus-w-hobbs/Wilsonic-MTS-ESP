@@ -14,6 +14,7 @@ TARGETS = test_wilsonicmath test_tuning test_outofband test_ascl test_recurrence
 RESEARCH_CLI = research_cli
 # On its own line so that other branches appending to TARGETS do not conflict.
 TARGETS += test_harmonic_template
+TARGETS += test_synth_buffer
 
 CORE_SRCS = \
 	paint_stubs.cpp \
@@ -45,6 +46,11 @@ test_wilsonicmath: test_wilsonicmath.cpp $(SRC)/WilsonicMath.cpp
 # about 63,000 keyboards across ten scales.
 test_harmonic_template: test_harmonic_template.cpp $(SRC)/HarmonicTemplate.cpp
 	$(CXX) $(CXXFLAGS) -O2 $^ -o $@
+
+# The synth must not pass its audio input through (mic feedback in the
+# standalone app): clearBufferForSynth in the header-only Source/SynthBufferPrep.h.
+test_synth_buffer: test_synth_buffer.cpp $(SRC)/SynthBufferPrep.h
+	$(CXX) $(CXXFLAGS) test_synth_buffer.cpp -o $@
 
 build/Microtone_verbatim.cpp: $(SRC)/Microtone.cpp
 	mkdir -p build
@@ -136,6 +142,7 @@ run: $(TARGETS)
 	./test_brun
 	./test_microtone
 	./test_tuningimp_scala
+	./test_synth_buffer
 
 clean:
 	rm -rf $(TARGETS) $(RESEARCH_CLI) build
