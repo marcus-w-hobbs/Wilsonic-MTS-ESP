@@ -38,6 +38,16 @@ DiamondsComponent::DiamondsComponent (WilsonicProcessor& processor)
     };
     _comboBox->setOnChange(onChange);
 
+    // harmonic-template keyboard toggle (prototype, issue #108). The diamond
+    // is drawn as one fixed keyboard and the selected chord lights up on it.
+    _keyboardToggle.setTooltip("Draw the diamond as a generalized keyboard of hexagons.\nThe selected scale lights up on it. Click a lit key to play it.");
+    _keyboardToggle.setToggleState(dm->uiGetKeyboardDisplay(), dontSendNotification);
+    _keyboardToggle.onClick = [dm, this]() {
+        dm->uiSetKeyboardDisplay(_keyboardToggle.getToggleState());
+        _tuningChangedUpdateUI();
+    };
+    addAndMakeVisible(_keyboardToggle);
+
     // Seed Slider
     _seedSliderComponent = make_unique<SeedSliderComponent>(processor);
     addAndMakeVisible (_seedSliderComponent.get());
@@ -141,6 +151,7 @@ void DiamondsComponent::resized() {
     tuningsArea.setWidth(componentWidth);
     tuningsArea.setX(tuningsArea.getX() + WilsonicAppTuningComponent::getFirstComboBoxInset());
     _comboBox->setBounds(tuningsArea);
+    _keyboardToggle.setBounds(tuningsArea.translated(tuningsArea.getWidth() + static_cast<int>(margin), 0).withWidth(140));
 
     // Seeds
     auto seedsArea = area.removeFromTop(static_cast<int>(WilsonicAppSkin::seedSliderHeight));
@@ -259,6 +270,17 @@ void DiamondsComponent::_tuningChangedUpdateUI() {
 
     // Main element
     auto const dmp = dm->getParentTuning();
+
+    // harmonic-template keyboard: only the diamond itself is drawn as keys
+    auto const keyboard = dm->uiGetKeyboardDisplay();
+    _keyboardToggle.setToggleState(keyboard, dontSendNotification);
+    dmp->setKeyboardDisplay(keyboard);
+    for(auto const& s0_tuning : dmp->getSubsets0()) {
+        s0_tuning->setKeyboardDisplay(false);
+    }
+    for(auto const& s1_tuning : dmp->getSubsets1()) {
+        s1_tuning->setKeyboardDisplay(false);
+    }
     _mainElement->setTuning(dmp);
     _mainElement->setSingleClickCompletionBlock([dm,dmp]() {dm->uiSelectScale(static_cast<unsigned long>(dmp->getDAWKey().getIntValue()));});
 
