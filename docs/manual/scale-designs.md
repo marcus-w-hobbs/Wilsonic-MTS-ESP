@@ -109,8 +109,9 @@ and it keeps the layout in which 3/2 and 2/1 form a basis and every tone is
 within 13 cents of an even pitch grid.
 
 - The keyboard shows three octaves around middle C, with the octave running
-  left to right. When three octaves would make the keys too small to read it
-  shows two, or the octave of middle C alone.
+  left to right. When three octaves would make the keys too small to read,
+  and fewer octaves would make them bigger, it shows two, or the octave of
+  middle C alone.
 - Each key shows its seed letters and its ratio. The lowest tone of the
   scale has a white outline.
 - Click a key to play it, and drag to slide across keys.
@@ -369,6 +370,28 @@ by A, and the diagonal is 1/1. For the Triadic case:
 
 The same construction extends to Tetradic, Pentadic, and on up to the
 Ogdoadic diamond's eight seeds.
+
+### The Diamonds keyboard (prototype)
+
+The **Keyboard** toggle beside the scale menu draws the diamond as the same
+generalized keyboard of hexagons that the
+[CPS keyboard](#the-cps-keyboard-prototype) uses. It is a prototype too, and
+it will change.
+
+- The diamond on the left becomes the keyboard, and it stays the keyboard
+  of the whole diamond whichever scale is selected. Each key shows its tone
+  as the diamond names it, such as C/A, with its ratio.
+- When a harmonic or subharmonic subset is selected its tones are bright
+  and the rest of the diamond is dim, so a chord shows up as a shape on the
+  keys. The harmonic and subharmonic subsets on the right stay as they are.
+- A key plays only if its pitch is in the selected scale, so with a subset
+  selected the dim keys are silent. Select the diamond itself to play every
+  key.
+- Click a key to play it, and drag to slide across keys. Shift-mouse-hover
+  and the cursor keys select scales as before.
+- The rules of the CPS keyboard apply here as well: whole-number seeds, a
+  short wait while the keyboard is found, and a toggle that is not a plugin
+  parameter yet.
 
 ## Morph
 

@@ -113,7 +113,8 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
     }
 
     // The tones of the keyboard, one per pitch class. Each tone's ratio comes
-    // from its degree name (the letters of its seeds).
+    // from its name: the letters of its seeds, as in "ACE" for a CPS tone, or
+    // "A/C" and "1" for a diamond's.
     struct Tone {
         HarmonicTemplate::Ratio ratio;
         float p01;
@@ -131,21 +132,32 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
                 continue;
             }
             auto name = mt->getDegreeName();
+            if(name.empty()) { // a diamond's tones are named only here
+                name = mt->getShortDescriptionText();
+            }
             name = name.substr(0, name.find('|')); // equal products share a degree
-            long long product = 1;
+            long long numerator = 1, denominator = 1;
+            auto* product = &numerator;
             bool known = ! name.empty();
             for(char c : name) {
+                if(c == '/' && product == &numerator) {
+                    product = &denominator;
+                    continue;
+                }
+                if(c == '1') {
+                    continue;
+                }
                 auto const seed = seeds.find(c);
-                if(seed == seeds.end() || product > (1LL << 40)) {
+                if(seed == seeds.end() || *product > (1LL << 40)) {
                     known = false;
                     break;
                 }
-                product *= seed->second;
+                *product *= seed->second;
             }
             if(! known) {
                 return false;
             }
-            auto const ratio = HarmonicTemplate::reduceOctave({product, 1});
+            auto const ratio = HarmonicTemplate::reduceOctave({numerator, denominator});
             auto const p = std::log2(static_cast<double>(ratio.num) / static_cast<double>(ratio.den));
             auto d = std::fabs(p - static_cast<double>(mt->getPitchValue01()));
             d = jmin(d, 1.0 - d);
@@ -297,20 +309,19 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
     auto const labelHeight = isEulerGenusTuningType() ? 30 : 64;
     auto const area = bounds.reduced(8).withTrimmedTop(labelHeight).withTrimmedBottom(captionHeight).toFloat();
 
-    // Three octaves when the keys stay big enough to read, otherwise two, and
-    // otherwise the octave of middle C alone.
+    // Three octaves when the keys stay big enough to read. Otherwise fewer
+    // octaves, but only when that makes the keys bigger: a keyboard that is
+    // short of height gains nothing from losing octaves.
     std::vector<Hex> hexes;
     auto minX = 0.f, maxX = 0.f, minY = 0.f, maxY = 0.f, radius = 0.f;
-    constexpr float readableRadius = 13.f;
-    const std::pair<int, int> spans[] = {{lowRegister, highRegister}, {0, highRegister}, {0, 0}};
-    for(auto const& span : spans) {
+    auto layOut = [&](std::pair<int, int> span) {
         hexes.clear();
         for(size_t i = 0; i < toneList.size(); i++) {
             auto const& ratio = toneList[i].ratio;
-            // the keyboard is laid out from the scale's lowest tone. Both are
-            // an odd number over a power of two, so the odd parts give the interval.
+            // the keyboard is laid out from the scale's lowest tone
             HarmonicTemplate::Key k;
-            auto const fromLowest = HarmonicTemplate::reduceOctave({ratio.num, scale.low.num});
+            auto const fromLowest = HarmonicTemplate::reduceOctave({ratio.num * scale.low.den,
+                                                                    ratio.den * scale.low.num});
             if(! HarmonicTemplate::keyOf(scale, keyboard, fromLowest, k)) {
                 continue;
             }
@@ -323,6 +334,7 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
             }
         }
         if(hexes.empty()) {
+            radius = 0.f;
             return;
         }
         minX = maxX = hexes[0].centre.x;
@@ -333,9 +345,19 @@ void CPSTuningBase::_paintKeyboard(WilsonicProcessor& processor, Graphics& g, Re
         }
         radius = jlimit(4.f, 56.f, jmin(area.getWidth() / (maxX - minX + 2.f),
                                         area.getHeight() / (maxY - minY + 2.f)));
-        if(radius >= readableRadius) {
+    };
+    constexpr float readableRadius = 13.f;
+    const std::pair<int, int> spans[] = {{lowRegister, highRegister}, {0, highRegister}, {0, 0}};
+    layOut(spans[2]);
+    auto const oneOctaveRadius = radius;
+    for(auto const& span : spans) {
+        layOut(span);
+        if(radius >= readableRadius || radius >= 0.9f * oneOctaveRadius) {
             break;
         }
+    }
+    if(hexes.empty()) {
+        return;
     }
     auto const originX = area.getCentreX() - radius * 0.5f * (minX + maxX);
     auto const originY = area.getCentreY() - radius * 0.5f * (minY + maxY);

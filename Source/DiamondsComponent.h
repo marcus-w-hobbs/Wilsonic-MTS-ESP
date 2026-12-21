@@ -48,6 +48,7 @@ private:
     // private members
     CriticalSection _lock;
     unique_ptr<DeltaComboBox> _comboBox {nullptr};
+    ToggleButton _keyboardToggle {"Keyboard"}; // harmonic-template keyboard of the diamond
     unique_ptr<SeedSliderComponent> _seedSliderComponent;
     BubbleDrawable _mainElementBubble;
     unique_ptr<CPSElementComponentV2> _mainElement {nullptr};

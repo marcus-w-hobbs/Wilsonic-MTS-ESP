@@ -80,6 +80,10 @@ public:
     const StringArray getScaleNames(); ///< Returns the names of the scales
     unsigned long getNumberOfSeeds(); ///< Returns the number of seeds
     unsigned long uiGetSelectedScaleIndex(); ///< Returns the index of the selected scale
+    // Harmonic-template keyboard display (prototype, issue #108). A plain UI
+    // flag: not an APVTS parameter, not saved, not automatable.
+    void uiSetKeyboardDisplay(bool shouldDisplay);
+    bool uiGetKeyboardDisplay();
     void uiSelectScale (unsigned long index = 0); ///< Selects a scale by index
     void uiSetA(float); ///< Sets the value of A
     void uiSetB(float); ///< Sets the value of B
@@ -120,6 +124,7 @@ private:
     // current scale/tuning
     unsigned long _selectedScaleIndex = 0; ///< Index of the selected scale
     unsigned long _numberOfSeeds = 3; ///< Number of seeds
+    bool _keyboardDisplay {false}; ///< Harmonic-template keyboard, UI only
     shared_ptr<Tuning> _diamond = nullptr; ///< Pointer to the current diamond tuning
     shared_ptr<CPSTuningBase> _parent = nullptr; ///< Pointer to the parent tuning
 

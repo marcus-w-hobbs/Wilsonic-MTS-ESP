@@ -995,6 +995,17 @@ const shared_ptr<CPSTuningBase> DiamondsModel::getParentTuning()
     return _parent;
 }
 
+// harmonic-template keyboard: the component applies this to the diamond it shows
+void DiamondsModel::uiSetKeyboardDisplay(bool shouldDisplay)
+{
+    _keyboardDisplay = shouldDisplay;
+}
+
+bool DiamondsModel::uiGetKeyboardDisplay()
+{
+    return _keyboardDisplay;
+}
+
 unsigned long DiamondsModel::getNumScales()
 {
     return static_cast<unsigned long>(__DAWKeys.size());
