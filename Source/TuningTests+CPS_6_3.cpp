@@ -172,6 +172,27 @@ void TuningTests::testGenusSpace(WilsonicProcessor& processor)
     check(atm->getKeyboardNPO() == atm->getTuningTableNPO(), "empty subset: keyboard reverts to tuning table NPO");
     check(atm->noteNumberToKeyboardSlot(60) == 60, "empty subset: slot mapping is identity");
 
+    // the Euler Genus page with the toggle ON: every CPS(6,k) can be selected.
+    // CPS(6,6) is a leaf: its drill key is the null key, so it has no root page
+    // and sounds itself (0.45.0 threw std::bad_function_call here).
+    egm->parameterChanged(genusSpaceID, 1.f);
+    const unsigned long eulerGenusPageCounts[] = {6, 15, 20, 15, 6, 1};
+    for(int k = 1; k <= 6; k++) {
+        String const key = "||EulerGenus_6_A_B_C_D_E_F__CPS_6_" + String(k) + "_A_B_C_D_E_F";
+        selectDAWKey(key);
+        auto const sounding = egm->getTuning();
+        check(sounding != nullptr, ("Euler Genus page: null tuning for " + key).toStdString());
+        check(sounding != nullptr && sounding->getProcessedArrayCount() == eulerGenusPageCounts[k - 1],
+              ("Euler Genus page: wrong tone count for " + key).toStdString());
+        check(egm->getGenusSpaceSubsetDescriptions().empty(), "Euler Genus page: no subset view");
+    }
+
+    // a seed change while the leaf is selected takes the same path
+    // (re-sending the current value of A leaves the seeds as they were)
+    egm->parameterChanged(EulerGenusModel::getEulerGenus6AParameterID().getParamID(), egm->uiGetA());
+    check(egm->getTuning() != nullptr && egm->getTuning()->getProcessedArrayCount() == 1,
+          "Euler Genus page: CPS(6,6) still sounds itself after a seed change");
+
     // restore default state
     egm->parameterChanged(genusSpaceID, 0.f);
     egm->parameterChanged(eg6ID, 2.f); // default: EG6 CPS_6_3

@@ -176,6 +176,11 @@ shared_ptr<CPSTuningBase> EulerGenusMorphModel::_genusSpaceRootTuning() {
 
     // at the Euler Genus page the drill target page's master is the root
     if(vm->parentTuning->isEulerGenusTuningType()) {
+        // CPS(6,6) is a leaf: it has no page to drill into, so it has no root
+        // and the selection sounds itself
+        if(vm->dawDrillKey == String(EulerGenusModel::__daw_key_null)) {
+            return nullptr;
+        }
         vm = _getViewModel(vm->dawDrillKey);
     }
 

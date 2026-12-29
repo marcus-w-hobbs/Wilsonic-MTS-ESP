@@ -695,6 +695,11 @@ shared_ptr<CPSTuningBase> EulerGenusModel::_genusSpaceRootTuning() {
 
     // at the Euler Genus page the drill target page's master is the root
     if(vm->parentTuning->isEulerGenusTuningType()) {
+        // CPS(6,6) is a leaf: it has no page to drill into, so it has no root
+        // and the selection sounds itself
+        if(vm->dawDrillKey == String(__daw_key_null)) {
+            return nullptr;
+        }
         vm = _getViewModel(vm->dawDrillKey);
     }
 
@@ -753,8 +758,15 @@ shared_ptr<EulerGenusViewModel> EulerGenusModel::_getViewModel(DAWKey daw_key) {
         return view_model;
     } else {
         // else create ViewModel and store in cache
-        auto view_model_constructor =(*_viewModelConstructorMap) [daw_key];
-        jassert(view_model_constructor != nullptr);
+        // find, not operator[]: an unknown key must not insert an empty
+        // constructor and then throw std::bad_function_call when called
+        auto const constructor_iter = _viewModelConstructorMap->find(daw_key);
+        if(constructor_iter == _viewModelConstructorMap->end() || constructor_iter->second == nullptr) {
+            jassertfalse;
+
+            return nullptr;
+        }
+        auto view_model_constructor = constructor_iter->second;
         auto view_model = view_model_constructor(); // execute creation lambda
         jassert(view_model != nullptr);
        (*_viewModelCache)[daw_key] = view_model; // store in cache
